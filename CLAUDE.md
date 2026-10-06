@@ -31,9 +31,9 @@ If the **Project** section below is still empty, this is the first session. Befo
 
 <!-- Fill this in during the first session, and keep it current. -->
 
-- **Vision:** (not yet discussed)
-- **Platform:** (not yet chosen)
-- **Current milestone:** (not yet set)
+- **Vision:** A focus app that helps Hairong stay focused on homework (lab reports, reviewing) once started. Tasks have a count-up timer (no forced Pomodoro breaks, which break their flow) that accumulates time across sessions, so a task can be left and resumed. Finishing a task gives positive feedback (confetti, encouraging messages, cute animations). Later: gentle non-interrupting celebrations at time marks, and a YouTube link looper for background music.
+- **Platform:** Web app (TypeScript + Vite, data in browser localStorage, hosted on GitHub Pages). Mobile-first, since Hairong will mostly use it on their phone, but it must also work well on a laptop.
+- **Current milestone:** One screen: add a task, start/pause/resume its timer with a running total, press Done for confetti and an encouraging message, and tasks and times survive a page refresh.
 
 ## Keeping PLAN.md
 
@@ -51,7 +51,7 @@ Keep entries short and dated. Do not invent progress or reasons the student did 
 
 <!-- Update this section after discussing with the student. It persists across sessions. -->
 
-- **Collaboration style:** (not yet chosen)
+- **Collaboration style:** Explained: Claude writes the code and explains what it is doing and why as it goes.
 - **Standing corrections:** (none yet)
 
 ## Working Together
