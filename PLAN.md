@@ -18,6 +18,7 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
 - 2026-10-11 — Calendar opens from a small calendar icon in the top-right corner (tap again or "‹ Tasks" to go back) instead of tabs.
 - 2026-10-11 — Completed and Recently deleted sit at the bottom of the screen when the task list is short, with a larger gap when it's long.
 - 2026-10-11 — Appearance panel (paintbrush beside the calendar icon): five color themes with dark versions, and six animated edge decorations (water ripples, clouds, waves, bamboo, tree shadow, snow) or none, with a Calm switch that freezes motion. Choices are remembered.
+- 2026-10-11 — Decoration polish: softer snowflakes without a dark ring, waves along the top as well as the bottom, clouds wandering along random paths.
 
 ## Next
 

@@ -769,68 +769,29 @@ button:active {
   }
 }
 
-/* Clouds: soft, blurred puffs drifting across the top of the screen. */
+/* Clouds: soft, blurred puffs, each wandering along its own random path (set in decorations.ts). */
 .cloud {
-  left: -300px;
-  width: 340px;
-  height: 160px;
   filter: blur(5px);
-  opacity: 0.9;
-  animation: cloud-cross 90s linear infinite;
-}
-
-.cloud-one {
-  top: -30px;
-  animation-delay: -10s;
-}
-
-.cloud-two {
-  top: 40px;
-  width: 260px;
-  height: 122px;
-  animation-duration: 120s;
-  animation-delay: -75s;
-}
-
-.cloud-three {
-  top: -10px;
-  width: 420px;
-  height: 196px;
-  animation-duration: 105s;
-  animation-delay: -55s;
-}
-
-.cloud-four {
-  bottom: 40px;
-  width: 300px;
-  height: 140px;
-  opacity: 0.6;
-  animation-duration: 130s;
-  animation-delay: -30s;
-}
-
-.cloud-five {
-  top: 46%;
-  width: 220px;
-  height: 103px;
-  opacity: 0.5;
-  animation-duration: 140s;
-  animation-delay: -100s;
-}
-
-@keyframes cloud-cross {
-  to {
-    transform: translateX(calc(100vw + 460px));
-  }
+  opacity: 0.85;
 }
 
 /* Waves: three water layers rolling along the bottom and gently rising and falling. */
 .waves {
   position: absolute;
   right: 0;
-  bottom: 0;
   left: 0;
+}
+
+.waves-bottom {
+  bottom: 0;
   height: 200px;
+}
+
+.waves-top {
+  top: 0;
+  height: 150px;
+  opacity: 0.8;
+  transform: scaleY(-1);
 }
 
 .wave-bob {
@@ -1035,9 +996,9 @@ button:active {
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    color-mix(in srgb, var(--deco), white 45%) 0 40%,
-    var(--deco) 58%,
-    transparent 72%
+    color-mix(in srgb, var(--deco), white 40%) 0 30%,
+    color-mix(in srgb, var(--deco) 50%, transparent) 55%,
+    transparent 75%
   );
   animation: snowfall 14s linear infinite;
 }

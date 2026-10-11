@@ -66,18 +66,47 @@ const CLOUD_PUFFS = [
   [204, 104, 34],
 ];
 
-function clouds(): string {
+/** Cloud widths in pixels; each cloud wanders along its own random path. */
+const CLOUD_WIDTHS = [340, 260, 420, 300, 220];
+
+/** A random wandering path: four waypoints up to about half the screen across and a sixth down. */
+function wanderKeyframes(name: string, random: () => number): string {
+  const steps = [0, 25, 50, 75, 100].map((percent) => {
+    const x = percent === 0 ? 0 : round((random() - 0.5) * 90);
+    const y = percent === 0 ? 0 : round((random() - 0.5) * 32);
+    return `${percent}%{transform:translate(${x}vw,${y}vh)}`;
+  });
+  return `@keyframes ${name}{${steps.join("")}}`;
+}
+
+function clouds(random: () => number = Math.random): string {
   const gradients = defs(
     `<linearGradient id="cloud-body" x1="0" y1="0" x2="0" y2="1">` +
       `${stop(0, lighter(85), 0.95)}${stop(0.55, lighter(55), 0.85)}${stop(1, DECO, 0.7)}</linearGradient>` +
       `<radialGradient id="cloud-shine" cx="0.45" cy="0.3" r="0.5">${stop(0, "white", 0.9)}${stop(1, "white", 0)}</radialGradient>`,
   );
   const puffs = CLOUD_PUFFS.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" />`).join("");
-  const cloud = (className: string) =>
-    `<svg class="deco-piece cloud ${className}" viewBox="0 0 300 140">` +
-    `<g fill="url(#cloud-body)">${puffs}<ellipse cx="150" cy="110" rx="122" ry="22" /></g>` +
-    `<ellipse cx="140" cy="62" rx="80" ry="34" fill="url(#cloud-shine)" /></svg>`;
-  return gradients + ["cloud-one", "cloud-two", "cloud-three", "cloud-four", "cloud-five"].map(cloud).join("");
+  let keyframes = "";
+  const pieces = CLOUD_WIDTHS.map((width, i) => {
+    const name = `cloud-wander-${i}`;
+    keyframes += wanderKeyframes(name, random);
+    // Alternate clouds between the top and bottom edges so the middle stays clear.
+    const top = i % 2 === 0 ? -8 + random() * 16 : 70 + random() * 18;
+    const duration = 36 + random() * 24;
+    const style = [
+      `left:${round(random() * 100 - 20)}vw`,
+      `top:${round(top)}vh`,
+      `width:${width}px`,
+      `height:${round(width * 0.47)}px`,
+      `animation:${name} ${round(duration)}s ease-in-out ${round(-random() * duration)}s infinite alternate`,
+    ].join(";");
+    return (
+      `<svg class="deco-piece cloud" viewBox="0 0 300 140" style="${style}">` +
+      `<g fill="url(#cloud-body)">${puffs}<ellipse cx="150" cy="110" rx="122" ry="22" /></g>` +
+      `<ellipse cx="140" cy="62" rx="80" ry="34" fill="url(#cloud-shine)" /></svg>`
+    );
+  });
+  return gradients + `<style>${keyframes}</style>` + pieces.join("");
 }
 
 /** An uneven swell made of three sine waves whose shape repeats every 800 units, so it can loop seamlessly. */
@@ -105,10 +134,11 @@ function waves(): string {
       `<path class="wave-water" d="${crest}V220H0Z" /><path class="wave-foam" d="${crest}" /></svg></div>`
     );
   };
-  return (
-    gradients +
-    `<div class="waves">${layer("wave-back", 70, 26, 0)}${layer("wave-middle", 110, 22, 2)}${layer("wave-front", 150, 18, 4)}</div>`
-  );
+  const set = (className: string, phase: number) =>
+    `<div class="waves ${className}">` +
+    `${layer("wave-back", 70, 26, phase)}${layer("wave-middle", 110, 22, phase + 2)}${layer("wave-front", 150, 18, phase + 4)}</div>`;
+  // The top set is the same water turned upside down, with a different phase so it doesn't mirror the bottom.
+  return gradients + set("waves-bottom", 0) + set("waves-top", 1);
 }
 
 function bambooSide(): string {
