@@ -87,49 +87,80 @@ function ripples(random: () => number = Math.random): string {
   return gradients + `<style>${keyframes}</style>` + spots;
 }
 
-/** Puffs (x, y, radius) that overlap into one soft cloud. */
-const CLOUD_PUFFS = [
-  [70, 96, 36],
-  [108, 74, 46],
-  [158, 60, 54],
-  [208, 76, 44],
-  [246, 96, 32],
-  [150, 98, 48],
-  [96, 104, 32],
-  [204, 104, 34],
-];
+/** A one-of-a-kind cloud shape: a row of puffs, tallest in the middle, on a flat base, with a shaded underside. */
+function cloudShape(random: () => number): string {
+  const puffy = random() < 0.65;
+  const base = 125;
+  const puffCount = 6 + Math.floor(random() * 6);
+  let body = `<ellipse cx="150" cy="${base}" rx="128" ry="${puffy ? 18 : 10}" />`;
+  let tallest = { x: 150, y: base };
+  for (let i = 0; i < puffCount; i++) {
+    const t = (i + 0.5) / puffCount;
+    const bell = Math.sin(Math.PI * t);
+    const radius = (puffy ? 20 + bell * 40 : 12 + bell * 16) * (0.75 + random() * 0.5);
+    const x = 28 + t * 244 + (random() - 0.5) * 22;
+    const y = base - radius * (puffy ? 0.55 : 0.3) - bell * (puffy ? 22 : 5) + (random() - 0.5) * 10;
+    if (y - radius < tallest.y) tallest = { x, y: y - radius };
+    body += `<circle cx="${round(x)}" cy="${round(y)}" r="${round(radius)}" />`;
+  }
+  if (puffy) {
+    for (let i = 0, extra = 1 + Math.floor(random() * 3); i < extra; i++) {
+      const radius = 22 + random() * 20;
+      const x = 95 + random() * 110;
+      const y = base - 62 - random() * 24;
+      if (y - radius < tallest.y) tallest = { x, y: y - radius };
+      body += `<circle cx="${round(x)}" cy="${round(y)}" r="${round(radius)}" />`;
+    }
+  }
+  let shade = "";
+  for (let i = 0; i < 3; i++) {
+    shade += `<ellipse cx="${round(70 + random() * 160)}" cy="${base - 6}" rx="${round(40 + random() * 40)}" ry="${puffy ? 14 : 7}" />`;
+  }
+  const flip = random() < 0.5 ? ` transform="translate(300 0) scale(-1 1)"` : "";
+  return (
+    `<g${flip}><g fill="url(#cloud-body)">${body}</g><g class="cloud-shade">${shade}</g>` +
+    `<ellipse cx="${round(tallest.x)}" cy="${round(tallest.y + 30)}" rx="70" ry="28" fill="url(#cloud-shine)" /></g>`
+  );
+}
 
-/** Cloud widths in pixels; each cloud wanders along its own random path. */
-const CLOUD_WIDTHS = [340, 260, 420, 300, 220];
+/** Cloud distances, far to near: far clouds are small, pale, hazy, and slow; near ones large, solid, and quicker. */
+const CLOUD_DEPTHS = [
+  { name: "far", count: 4, minWidth: 110, maxWidth: 190, spreadX: 30, spreadY: 8, minSeconds: 70, maxSeconds: 100 },
+  { name: "mid", count: 3, minWidth: 230, maxWidth: 330, spreadX: 60, spreadY: 18, minSeconds: 45, maxSeconds: 65 },
+  { name: "near", count: 2, minWidth: 440, maxWidth: 600, spreadX: 100, spreadY: 26, minSeconds: 28, maxSeconds: 40 },
+];
 
 function clouds(random: () => number = Math.random): string {
   const gradients = defs(
-    `<linearGradient id="cloud-body" x1="0" y1="0" x2="0" y2="1">` +
+    // One gradient across the whole cloud (not per puff), so it's lit from above as a single mass.
+    `<linearGradient id="cloud-body" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="145">` +
       `${stop(0, lighter(85), 0.95)}${stop(0.55, lighter(55), 0.85)}${stop(1, DECO, 0.7)}</linearGradient>` +
-      `<radialGradient id="cloud-shine" cx="0.45" cy="0.3" r="0.5">${stop(0, "white", 0.9)}${stop(1, "white", 0)}</radialGradient>`,
+      `<radialGradient id="cloud-shine" cx="0.5" cy="0.4" r="0.5">${stop(0, "white", 0.85)}${stop(1, "white", 0)}</radialGradient>`,
   );
-  const puffs = CLOUD_PUFFS.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" />`).join("");
   let keyframes = "";
-  const pieces = CLOUD_WIDTHS.map((width, i) => {
-    const name = `cloud-wander-${i}`;
-    keyframes += wanderKeyframes(name, random, 90, 32);
-    // Alternate clouds between the top and bottom edges so the middle stays clear.
-    const top = i % 2 === 0 ? -8 + random() * 16 : 70 + random() * 18;
-    const duration = 36 + random() * 24;
-    const style = [
-      `left:${round(random() * 100 - 20)}vw`,
-      `top:${round(top)}vh`,
-      `width:${width}px`,
-      `height:${round(width * 0.47)}px`,
-      `animation:${name} ${round(duration)}s ease-in-out ${round(-random() * duration)}s infinite alternate`,
-    ].join(";");
-    return (
-      `<svg class="deco-piece cloud" viewBox="0 0 300 140" style="${style}">` +
-      `<g fill="url(#cloud-body)">${puffs}<ellipse cx="150" cy="110" rx="122" ry="22" /></g>` +
-      `<ellipse cx="140" cy="62" rx="80" ry="34" fill="url(#cloud-shine)" /></svg>`
-    );
-  });
-  return gradients + `<style>${keyframes}</style>` + pieces.join("");
+  let pieces = "";
+  let index = 0;
+  for (const { name, count, minWidth, maxWidth, spreadX, spreadY, minSeconds, maxSeconds } of CLOUD_DEPTHS) {
+    for (let i = 0; i < count; i++, index++) {
+      const width = minWidth + random() * (maxWidth - minWidth);
+      const animation = `cloud-wander-${index}`;
+      keyframes += wanderKeyframes(animation, random, spreadX, spreadY);
+      // Alternate clouds between the top and bottom edges so the middle stays clear; near clouds hang off the edges.
+      const nearTop = index % 2 === 0;
+      const top = nearTop ? -10 + random() * 18 : 68 + random() * 22;
+      const left = name === "near" ? (i === 0 ? -25 : 60) + random() * 20 : random() * 100 - 15;
+      const duration = minSeconds + random() * (maxSeconds - minSeconds);
+      const style = [
+        `left:${round(left)}vw`,
+        `top:${round(top)}vh`,
+        `width:${round(width)}px`,
+        `height:${round(width * 0.55)}px`,
+        `animation:${animation} ${round(duration)}s ease-in-out ${round(-random() * duration)}s infinite alternate`,
+      ].join(";");
+      pieces += `<svg class="deco-piece cloud cloud-${name}" viewBox="0 0 300 165" style="${style}">${cloudShape(random)}</svg>`;
+    }
+  }
+  return gradients + `<style>${keyframes}</style>` + pieces;
 }
 
 /** An uneven swell made of three sine waves whose shape repeats every 800 units, so it can loop seamlessly. */
