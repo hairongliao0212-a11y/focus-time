@@ -36,7 +36,7 @@ export function defaultAppearance(prefersReducedMotion: boolean): Appearance {
   return { theme: "blush", decoration: "none", calm: prefersReducedMotion };
 }
 
-function isThemeId(value: unknown): value is ThemeId {
+export function isThemeId(value: unknown): value is ThemeId {
   return THEMES.some((theme) => theme.id === value);
 }
 

@@ -51,5 +51,6 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
 - **2026-10-11 — Calendar icon instead of tabs.** Hairong didn't like the Tasks/Calendar tab bar; a corner icon keeps the main screen cleaner.
 - **2026-10-11 — Decorations are realistic, soft, and clearly animated.** Hairong found the first outline-style versions too faint and cartoonish ("anime clouds"), wanted bigger shapes and more visible motion, and dropped petals/vines/sparkles in favor of clouds, waves, bamboo, tree shadow, and snow. The paintbrush moved from the top-left (didn't look pretty) to beside the calendar icon.
 - **2026-10-11 — Focus view in the app window, plus optional browser full screen.** Hairong wanted the timer full-screen when working on a task. iPhone Safari can't make web pages full screen, so the app view always fills the window and the ⤢ button appears only where the browser supports it. The timer sits at the exact center of the screen, with the task name above and buttons below.
+- 2026-10-11 — The Done celebration's emoji and encouraging messages match the chosen theme (e.g. Ocean: 🌊 "Another wave conquered! 🐚").
 
 ## Problems

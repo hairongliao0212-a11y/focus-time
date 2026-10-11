@@ -1,7 +1,8 @@
 import confetti from "canvas-confetti";
 import { initAppearance } from "./appearancePanel";
 import { initCalendar, renderCalendar } from "./calendarView";
-import { randomEncouragement } from "./encouragement";
+import { isThemeId } from "./appearance";
+import { celebrationEmoji, randomEncouragement } from "./encouragement";
 import { initFocusView, isFocusOpen, openFocus, renderFocus } from "./focusView";
 import { type FocusSession, liveSessions, loadSessions, saveSessions, stoppedSessions } from "./sessions";
 import {
@@ -44,6 +45,7 @@ const emptyMessage = document.querySelector<HTMLParagraphElement>("#empty-messag
 const focusHint = document.querySelector<HTMLParagraphElement>("#focus-hint")!;
 const celebration = document.querySelector<HTMLDivElement>("#celebration")!;
 const celebrationText = document.querySelector<HTMLParagraphElement>("#celebration-text")!;
+const celebrationEmojiLabel = document.querySelector<HTMLDivElement>("#celebration-emoji")!;
 const trashSection = document.querySelector<HTMLDetailsElement>("#trash-section")!;
 const trashCount = document.querySelector<HTMLSpanElement>("#trash-count")!;
 const trashList = document.querySelector<HTMLUListElement>("#deleted-tasks")!;
@@ -227,7 +229,10 @@ function tick(): void {
 function finish(task: Task): void {
   const done = completeTask(task, Date.now());
   update(replaceTask(done));
-  celebrate(`${randomEncouragement()}\n${done.name}: ${formatDuration(done.accumulatedMs)}`);
+  const theme = document.documentElement.dataset.theme;
+  const currentTheme = isThemeId(theme) ? theme : "blush";
+  celebrationEmojiLabel.textContent = celebrationEmoji(currentTheme);
+  celebrate(`${randomEncouragement(currentTheme)}\n${done.name}: ${formatDuration(done.accumulatedMs)}`);
 }
 
 let lastDeletedId: string | null = null;
