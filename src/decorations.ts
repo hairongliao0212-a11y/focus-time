@@ -34,24 +34,57 @@ function leafPath(length: number, width: number): string {
   return `M0 0C${round(l * 0.3)} ${-w} ${round(l * 0.7)} ${round(-w * 0.6)} ${l} 0C${round(l * 0.7)} ${round(w * 0.35)} ${round(l * 0.3)} ${round(w * 0.75)} 0 0Z`;
 }
 
-function ripples(): string {
+/** A random wandering path through four waypoints, each up to half the given spread (in vw and vh) from the start. */
+function wanderKeyframes(name: string, random: () => number, spreadX: number, spreadY: number): string {
+  const steps = [0, 25, 50, 75, 100].map((percent) => {
+    const x = percent === 0 ? 0 : round((random() - 0.5) * spreadX);
+    const y = percent === 0 ? 0 : round((random() - 0.5) * spreadY);
+    return `${percent}%{transform:translate(${x}vw,${y}vh)}`;
+  });
+  return `@keyframes ${name}{${steps.join("")}}`;
+}
+
+const RIPPLE_SPOTS = 7;
+
+/** Ripples like raindrops: spots of different sizes, shapes, and speeds, each drifting on its own path. */
+function ripples(random: () => number = Math.random): string {
   const gradients = defs(
     `<radialGradient id="ripple-glow">${stop(0, lighter(40), 0.35)}${stop(1, DECO, 0)}</radialGradient>`,
   );
-  const spot = (className: string) => {
-    const rings = [0, 1, 2, 3]
-      .map(
-        (i) =>
-          `<g class="ring" style="animation-delay:${-i * 2}s">` +
-          `<ellipse class="ring-light" rx="100" ry="58" /><ellipse class="ring-dark" rx="95" ry="55" /></g>`,
-      )
-      .join("");
-    return (
-      `<svg class="deco-piece ripple ${className}" viewBox="-150 -90 300 180">` +
-      `<ellipse rx="70" ry="40" fill="url(#ripple-glow)" />${rings}</svg>`
-    );
-  };
-  return gradients + spot("ripple-top-left") + spot("ripple-bottom-right") + spot("ripple-side");
+  let keyframes = "";
+  let spots = "";
+  for (let i = 0; i < RIPPLE_SPOTS; i++) {
+    const size = 220 + random() * 480;
+    const flatness = 0.45 + random() * 0.35;
+    const ringCount = 2 + Math.floor(random() * 3);
+    const spreadSeconds = 5 + random() * 7;
+    const rings = Array.from({ length: ringCount }, (_, ring) => {
+      const delay = -(ring * spreadSeconds) / ringCount - random() * 1.5;
+      return (
+        `<g class="ring" style="animation-duration:${round(spreadSeconds)}s;animation-delay:${round(delay)}s">` +
+        `<ellipse class="ring-light" rx="100" ry="${round(100 * flatness)}" />` +
+        `<ellipse class="ring-dark" rx="95" ry="${round(95 * flatness)}" /></g>`
+      );
+    }).join("");
+
+    // Keep spots toward the left and right edges, at any height.
+    const x = random() < 0.5 ? -10 + random() * 35 : 75 + random() * 35;
+    const y = -10 + random() * 120;
+    const name = `ripple-drift-${i}`;
+    keyframes += wanderKeyframes(name, random, 20, 16);
+    const driftSeconds = 30 + random() * 25;
+    const style = [
+      `left:calc(${round(x)}vw - ${round(size / 2)}px)`,
+      `top:calc(${round(y)}vh - ${round(size / 2)}px)`,
+      `width:${round(size)}px`,
+      `height:${round(size)}px`,
+      `animation:${name} ${round(driftSeconds)}s ease-in-out ${round(-random() * driftSeconds)}s infinite alternate`,
+    ].join(";");
+    spots +=
+      `<svg class="deco-piece ripple" viewBox="-150 -150 300 300" style="${style}">` +
+      `<ellipse rx="70" ry="${round(70 * flatness)}" fill="url(#ripple-glow)" />${rings}</svg>`;
+  }
+  return gradients + `<style>${keyframes}</style>` + spots;
 }
 
 /** Puffs (x, y, radius) that overlap into one soft cloud. */
@@ -69,16 +102,6 @@ const CLOUD_PUFFS = [
 /** Cloud widths in pixels; each cloud wanders along its own random path. */
 const CLOUD_WIDTHS = [340, 260, 420, 300, 220];
 
-/** A random wandering path: four waypoints up to about half the screen across and a sixth down. */
-function wanderKeyframes(name: string, random: () => number): string {
-  const steps = [0, 25, 50, 75, 100].map((percent) => {
-    const x = percent === 0 ? 0 : round((random() - 0.5) * 90);
-    const y = percent === 0 ? 0 : round((random() - 0.5) * 32);
-    return `${percent}%{transform:translate(${x}vw,${y}vh)}`;
-  });
-  return `@keyframes ${name}{${steps.join("")}}`;
-}
-
 function clouds(random: () => number = Math.random): string {
   const gradients = defs(
     `<linearGradient id="cloud-body" x1="0" y1="0" x2="0" y2="1">` +
@@ -89,7 +112,7 @@ function clouds(random: () => number = Math.random): string {
   let keyframes = "";
   const pieces = CLOUD_WIDTHS.map((width, i) => {
     const name = `cloud-wander-${i}`;
-    keyframes += wanderKeyframes(name, random);
+    keyframes += wanderKeyframes(name, random, 90, 32);
     // Alternate clouds between the top and bottom edges so the middle stays clear.
     const top = i % 2 === 0 ? -8 + random() * 16 : 70 + random() * 18;
     const duration = 36 + random() * 24;

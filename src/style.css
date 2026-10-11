@@ -710,33 +710,15 @@ button:active {
   overflow: visible;
 }
 
-/* Water ripples: rings with a bright edge and a soft shadow that spread out and fade. */
+/* Water ripples: like raindrops, rings with a bright edge and a soft shadow spread out and fade. */
+/* Position, size, speed, and drift for each spot are set randomly in decorations.ts. */
 .ripple {
-  width: 640px;
-  height: 384px;
   filter: blur(0.8px);
-}
-
-.ripple-top-left {
-  top: -150px;
-  left: -300px;
-}
-
-.ripple-bottom-right {
-  right: -300px;
-  bottom: -150px;
-}
-
-.ripple-side {
-  top: 48%;
-  left: -260px;
-  width: 460px;
-  height: 276px;
 }
 
 .ripple .ring {
   transform-box: view-box;
-  transform-origin: 150px 90px;
+  transform-origin: 150px 150px;
   animation: ripple-spread 8s ease-out infinite;
 }
 
