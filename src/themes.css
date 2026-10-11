@@ -85,7 +85,7 @@
   --deco: #c9ab84;
 }
 
-:root[data-theme="mono"] {
+:root[data-theme="ink"] {
   --bg: #f7f7f5;
   --card: #ffffff;
   --text: #1c1c1c;
@@ -188,7 +188,7 @@
     --deco: #8a6c48;
   }
 
-  :root[data-theme="mono"] {
+  :root[data-theme="ink"] {
     --bg: #121212;
     --card: #1d1d1d;
     --text: #f2f2f2;

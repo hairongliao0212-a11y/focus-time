@@ -182,9 +182,16 @@ function bambooForestSide(seed: number): string {
         const facingRight = random() < 0.5;
         stalk += bambooLeafCluster(facingRight ? x + width : x, 40 + random() * 560, facingRight, leafLength, random);
       }
-      layer += `<g transform="rotate(${round(lean)} ${round(x)} 1000)">${stalk}</g>`;
+      // Each stalk sways on its own random rhythm, so the grove never moves in step.
+      const duration = 5 + random() * 6;
+      const swayStyle = [
+        `transform-origin:${round(x + width / 2)}px 1000px`,
+        `animation-duration:${round(duration)}s`,
+        `animation-delay:${round(-random() * duration)}s`,
+      ].join(";");
+      layer += `<g transform="rotate(${round(lean)} ${round(x)} 1000)"><g class="stalk-sway" style="${swayStyle}">${stalk}</g></g>`;
     }
-    return `<g class="bamboo-layer bamboo-${name}">${layer}</g>`;
+    return `<g class="bamboo-${name}">${layer}</g>`;
   }).join("");
 }
 

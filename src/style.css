@@ -914,29 +914,32 @@ button:active {
   opacity: 0.6;
 }
 
-.bamboo-layer {
-  transform-box: view-box;
-  transform-origin: 130px 1000px;
-  animation: sway 7s ease-in-out infinite alternate;
-}
-
 .bamboo-far {
   opacity: 0.35;
   filter: url(#bamboo-haze-far);
-  animation-name: sway-gentle;
-  animation-duration: 11s;
 }
 
 .bamboo-mid {
   opacity: 0.6;
   filter: url(#bamboo-haze-mid);
-  animation-duration: 8.5s;
-  animation-direction: alternate-reverse;
 }
 
 .bamboo-near {
   opacity: 0.95;
-  animation-duration: 6.5s;
+}
+
+/* Timing and pivot for each stalk are set individually in decorations.ts. */
+.stalk-sway {
+  transform-box: view-box;
+  animation: sway 7s ease-in-out infinite alternate;
+}
+
+.bamboo-far .stalk-sway {
+  animation-name: sway-gentle;
+}
+
+.bamboo-mid .stalk-sway {
+  animation-name: sway-mid;
 }
 
 .flutter {
@@ -958,6 +961,15 @@ button:active {
   }
   to {
     transform: rotate(0.8deg);
+  }
+}
+
+@keyframes sway-mid {
+  from {
+    transform: rotate(-1.4deg);
+  }
+  to {
+    transform: rotate(1.5deg);
   }
 }
 
