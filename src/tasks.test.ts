@@ -3,12 +3,10 @@ import { describe, expect, it } from "vitest";
 import {
   completeTask,
   createTask,
-  deleteTask,
   elapsedMs,
   formatDuration,
   loadTasks,
   pauseTask,
-  restoreTask,
   saveTasks,
   startTask,
 } from "./tasks";
@@ -49,30 +47,6 @@ describe("task timer", () => {
     const done = completeTask(tasks[0], 7 * MINUTE);
     expect(done.completed).toBe(true);
     expect(elapsedMs(done, 60 * MINUTE)).toBe(7 * MINUTE);
-  });
-});
-
-describe("deleting", () => {
-  it("removes the task, and Undo puts it back in the same place with its time", () => {
-    const [a, b, c] = [createTask("A"), { ...createTask("B"), accumulatedMs: 5 * MINUTE }, createTask("C")];
-    const { tasks, deleted } = deleteTask([a, b, c], b.id);
-    expect(tasks.map((task) => task.name)).toEqual(["A", "C"]);
-
-    const restored = restoreTask(tasks, deleted!, 0);
-    expect(restored.map((task) => task.name)).toEqual(["A", "B", "C"]);
-    expect(restored[1].accumulatedMs).toBe(5 * MINUTE);
-  });
-
-  it("keeps only one timer running when a running task is restored", () => {
-    let tasks = [createTask("Old"), createTask("New")];
-    tasks = startTask(tasks, tasks[0].id, 0);
-    const { tasks: remaining, deleted } = deleteTask(tasks, tasks[0].id);
-    const started = startTask(remaining, remaining[0].id, 1 * MINUTE);
-
-    const restored = restoreTask(started, deleted!, 2 * MINUTE);
-    expect(restored[0].runningSince).toBe(0);
-    expect(restored[1].runningSince).toBeNull();
-    expect(restored[1].accumulatedMs).toBe(1 * MINUTE);
   });
 });
 

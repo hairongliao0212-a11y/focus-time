@@ -127,6 +127,12 @@ button:active {
   color: var(--accent-text);
 }
 
+.danger {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
 .secondary {
   background: var(--soft);
   color: var(--soft-text);
@@ -207,6 +213,36 @@ button:active {
 
 .task-actions button {
   flex: 1;
+}
+
+#trash-section {
+  margin-top: 36px;
+}
+
+#trash-section summary {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 600;
+  font-variant-numeric: lining-nums;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 8px 0;
+}
+
+.trash-note {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.task.deleted {
+  background: transparent;
+  border-style: dashed;
+}
+
+.deleted-details {
+  font-size: 0.9rem;
+  color: var(--muted);
 }
 
 .empty {

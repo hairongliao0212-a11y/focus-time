@@ -4,19 +4,29 @@ import {
   type Task,
   completeTask,
   createTask,
-  type DeletedTask,
-  deleteTask,
   elapsedMs,
   formatDuration,
   loadTasks,
   pauseTask,
-  restoreTask,
   saveTasks,
   startTask,
 } from "./tasks";
+import {
+  type DeletedEntry,
+  RETENTION_DAYS,
+  daysLeft,
+  deleteForever,
+  loadTrash,
+  moveToTrash,
+  purgeExpired,
+  restoreFromTrash,
+  saveTrash,
+} from "./trash";
 import "./style.css";
 
 let tasks: Task[] = loadTasks();
+let trash: DeletedEntry[] = purgeExpired(loadTrash(), Date.now());
+saveTrash(trash);
 
 const form = document.querySelector<HTMLFormElement>("#new-task-form")!;
 const nameInput = document.querySelector<HTMLInputElement>("#new-task-name")!;
@@ -26,13 +36,18 @@ const completedSection = document.querySelector<HTMLElement>("#completed-section
 const emptyMessage = document.querySelector<HTMLParagraphElement>("#empty-message")!;
 const celebration = document.querySelector<HTMLDivElement>("#celebration")!;
 const celebrationText = document.querySelector<HTMLParagraphElement>("#celebration-text")!;
+const trashSection = document.querySelector<HTMLDetailsElement>("#trash-section")!;
+const trashCount = document.querySelector<HTMLSpanElement>("#trash-count")!;
+const trashList = document.querySelector<HTMLUListElement>("#deleted-tasks")!;
 const undoBar = document.querySelector<HTMLDivElement>("#undo-bar")!;
 const undoMessage = document.querySelector<HTMLSpanElement>("#undo-message")!;
 const undoButton = document.querySelector<HTMLButtonElement>("#undo-button")!;
 
-function update(newTasks: Task[]): void {
+function update(newTasks: Task[], newTrash: DeletedEntry[] = trash): void {
   tasks = newTasks;
+  trash = newTrash;
   saveTasks(tasks);
+  saveTrash(trash);
   render();
 }
 
@@ -83,6 +98,55 @@ function renderTask(task: Task): HTMLLIElement {
   return item;
 }
 
+function daysLeftLabel(entry: DeletedEntry): string {
+  const days = daysLeft(entry, Date.now());
+  return days === 1 ? "1 day left" : `${days} days left`;
+}
+
+/** Permanent deletion needs a second tap within 3 seconds, so one stray tap can't lose a task. */
+function deleteForeverButton(entry: DeletedEntry): HTMLButtonElement {
+  let armed = false;
+  const element = button("Delete forever", "danger", () => {
+    if (armed) {
+      update(tasks, deleteForever(trash, entry.task.id));
+      return;
+    }
+    armed = true;
+    element.textContent = "Tap again to delete";
+    window.setTimeout(() => {
+      armed = false;
+      element.textContent = "Delete forever";
+    }, 3000);
+  });
+  return element;
+}
+
+function renderDeletedEntry(entry: DeletedEntry): HTMLLIElement {
+  const item = document.createElement("li");
+  item.className = "task deleted";
+
+  const name = document.createElement("span");
+  name.className = "task-name";
+  name.textContent = entry.task.name;
+
+  const details = document.createElement("span");
+  details.className = "deleted-details";
+  details.textContent = `${formatDuration(entry.task.accumulatedMs)} · ${daysLeftLabel(entry)}`;
+
+  const actions = document.createElement("div");
+  actions.className = "task-actions";
+  actions.append(
+    button("Restore", "secondary", () => {
+      const result = restoreFromTrash(tasks, trash, entry.task.id);
+      update(result.tasks, result.trash);
+    }),
+    deleteForeverButton(entry),
+  );
+
+  item.append(name, details, actions);
+  return item;
+}
+
 function render(): void {
   const active = tasks.filter((task) => !task.completed);
   const completed = tasks.filter((task) => task.completed);
@@ -92,6 +156,9 @@ function render(): void {
   emptyMessage.textContent =
     completed.length > 0 ? "All caught up! 🎉 Add a new task above." : "No tasks yet. Add one above to get started!";
   completedSection.hidden = completed.length === 0;
+  trashList.replaceChildren(...trash.map(renderDeletedEntry));
+  trashCount.textContent = trash.length.toString();
+  trashSection.hidden = trash.length === 0;
 }
 
 /** Updates only the time labels each second, so buttons are not rebuilt mid-tap. */
@@ -110,14 +177,13 @@ function finish(task: Task): void {
   celebrate(`${randomEncouragement()}\n${done.name}: ${formatDuration(done.accumulatedMs)}`);
 }
 
-let lastDeleted: DeletedTask | null = null;
+let lastDeletedId: string | null = null;
 let hideUndoTimer: number | undefined;
 
 function remove(task: Task): void {
-  const result = deleteTask(tasks, task.id);
-  if (result.deleted === null) return;
-  lastDeleted = result.deleted;
-  update(result.tasks);
+  const result = moveToTrash(tasks, trash, task.id, Date.now());
+  lastDeletedId = task.id;
+  update(result.tasks, result.trash);
   undoMessage.textContent = `Deleted "${task.name}"`;
   undoBar.hidden = false;
   window.clearTimeout(hideUndoTimer);
@@ -126,11 +192,14 @@ function remove(task: Task): void {
 
 function hideUndo(): void {
   undoBar.hidden = true;
-  lastDeleted = null;
+  lastDeletedId = null;
 }
 
 undoButton.addEventListener("click", () => {
-  if (lastDeleted !== null) update(restoreTask(tasks, lastDeleted, Date.now()));
+  if (lastDeletedId !== null) {
+    const result = restoreFromTrash(tasks, trash, lastDeletedId);
+    update(result.tasks, result.trash);
+  }
   window.clearTimeout(hideUndoTimer);
   hideUndo();
 });
@@ -163,5 +232,6 @@ form.addEventListener("submit", (event) => {
   nameInput.value = "";
 });
 
+document.querySelector("#retention-days")!.textContent = RETENTION_DAYS.toString();
 render();
 window.setInterval(tick, 1000);

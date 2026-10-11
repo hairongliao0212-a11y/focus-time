@@ -29,6 +29,12 @@
         <h2>Completed</h2>
         <ul id="completed-tasks" class="task-list"></ul>
       </section>
+
+      <details id="trash-section" hidden>
+        <summary>Recently deleted (<span id="trash-count">0</span>)</summary>
+        <p class="trash-note">Deleted tasks are kept for <span id="retention-days"></span> days, then removed for good.</p>
+        <ul id="deleted-tasks" class="task-list"></ul>
+      </details>
     </main>
 
     <div id="celebration" role="status" hidden>
