@@ -43,8 +43,8 @@ const celebrationText = document.querySelector<HTMLParagraphElement>("#celebrati
 const trashSection = document.querySelector<HTMLDetailsElement>("#trash-section")!;
 const trashCount = document.querySelector<HTMLSpanElement>("#trash-count")!;
 const trashList = document.querySelector<HTMLUListElement>("#deleted-tasks")!;
-const tasksTab = document.querySelector<HTMLButtonElement>("#tasks-tab")!;
-const calendarTab = document.querySelector<HTMLButtonElement>("#calendar-tab")!;
+const calendarToggle = document.querySelector<HTMLButtonElement>("#calendar-toggle")!;
+const backToTasks = document.querySelector<HTMLButtonElement>("#back-to-tasks")!;
 const tasksView = document.querySelector<HTMLElement>("#tasks-view")!;
 const calendarView = document.querySelector<HTMLElement>("#calendar-view")!;
 const undoBar = document.querySelector<HTMLDivElement>("#undo-bar")!;
@@ -69,8 +69,8 @@ function showView(view: "tasks" | "calendar"): void {
   const showCalendar = view === "calendar";
   tasksView.hidden = showCalendar;
   calendarView.hidden = !showCalendar;
-  tasksTab.setAttribute("aria-pressed", String(!showCalendar));
-  calendarTab.setAttribute("aria-pressed", String(showCalendar));
+  calendarToggle.setAttribute("aria-pressed", String(showCalendar));
+  calendarToggle.setAttribute("aria-label", showCalendar ? "Close calendar" : "Open calendar");
   if (showCalendar) renderCalendar();
 }
 
@@ -265,8 +265,8 @@ document.addEventListener("keydown", (event) => {
   update(togglePlayPause(tasks, Date.now()));
 });
 
-tasksTab.addEventListener("click", () => showView("tasks"));
-calendarTab.addEventListener("click", () => showView("calendar"));
+calendarToggle.addEventListener("click", () => showView(calendarView.hidden ? "calendar" : "tasks"));
+backToTasks.addEventListener("click", () => showView("tasks"));
 initCalendar(() => [...sessions, ...liveSessions(tasks, Date.now())]);
 
 document.querySelector("#retention-days")!.textContent = RETENTION_DAYS.toString();

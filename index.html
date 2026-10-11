@@ -13,14 +13,20 @@
   </head>
   <body>
     <main>
-      <h1>Focus Time</h1>
+      <header class="app-header">
+        <h1>Focus Time</h1>
+        <button id="calendar-toggle" type="button" class="icon-button" aria-label="Open calendar" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+            <rect x="3.5" y="5" width="17" height="15.5" rx="3" />
+            <path d="M3.5 10h17M8 3v4M16 3v4" />
+            <circle cx="8.5" cy="14.5" r="1" class="dot" />
+            <circle cx="12" cy="14.5" r="1" class="dot" />
+            <circle cx="15.5" cy="14.5" r="1" class="dot" />
+          </svg>
+        </button>
+      </header>
       <p class="subtitle">A little bit at a time ♡ Pick a task and press Start.</p>
       <p class="keyboard-hint">Tip: press <kbd>Space</kbd> to pause or resume.</p>
-
-      <nav class="tabs" aria-label="Views">
-        <button id="tasks-tab" type="button" class="tab" aria-pressed="true">Tasks</button>
-        <button id="calendar-tab" type="button" class="tab" aria-pressed="false">Calendar</button>
-      </nav>
 
       <section id="tasks-view">
         <form id="new-task-form">
@@ -45,6 +51,7 @@
       </section>
 
       <section id="calendar-view" hidden>
+        <button id="back-to-tasks" type="button" class="back-link">‹ Tasks</button>
         <div class="month-nav">
           <button id="previous-month" type="button" class="month-arrow" aria-label="Previous month">‹</button>
           <h2 id="month-label"></h2>

@@ -15,6 +15,7 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
 - 2026-10-11 — Space bar works as play/pause on a laptop: pauses the running task, or resumes the most recently paused one; ignored while typing. A tip shows on laptops only.
 - 2026-10-11 — All text uses the Cormorant Garamond serif (upright; only the title is italic), slightly larger and darker for readability.
 - 2026-10-11 — Calendar: every work session is recorded (split at midnight, kept for deleted tasks); a month grid shaded by focus time, a task filter, a per-task breakdown for the tapped day, a month total, and weekly totals.
+- 2026-10-11 — Calendar opens from a small calendar icon in the top-right corner (tap again or "‹ Tasks" to go back) instead of tabs.
 
 ## Next
 
@@ -38,5 +39,6 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
 - **2026-10-11 — Keep deleted tasks for 14 days.** Hairong wanted a way to get tasks back later, like a recycle bin; deleting pauses the timer so days in the history don't count as work. Delete forever takes two taps instead of a popup.
 - **2026-10-11 — Space = play/pause like a music player.** Hairong chose this over pause-only, so one key steps away from and back into work.
 - **2026-10-11 — Calendar records sessions from now on.** Earlier time was saved only as one total per task, so it can't be placed on dates. Deleted tasks' time stays in the calendar because the work really happened (Hairong's call). Weeks start Monday; dates always in English.
+- **2026-10-11 — Calendar icon instead of tabs.** Hairong didn't like the Tasks/Calendar tab bar; a corner icon keeps the main screen cleaner.
 
 ## Problems
