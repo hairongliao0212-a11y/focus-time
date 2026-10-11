@@ -173,7 +173,8 @@ function bambooForestSide(seed: number): string {
       const x = random() * maxX;
       const lean = (random() - 0.5) * 5;
       const nodeGap = 70 + width * 6;
-      let stalk = `<rect class="stalk" x="${round(x)}" y="-60" width="${round(width)}" height="1060" rx="${round(width / 2)}" />`;
+      // Stalks run past both the top and bottom of the screen, so neither end is ever visible.
+      let stalk = `<rect class="stalk" x="${round(x)}" y="-60" width="${round(width)}" height="1160" rx="1" />`;
       for (let y = 1000 - nodeGap * (0.5 + random()); y > -40; y -= nodeGap) {
         stalk += `<rect class="node" x="${round(x - 0.8)}" y="${round(y)}" width="${round(width + 1.6)}" height="${round(Math.max(2, width / 5))}" rx="1" />`;
       }
