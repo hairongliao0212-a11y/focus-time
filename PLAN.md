@@ -23,11 +23,12 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
 - 2026-10-11 — Each bamboo stalk sways on its own random rhythm instead of whole sides moving in step; stalks extend past the bottom of the screen so their bases never show.
 - 2026-10-11 — Water ripples behave like raindrops: random spots, sizes, ring counts, speeds, and drift each visit.
 - 2026-10-11 — Clouds have unique random shapes at three distances (far: small and hazy; near: large and solid) and are shaded as one mass, with lumpy soft bases (no flat oval underneath); cloud banks fill each corner like the view from a plane window. 13 free-floating clouds; clouds in the corner banks sway and billow individually; about half the drifting clouds move mostly up and down, and some start in the middle of the screen.
+- 2026-10-11 — Weekly and monthly calendar totals show tenths of a minute (e.g. "2h 05.5m"), rounded down; the day breakdown is unchanged.
 
 ## Next
 
-1. Gentle celebrations at time marks (e.g. every 15 minutes) that appear in a corner and fade out without interrupting.
-2. YouTube looper: paste a link, video/music repeats while working.
+1. YouTube looper: paste a link, video/music repeats while working.
+2. Gentle celebrations at time marks (e.g. every 15 minutes) that appear in a corner and fade out without interrupting.
 3. Host on GitHub Pages so a classmate can open it from a link.
 
 ## Decisions

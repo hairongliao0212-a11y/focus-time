@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from "vitest";
-import { formatShortDuration, monthWeeks } from "./calendar";
+import { formatPreciseDuration, formatShortDuration, monthWeeks } from "./calendar";
 import { dailyTotals, dayKey, dayTotal, liveSessions, loadSessions, saveSessions, stoppedSessions } from "./sessions";
 import { completeTask, createTask, pauseTask, startTask, togglePlayPause } from "./tasks";
 import { moveToTrash } from "./trash";
@@ -80,5 +80,13 @@ describe("calendar layout", () => {
   it("formats short totals", () => {
     expect(formatShortDuration(45 * MINUTE)).toBe("45m");
     expect(formatShortDuration(125 * MINUTE)).toBe("2h 05m");
+  });
+
+  it("shows week and month totals to a tenth of a minute, never rounding up", () => {
+    expect(formatPreciseDuration(0)).toBe("0m");
+    expect(formatPreciseDuration(40_000)).toBe("0.6m");
+    expect(formatPreciseDuration(45.3 * MINUTE)).toBe("45.3m");
+    expect(formatPreciseDuration(125.5 * MINUTE)).toBe("2h 05.5m");
+    expect(formatPreciseDuration(59.97 * MINUTE)).toBe("59.9m");
   });
 });

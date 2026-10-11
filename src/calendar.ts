@@ -23,6 +23,15 @@ export function formatShortDuration(ms: number): string {
   return hours > 0 ? `${hours}h ${minutes.toString().padStart(2, "0")}m` : `${minutes}m`;
 }
 
+/** Week and month total to a tenth of a minute, such as "0.7m" or "2h 05.5m"; rounds down so it never overstates. */
+export function formatPreciseDuration(ms: number): string {
+  if (ms <= 0) return "0m";
+  const totalTenths = Math.floor(ms / 6_000);
+  const hours = Math.floor(totalTenths / 600);
+  const minutes = ((totalTenths % 600) / 10).toFixed(1);
+  return hours > 0 ? `${hours}h ${minutes.padStart(4, "0")}m` : `${minutes}m`;
+}
+
 /** How dark to shade a day, from 0 (no focus) to 4 (two hours or more). */
 export function shadeLevel(ms: number): number {
   const minutes = ms / 60_000;

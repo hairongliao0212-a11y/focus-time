@@ -1,4 +1,4 @@
-import { formatShortDuration, monthWeeks, shadeLevel } from "./calendar";
+import { formatPreciseDuration, formatShortDuration, monthWeeks, shadeLevel } from "./calendar";
 import { type DailyTotals, type FocusSession, dailyTotals, dayKey, dayTotal } from "./sessions";
 import { formatDuration } from "./tasks";
 
@@ -119,7 +119,7 @@ function renderWeekStats(totals: DailyTotals, weeks: Date[][]): void {
       range.textContent = `${shortDate(week[0])} – ${shortDate(week[6])}`;
       const total = document.createElement("span");
       total.className = "week-total";
-      total.textContent = formatShortDuration(sumDays(totals, week));
+      total.textContent = formatPreciseDuration(sumDays(totals, week));
       item.append(range, total);
       return item;
     }),
@@ -138,7 +138,7 @@ export function renderCalendar(): void {
   });
   renderTaskFilter(sessions);
   calendarEmpty.hidden = sessions.length > 0;
-  monthTotal.textContent = `This month: ${formatShortDuration(sumDays(totals, daysInMonth))}`;
+  monthTotal.textContent = `This month: ${formatPreciseDuration(sumDays(totals, daysInMonth))}`;
   renderGrid(totals, weeks);
   renderDayDetails(totals);
   renderWeekStats(totals, weeks);
