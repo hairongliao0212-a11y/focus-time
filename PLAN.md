@@ -13,6 +13,7 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
 - 2026-10-11 — Delete a task with the × on its card; an Undo bar shows for 5 seconds.
 - 2026-10-11 — Recently deleted: deleted tasks are kept 14 days (paused) in a folded section with Restore and two-tap Delete forever, then removed automatically.
 - 2026-10-11 — Space bar works as play/pause on a laptop: pauses the running task, or resumes the most recently paused one; ignored while typing. A tip shows on laptops only.
+- 2026-10-11 — All text uses the Cormorant Garamond serif (upright; only the title is italic), slightly larger and darker for readability.
 
 ## Next
 

@@ -2,7 +2,7 @@
   --bg: #fdf4f4;
   --card: #ffffff;
   --text: #4a3a45;
-  --muted: #a07f92;
+  --muted: #8a6679;
   --border: #f3dce3;
   --running-bg: #fff8fb;
   --running-border: #e3a9c2;
@@ -13,8 +13,8 @@
   --soft: #f6e6ec;
   --soft-text: #8a4d68;
   --font-serif: "Cormorant Garamond", Georgia, serif;
-  --font-sans: Inter, system-ui, -apple-system, sans-serif;
-  font-family: var(--font-sans);
+  font-family: var(--font-serif);
+  font-weight: 500;
   color: var(--text);
   background: var(--bg);
 }
@@ -71,14 +71,14 @@ h2 {
 
 .subtitle {
   margin: 4px 0 24px;
-  font-size: 0.9rem;
+  font-size: 1.15rem;
   color: var(--muted);
 }
 
 .keyboard-hint {
   display: none;
   margin: -16px 0 24px;
-  font-size: 0.8rem;
+  font-size: 1rem;
   color: var(--muted);
 }
 
@@ -107,7 +107,7 @@ kbd {
   min-width: 0;
   padding: 12px 16px;
   font: inherit;
-  font-size: 1rem;
+  font-size: 1.2rem;
   border: 1px solid var(--border);
   border-radius: 16px;
   background: var(--card);
@@ -127,8 +127,9 @@ button {
   min-height: 44px;
   padding: 0 20px;
   font: inherit;
-  font-size: 0.95rem;
+  font-size: 1.15rem;
   font-weight: 600;
+  letter-spacing: 0.02em;
   border: none;
   border-radius: 16px;
   cursor: pointer;
@@ -253,7 +254,7 @@ button:active {
 
 .trash-note {
   margin: 4px 0 0;
-  font-size: 0.85rem;
+  font-size: 1.05rem;
   color: var(--muted);
 }
 
@@ -263,12 +264,14 @@ button:active {
 }
 
 .deleted-details {
-  font-size: 0.9rem;
+  font-size: 1.1rem;
+  font-variant-numeric: lining-nums;
   color: var(--muted);
 }
 
 .empty {
   margin-top: 28px;
+  font-size: 1.2rem;
   text-align: center;
   color: var(--muted);
 }
@@ -296,6 +299,7 @@ button:active {
 }
 
 #undo-message {
+  font-size: 1.1rem;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
