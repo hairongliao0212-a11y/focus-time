@@ -128,9 +128,9 @@ function cloudShape(random: () => number): string {
 
 /** Cloud distances, far to near: far clouds are small, pale, hazy, and slow; near ones large, solid, and quicker. */
 const CLOUD_DEPTHS = [
-  { name: "far", count: 6, minWidth: 110, maxWidth: 190, spreadX: 30, spreadY: 8, minSeconds: 70, maxSeconds: 100 },
-  { name: "mid", count: 4, minWidth: 230, maxWidth: 330, spreadX: 60, spreadY: 18, minSeconds: 45, maxSeconds: 65 },
-  { name: "near", count: 3, minWidth: 440, maxWidth: 600, spreadX: 100, spreadY: 26, minSeconds: 28, maxSeconds: 40 },
+  { name: "far", count: 6, minWidth: 110, maxWidth: 190, spreadX: 30, spreadY: 30, minSeconds: 70, maxSeconds: 100 },
+  { name: "mid", count: 4, minWidth: 230, maxWidth: 330, spreadX: 60, spreadY: 45, minSeconds: 45, maxSeconds: 65 },
+  { name: "near", count: 3, minWidth: 440, maxWidth: 600, spreadX: 100, spreadY: 55, minSeconds: 28, maxSeconds: 40 },
 ];
 
 function clouds(random: () => number = Math.random): string {
@@ -147,10 +147,12 @@ function clouds(random: () => number = Math.random): string {
     for (let i = 0; i < count; i++, index++) {
       const width = minWidth + random() * (maxWidth - minWidth);
       const animation = `cloud-wander-${index}`;
-      keyframes += wanderKeyframes(animation, random, spreadX, spreadY);
-      // Alternate clouds between the top and bottom edges so the middle stays clear; near clouds hang off the edges.
-      const nearTop = index % 2 === 0;
-      const top = nearTop ? -10 + random() * 18 : 68 + random() * 22;
+      // About half the clouds drift mostly up and down; the rest diagonally or sideways.
+      const mostlyVertical = random() < 0.5;
+      keyframes += wanderKeyframes(animation, random, mostlyVertical ? spreadX * 0.3 : spreadX, spreadY);
+      // Spread starting heights across the top, middle, and bottom; near clouds stay at the top or bottom edges.
+      const band = name === "near" ? index % 2 : index % 3;
+      const top = [-10 + random() * 18, 68 + random() * 22, 28 + random() * 30][band];
       const left = name === "near" ? [-25, 60, 20][i] + random() * 20 : random() * 100 - 15;
       const duration = minSeconds + random() * (maxSeconds - minSeconds);
       const style = [
@@ -196,10 +198,10 @@ function cloudBank(random: () => number): string {
   return placed
     .map(({ x, y, scale }) => {
       // Each cloud in the pile sways a little on its own, so the bank billows instead of sliding as one block.
-      const duration = 6 + random() * 7;
+      const duration = 5 + random() * 5;
       const sway = [
-        `--sway-x:${round(6 + random() * 12)}px`,
-        `--sway-y:${round(3 + random() * 6)}px`,
+        `--sway-x:${round(20 + random() * 25)}px`,
+        `--sway-y:${round(10 + random() * 15)}px`,
         `animation-duration:${round(duration)}s`,
         `animation-delay:${round(-random() * duration)}s`,
       ].join(";");

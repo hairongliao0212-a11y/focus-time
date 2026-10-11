@@ -783,15 +783,18 @@ button:active {
 }
 
 .bank-sway {
-  animation: bank-sway 9s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bank-sway 8s ease-in-out infinite alternate;
 }
 
+/* Clouds in the corner piles shift and gently swell, like they're billowing. */
 @keyframes bank-sway {
   from {
-    transform: translate(calc(-1 * var(--sway-x)), calc(-1 * var(--sway-y)));
+    transform: translate(calc(-1 * var(--sway-x)), calc(-1 * var(--sway-y))) scale(0.97);
   }
   to {
-    transform: translate(var(--sway-x), var(--sway-y));
+    transform: translate(var(--sway-x), var(--sway-y)) scale(1.04);
   }
 }
 
