@@ -141,6 +141,7 @@ button:active {
 }
 
 .task {
+  position: relative;
   display: grid;
   gap: 2px;
   padding: 16px 18px;
@@ -154,7 +155,30 @@ button:active {
   border-color: var(--running-border);
 }
 
+.delete {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  min-height: 0;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  font-size: 1.4rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--muted);
+  background: transparent;
+  border-radius: 50%;
+}
+
+@media (hover: hover) {
+  .delete:hover {
+    background: var(--soft);
+  }
+}
+
 .task-name {
+  padding-right: 32px;
   font-family: var(--font-serif);
   font-size: 1.35rem;
   font-weight: 600;
@@ -189,6 +213,48 @@ button:active {
   margin-top: 28px;
   text-align: center;
   color: var(--muted);
+}
+
+#undo-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  width: min(calc(100% - 32px), 528px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 8px 8px 18px;
+  border-radius: 18px;
+  background: var(--text);
+  color: var(--bg);
+  animation: slide-up 0.25s ease-out;
+  z-index: 5;
+}
+
+#undo-bar[hidden] {
+  display: none;
+}
+
+#undo-message {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#undo-button {
+  flex-shrink: 0;
+  background: transparent;
+  color: var(--bg);
+  text-decoration: underline;
+}
+
+@keyframes slide-up {
+  from {
+    transform: translate(-50%, 20px);
+    opacity: 0;
+  }
 }
 
 #celebration {

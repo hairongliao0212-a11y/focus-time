@@ -44,6 +44,25 @@ export function completeTask(task: Task, now: number): Task {
   return { ...pauseTask(task, now), completed: true };
 }
 
+export interface DeletedTask {
+  task: Task;
+  /** Position in the list before deletion, so Undo can put it back in place. */
+  index: number;
+}
+
+export function deleteTask(tasks: Task[], id: string): { tasks: Task[]; deleted: DeletedTask | null } {
+  const index = tasks.findIndex((task) => task.id === id);
+  if (index === -1) return { tasks, deleted: null };
+  return { tasks: tasks.filter((task) => task.id !== id), deleted: { task: tasks[index], index } };
+}
+
+/** Puts a deleted task back. A restored running task pauses any other running task. */
+export function restoreTask(tasks: Task[], deleted: DeletedTask, now: number): Task[] {
+  const others = deleted.task.runningSince === null ? tasks : tasks.map((task) => pauseTask(task, now));
+  const index = Math.min(deleted.index, others.length);
+  return [...others.slice(0, index), deleted.task, ...others.slice(index)];
+}
+
 export function formatDuration(ms: number): string {
   const totalSeconds = Math.floor(ms / 1000);
   const hours = Math.floor(totalSeconds / 3600);

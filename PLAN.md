@@ -10,10 +10,11 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
 
 - 2026-10-11 — Milestone 1: add tasks; start/pause/resume a count-up timer that keeps counting while the page is closed; Done shows confetti and an encouraging message; completed tasks can be reopened; everything survives a refresh (saved in localStorage).
 - 2026-10-11 — Restyle: blush colors and rounded cards (option C) with Cormorant Garamond serif (option A's font); matching dark mode; renamed to "Focus Time".
+- 2026-10-11 — Delete a task with the × on its card; an Undo bar shows for 5 seconds.
 
 ## Next
 
-1. Delete a task: small × on each card, Undo bar for a few seconds instead of a confirmation popup.
+1. Recently deleted: deleted tasks kept for 14 days in a folded section, with Restore and Delete forever; purged automatically after 14 days.
 2. Gentle celebrations at time marks (e.g. every 15 minutes) that appear in a corner and fade out without interrupting.
 3. YouTube looper: paste a link, video/music repeats while working.
 4. Host on GitHub Pages so a classmate can open it from a link.
@@ -30,5 +31,6 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
 - **2026-10-11 — Only one timer runs at a time.** Starting a task pauses others, keeping totals honest. Suggested by Claude.
 - **2026-10-06 — Installed Node with nvm** (no Homebrew/Node on the Mac); nvm needs no admin password. Alternative: the nodejs.org installer.
 - **2026-10-11 — Style: option C's colors with option A's font.** Hairong wanted the app more elegant and refined (更精致); chose from three mockups (classic serif, quiet minimal, soft and sweet).
+- **2026-10-11 — Delete uses Undo, not a confirmation popup.** Hairong preferred this: popups are annoying on a phone, and Undo still protects against mis-taps.
 
 ## Problems

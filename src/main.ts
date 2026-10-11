@@ -4,10 +4,13 @@ import {
   type Task,
   completeTask,
   createTask,
+  type DeletedTask,
+  deleteTask,
   elapsedMs,
   formatDuration,
   loadTasks,
   pauseTask,
+  restoreTask,
   saveTasks,
   startTask,
 } from "./tasks";
@@ -23,6 +26,9 @@ const completedSection = document.querySelector<HTMLElement>("#completed-section
 const emptyMessage = document.querySelector<HTMLParagraphElement>("#empty-message")!;
 const celebration = document.querySelector<HTMLDivElement>("#celebration")!;
 const celebrationText = document.querySelector<HTMLParagraphElement>("#celebration-text")!;
+const undoBar = document.querySelector<HTMLDivElement>("#undo-bar")!;
+const undoMessage = document.querySelector<HTMLSpanElement>("#undo-message")!;
+const undoButton = document.querySelector<HTMLButtonElement>("#undo-button")!;
 
 function update(newTasks: Task[]): void {
   tasks = newTasks;
@@ -70,7 +76,10 @@ function renderTask(task: Task): HTMLLIElement {
     actions.append(button("Done", "done", () => finish(task)));
   }
 
-  item.append(name, time, actions);
+  const deleteButton = button("×", "delete", () => remove(task));
+  deleteButton.setAttribute("aria-label", `Delete ${task.name}`);
+
+  item.append(deleteButton, name, time, actions);
   return item;
 }
 
@@ -100,6 +109,31 @@ function finish(task: Task): void {
   update(replaceTask(done));
   celebrate(`${randomEncouragement()}\n${done.name}: ${formatDuration(done.accumulatedMs)}`);
 }
+
+let lastDeleted: DeletedTask | null = null;
+let hideUndoTimer: number | undefined;
+
+function remove(task: Task): void {
+  const result = deleteTask(tasks, task.id);
+  if (result.deleted === null) return;
+  lastDeleted = result.deleted;
+  update(result.tasks);
+  undoMessage.textContent = `Deleted "${task.name}"`;
+  undoBar.hidden = false;
+  window.clearTimeout(hideUndoTimer);
+  hideUndoTimer = window.setTimeout(hideUndo, 5000);
+}
+
+function hideUndo(): void {
+  undoBar.hidden = true;
+  lastDeleted = null;
+}
+
+undoButton.addEventListener("click", () => {
+  if (lastDeleted !== null) update(restoreTask(tasks, lastDeleted, Date.now()));
+  window.clearTimeout(hideUndoTimer);
+  hideUndo();
+});
 
 let hideCelebrationTimer: number | undefined;
 
