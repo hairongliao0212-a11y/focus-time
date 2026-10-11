@@ -9,6 +9,7 @@ export const THEMES = [
   { id: "lavender", name: "Lavender", swatch: ["#6a59b0", "#7e6cc4", "#ebe6f8"] },
   { id: "ocean", name: "Ocean", swatch: ["#366a88", "#4a86a6", "#dfecf3"] },
   { id: "latte", name: "Latte", swatch: ["#85643e", "#9b7a52", "#f0e7d8"] },
+  { id: "mono", name: "Black and white", swatch: ["#222222", "#5a5a5a", "#ececec"] },
 ] as const;
 
 export const DECORATIONS = [
@@ -17,7 +18,7 @@ export const DECORATIONS = [
   { id: "clouds", name: "Clouds" },
   { id: "waves", name: "Waves" },
   { id: "bamboo", name: "Bamboo" },
-  { id: "tree-shadow", name: "Tree shadow" },
+  { id: "tree-shadow", name: "Leaf shadow" },
   { id: "snow", name: "Snow" },
 ] as const;
 

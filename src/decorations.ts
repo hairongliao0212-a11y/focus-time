@@ -141,36 +141,51 @@ function waves(): string {
   return gradients + set("waves-bottom", 0) + set("waves-top", 1);
 }
 
-function bambooSide(): string {
-  const stalks = [
-    { x: 8, width: 9, top: 380, nodeGap: 110 },
-    { x: 24, width: 15, top: 20, nodeGap: 130 },
-    { x: 60, width: 11, top: 210, nodeGap: 120 },
-  ];
-  let markup = "";
-  for (const { x, width, top, nodeGap } of stalks) {
-    markup += `<rect class="stalk" x="${x}" y="${top}" width="${width}" height="${800 - top}" rx="${width / 2}" />`;
-    for (let y = 800 - nodeGap; y > top + 30; y -= nodeGap) {
-      markup += `<rect class="node" x="${x - 1}" y="${y}" width="${width + 2}" height="4" rx="2" />`;
+/** Bamboo depth layers, drawn far to near: far stalks are thin and hazy, near ones thick and leafy. */
+const BAMBOO_LAYERS = [
+  { name: "far", count: 10, minWidth: 3.5, maxWidth: 6, maxX: 250, leafLength: 26, clusters: 1 },
+  { name: "mid", count: 6, minWidth: 8, maxWidth: 12, maxX: 220, leafLength: 44, clusters: 2 },
+  { name: "near", count: 3, minWidth: 17, maxWidth: 25, maxX: 110, leafLength: 70, clusters: 3 },
+];
+
+function bambooLeafCluster(x: number, y: number, facingRight: boolean, leafLength: number, random: () => number): string {
+  const leafCount = 3 + Math.floor(random() * 3);
+  let leaves = "";
+  for (let i = 0; i < leafCount; i++) {
+    const droop = 15 + random() * 50;
+    const angle = facingRight ? droop : 180 - droop;
+    const length = leafLength * (0.75 + random() * 0.35);
+    leaves +=
+      `<g transform="rotate(${round(angle)})"><path class="leaf" d="${leafPath(length, length * 0.13)}" />` +
+      `<path class="midrib" d="M2 0H${round(length * 0.85)}" /></g>`;
+  }
+  const duration = round(5 + random() * 4);
+  return `<g transform="translate(${round(x)} ${round(y)})"><g class="flutter" style="animation-duration:${duration}s">${leaves}</g></g>`;
+}
+
+/** One side of the bamboo forest, with stalks leaning slightly and extending past the top of the screen. */
+function bambooForestSide(seed: number): string {
+  const random = seededRandom(seed);
+  return BAMBOO_LAYERS.map(({ name, count, minWidth, maxWidth, maxX, leafLength, clusters }) => {
+    let layer = "";
+    for (let i = 0; i < count; i++) {
+      const width = minWidth + random() * (maxWidth - minWidth);
+      const x = random() * maxX;
+      const lean = (random() - 0.5) * 5;
+      const nodeGap = 70 + width * 6;
+      let stalk = `<rect class="stalk" x="${round(x)}" y="-60" width="${round(width)}" height="1060" rx="${round(width / 2)}" />`;
+      for (let y = 1000 - nodeGap * (0.5 + random()); y > -40; y -= nodeGap) {
+        stalk += `<rect class="node" x="${round(x - 0.8)}" y="${round(y)}" width="${round(width + 1.6)}" height="${round(Math.max(2, width / 5))}" rx="1" />`;
+      }
+      for (let c = 0; c < clusters; c++) {
+        if (name === "far" && random() < 0.4) continue;
+        const facingRight = random() < 0.5;
+        stalk += bambooLeafCluster(facingRight ? x + width : x, 40 + random() * 560, facingRight, leafLength, random);
+      }
+      layer += `<g transform="rotate(${round(lean)} ${round(x)} 1000)">${stalk}</g>`;
     }
-  }
-  const clusters = [
-    { x: 38, y: 150, angles: [-40, -15, 10, 30], duration: 6 },
-    { x: 24, y: 280, angles: [160, 185, 205], duration: 7.5 },
-    { x: 70, y: 330, angles: [-35, -5, 25], duration: 6.5 },
-    { x: 38, y: 480, angles: [-25, 5, 35], duration: 8 },
-    { x: 16, y: 560, angles: [170, 200], duration: 7 },
-  ];
-  for (const { x, y, angles, duration } of clusters) {
-    const leaves = angles
-      .map(
-        (angle, i) =>
-          `<g transform="rotate(${angle})"><path class="leaf" d="${leafPath(70 - i * 6, 9)}" /><path class="midrib" d="M2 0H${60 - i * 6}" /></g>`,
-      )
-      .join("");
-    markup += `<g transform="translate(${x} ${y})"><g class="flutter" style="animation-duration:${duration}s">${leaves}</g></g>`;
-  }
-  return markup;
+    return `<g class="bamboo-layer bamboo-${name}">${layer}</g>`;
+  }).join("");
 }
 
 function bamboo(): string {
@@ -178,12 +193,15 @@ function bamboo(): string {
     `<linearGradient id="bamboo-stalk" x1="0" y1="0" x2="1" y2="0">` +
       `${stop(0, darker(30), 0.9)}${stop(0.45, lighter(35), 0.85)}${stop(1, darker(35), 0.9)}</linearGradient>` +
       `<linearGradient id="bamboo-leaf" x1="0" y1="0" x2="1" y2="0">` +
-      `${stop(0, darker(30), 0.9)}${stop(1, lighter(25), 0.8)}</linearGradient>`,
+      `${stop(0, darker(30), 0.9)}${stop(1, lighter(25), 0.8)}</linearGradient>` +
+      `<filter id="bamboo-haze-far"><feGaussianBlur stdDeviation="1.6" /></filter>` +
+      `<filter id="bamboo-haze-mid"><feGaussianBlur stdDeviation="0.5" /></filter>`,
   );
-  const side = (className: string) =>
-    `<svg class="deco-piece bamboo ${className}" viewBox="0 0 140 800" preserveAspectRatio="xMinYMax meet">` +
-    `<g class="sway">${bambooSide()}</g></svg>`;
-  return gradients + side("bamboo-left") + side("bamboo-right");
+  const side = (className: string, seed: number) =>
+    `<svg class="deco-piece bamboo ${className}" viewBox="0 0 260 1000" preserveAspectRatio="xMinYMax slice">` +
+    `${bambooForestSide(seed)}</svg>`;
+  // A soft mist down the middle keeps the forest at the edges and the text readable.
+  return gradients + side("bamboo-left", 11) + side("bamboo-right", 23) + `<div class="forest-mist"></div>`;
 }
 
 function treeShadow(): string {
