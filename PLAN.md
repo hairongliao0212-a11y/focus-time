@@ -24,6 +24,7 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
 - 2026-10-11 — Water ripples behave like raindrops: random spots, sizes, ring counts, speeds, and drift each visit.
 - 2026-10-11 — Clouds have unique random shapes at three distances (far: small and hazy; near: large and solid) and are shaded as one mass, with lumpy soft bases (no flat oval underneath); cloud banks fill each corner like the view from a plane window. 13 free-floating clouds; clouds in the corner banks sway and billow individually; about half the drifting clouds move mostly up and down, and some start in the middle of the screen.
 - 2026-10-11 — Weekly and monthly calendar totals show tenths of a minute (e.g. "2h 05.5m"), rounded down; the day breakdown is unchanged.
+- 2026-10-11 — Focus view: Start/Resume (or Space, or tapping a task) opens a full-window view with the task name, a large timer, Pause/Resume and Done; ‹ Tasks returns with the timer still running; a ⤢ button enters browser full screen where supported (not iPhone).
 
 ## Next
 
@@ -49,5 +50,6 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
 - **2026-10-11 — Calendar records sessions from now on.** Earlier time was saved only as one total per task, so it can't be placed on dates. Deleted tasks' time stays in the calendar because the work really happened (Hairong's call). Weeks start Monday; dates always in English.
 - **2026-10-11 — Calendar icon instead of tabs.** Hairong didn't like the Tasks/Calendar tab bar; a corner icon keeps the main screen cleaner.
 - **2026-10-11 — Decorations are realistic, soft, and clearly animated.** Hairong found the first outline-style versions too faint and cartoonish ("anime clouds"), wanted bigger shapes and more visible motion, and dropped petals/vines/sparkles in favor of clouds, waves, bamboo, tree shadow, and snow. The paintbrush moved from the top-left (didn't look pretty) to beside the calendar icon.
+- **2026-10-11 — Focus view in the app window, plus optional browser full screen.** Hairong wanted the timer full-screen when working on a task. iPhone Safari can't make web pages full screen, so the app view always fills the window and the ⤢ button appears only where the browser supports it.
 
 ## Problems

@@ -2,6 +2,7 @@ import confetti from "canvas-confetti";
 import { initAppearance } from "./appearancePanel";
 import { initCalendar, renderCalendar } from "./calendarView";
 import { randomEncouragement } from "./encouragement";
+import { initFocusView, isFocusOpen, openFocus, renderFocus } from "./focusView";
 import { type FocusSession, liveSessions, loadSessions, saveSessions, stoppedSessions } from "./sessions";
 import {
   type Task,
@@ -40,6 +41,7 @@ const activeList = document.querySelector<HTMLUListElement>("#active-tasks")!;
 const completedList = document.querySelector<HTMLUListElement>("#completed-tasks")!;
 const completedSection = document.querySelector<HTMLElement>("#completed-section")!;
 const emptyMessage = document.querySelector<HTMLParagraphElement>("#empty-message")!;
+const focusHint = document.querySelector<HTMLParagraphElement>("#focus-hint")!;
 const celebration = document.querySelector<HTMLDivElement>("#celebration")!;
 const celebrationText = document.querySelector<HTMLParagraphElement>("#celebration-text")!;
 const trashSection = document.querySelector<HTMLDetailsElement>("#trash-section")!;
@@ -89,13 +91,35 @@ function button(label: string, className: string, onClick: () => void): HTMLButt
   return element;
 }
 
+/** Starts a task's timer and switches to its full-screen focus view. */
+function startAndFocus(task: Task): void {
+  update(startTask(tasks, task.id, Date.now()));
+  openFocus(task.id);
+}
+
+function toggleTask(task: Task): void {
+  if (task.runningSince === null) update(startTask(tasks, task.id, Date.now()));
+  else update(replaceTask(pauseTask(task, Date.now())));
+}
+
 function renderTask(task: Task): HTMLLIElement {
   const item = document.createElement("li");
   item.className = "task";
   item.classList.toggle("running", task.runningSince !== null);
 
-  const name = document.createElement("span");
-  name.className = "task-name";
+  let name: HTMLElement;
+  if (task.completed) {
+    name = document.createElement("span");
+  } else {
+    // Tapping an unfinished task (anywhere but its buttons) opens its focus view.
+    item.classList.add("openable");
+    item.addEventListener("click", (event) => {
+      if (!(event.target as HTMLElement).closest("button")) openFocus(task.id);
+    });
+    name = button(task.name, "", () => openFocus(task.id));
+    name.setAttribute("aria-label", `Open focus view for ${task.name}`);
+  }
+  name.classList.add("task-name");
   name.textContent = task.name;
 
   const time = document.createElement("span");
@@ -106,10 +130,10 @@ function renderTask(task: Task): HTMLLIElement {
   const actions = document.createElement("div");
   actions.className = "task-actions";
   if (task.completed) {
-    actions.append(button("Reopen", "secondary", () => update(startTask(tasks, task.id, Date.now()))));
+    actions.append(button("Reopen", "secondary", () => startAndFocus(task)));
   } else if (task.runningSince === null) {
     const label = task.accumulatedMs > 0 ? "Resume" : "Start";
-    actions.append(button(label, "primary", () => update(startTask(tasks, task.id, Date.now()))));
+    actions.append(button(label, "primary", () => startAndFocus(task)));
     actions.append(button("Done", "done", () => finish(task)));
   } else {
     actions.append(button("Pause", "secondary", () => update(replaceTask(pauseTask(task, Date.now())))));
@@ -178,6 +202,7 @@ function render(): void {
   activeList.replaceChildren(...active.map(renderTask));
   completedList.replaceChildren(...completed.map(renderTask));
   emptyMessage.hidden = active.length > 0;
+  focusHint.hidden = active.length === 0;
   emptyMessage.textContent =
     completed.length > 0 ? "All caught up! 🎉 Add a new task above." : "No tasks yet. Add one above to get started!";
   completedSection.hidden = completed.length === 0;
@@ -185,6 +210,7 @@ function render(): void {
   trashCount.textContent = trash.length.toString();
   trashSection.hidden = trash.length === 0;
   renderCalendar();
+  renderFocus();
 }
 
 /** Updates only the time labels each second, so buttons are not rebuilt mid-tap. */
@@ -192,8 +218,9 @@ function tick(): void {
   const now = Date.now();
   for (const task of tasks) {
     if (task.runningSince === null) continue;
-    const label = document.querySelector<HTMLSpanElement>(`.task-time[data-task-id="${task.id}"]`);
-    if (label) label.textContent = formatDuration(elapsedMs(task, now));
+    for (const label of document.querySelectorAll(`[data-task-id="${task.id}"]`)) {
+      label.textContent = formatDuration(elapsedMs(task, now));
+    }
   }
 }
 
@@ -271,11 +298,18 @@ document.addEventListener("keydown", (event) => {
   if (target.matches("input, textarea, select, [contenteditable]") || target.closest("dialog")) return;
   event.preventDefault();
   update(togglePlayPause(tasks, Date.now()));
+  const running = tasks.find((task) => task.runningSince !== null);
+  if (running !== undefined && !isFocusOpen()) openFocus(running.id);
 });
 
 calendarToggle.addEventListener("click", () => showView(calendarView.hidden ? "calendar" : "tasks"));
 backToTasks.addEventListener("click", () => showView("tasks"));
 initAppearance();
+initFocusView({
+  getTask: (id) => tasks.find((task) => task.id === id),
+  toggle: toggleTask,
+  finish,
+});
 initCalendar(() => [...sessions, ...liveSessions(tasks, Date.now())]);
 
 document.querySelector("#retention-days")!.textContent = RETENTION_DAYS.toString();

@@ -47,6 +47,7 @@
         </form>
 
         <ul id="active-tasks" class="task-list"></ul>
+        <p id="focus-hint" class="task-hint">Tap a task to open its focus view.</p>
         <p id="empty-message" class="empty">No tasks yet. Add one above to get started!</p>
 
         <div class="finished-area">
@@ -80,6 +81,27 @@
         <ul id="week-stats" class="week-stats"></ul>
       </section>
     </main>
+
+    <section id="focus-view" class="focus-view" aria-label="Focus" hidden>
+      <div class="focus-top">
+        <button id="focus-back" type="button" class="back-link">‹ Tasks</button>
+        <button id="fullscreen-toggle" type="button" class="icon-button" aria-label="Enter full screen" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <path class="expand" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+            <path class="collapse" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" />
+          </svg>
+        </button>
+      </div>
+      <div class="focus-center">
+        <p id="focus-name" class="focus-name"></p>
+        <p id="focus-time" class="focus-time"></p>
+        <p id="focus-status" class="focus-status">Paused</p>
+        <div class="focus-actions">
+          <button id="focus-toggle" type="button" class="secondary">Pause</button>
+          <button id="focus-done" type="button" class="done">Done</button>
+        </div>
+      </div>
+    </section>
 
     <dialog id="appearance-panel" aria-labelledby="appearance-title">
       <div class="panel-header">
