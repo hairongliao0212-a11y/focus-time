@@ -16,6 +16,7 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
 - 2026-10-11 — All text uses the Cormorant Garamond serif (upright; only the title is italic), slightly larger and darker for readability.
 - 2026-10-11 — Calendar: every work session is recorded (split at midnight, kept for deleted tasks); a month grid shaded by focus time, a task filter, a per-task breakdown for the tapped day, a month total, and weekly totals.
 - 2026-10-11 — Calendar opens from a small calendar icon in the top-right corner (tap again or "‹ Tasks" to go back) instead of tabs.
+- 2026-10-11 — Completed and Recently deleted sit at the bottom of the screen when the task list is short, with a larger gap when it's long.
 
 ## Next
 

@@ -38,16 +38,18 @@
         <ul id="active-tasks" class="task-list"></ul>
         <p id="empty-message" class="empty">No tasks yet. Add one above to get started!</p>
 
-        <section id="completed-section" hidden>
-          <h2>Completed</h2>
-          <ul id="completed-tasks" class="task-list"></ul>
-        </section>
+        <div class="finished-area">
+          <section id="completed-section" hidden>
+            <h2>Completed</h2>
+            <ul id="completed-tasks" class="task-list"></ul>
+          </section>
 
-        <details id="trash-section" hidden>
-          <summary>Recently deleted (<span id="trash-count">0</span>)</summary>
-          <p class="trash-note">Deleted tasks are kept for <span id="retention-days"></span> days, then removed for good.</p>
-          <ul id="deleted-tasks" class="task-list"></ul>
-        </details>
+          <details id="trash-section" hidden>
+            <summary>Recently deleted (<span id="trash-count">0</span>)</summary>
+            <p class="trash-note">Deleted tasks are kept for <span id="retention-days"></span> days, then removed for good.</p>
+            <ul id="deleted-tasks" class="task-list"></ul>
+          </details>
+        </div>
       </section>
 
       <section id="calendar-view" hidden>
