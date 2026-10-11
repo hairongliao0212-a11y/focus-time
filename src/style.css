@@ -819,6 +819,141 @@ button.task-name {
   accent-color: var(--accent);
 }
 
+/* ---------- Music ---------- */
+
+#music-panel {
+  width: min(calc(100% - 32px), 420px);
+  max-height: calc(100dvh - 48px);
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--card);
+  color: var(--text);
+}
+
+#music-panel::backdrop {
+  background: rgb(0 0 0 / 0.25);
+}
+
+.panel-note {
+  margin: 4px 0 14px;
+  font-size: 1.05rem;
+  color: var(--muted);
+}
+
+.music-form {
+  display: flex;
+  gap: 8px;
+}
+
+.music-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  font: inherit;
+  font-size: 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.form-error {
+  margin: 10px 0 0;
+  font-size: 1.05rem;
+  color: var(--done);
+}
+
+.panel-subheading {
+  margin: 20px 0 6px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.recent-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.recent-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 12px;
+}
+
+.recent-item.playing {
+  background: var(--soft);
+}
+
+.recent-play {
+  flex: 1;
+  min-width: 0;
+  padding: 0 10px;
+  overflow: hidden;
+  font-weight: 500;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: transparent;
+  color: var(--text);
+}
+
+.recent-item .delete {
+  position: static;
+}
+
+/* The player stays visible (YouTube requires it) in the bottom-right corner on every screen. */
+.music-player {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 4;
+  width: min(356px, calc(100vw - 32px));
+  height: 200px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card);
+}
+
+.music-player[hidden] {
+  display: none;
+}
+
+.music-player iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 15px;
+}
+
+.music-stop {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  width: 32px;
+  min-height: 0;
+  height: 32px;
+  padding: 0;
+  font-size: 1.3rem;
+  line-height: 1;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--text);
+}
+
+/* Leave room so the player never covers the end of the list or the Undo bar. */
+body.music-on main {
+  padding-bottom: 240px;
+}
+
+body.music-on #undo-bar {
+  bottom: 232px;
+}
+
 /* ---------- Edge decorations ---------- */
 
 .decoration {

@@ -4,6 +4,7 @@ import { initCalendar, renderCalendar } from "./calendarView";
 import { isThemeId } from "./appearance";
 import { celebrationEmoji, randomEncouragement } from "./encouragement";
 import { initFocusView, isFocusOpen, openFocus, renderFocus } from "./focusView";
+import { initMusic } from "./musicPlayer";
 import { type FocusSession, liveSessions, loadSessions, saveSessions, stoppedSessions } from "./sessions";
 import {
   type Task,
@@ -310,6 +311,7 @@ document.addEventListener("keydown", (event) => {
 calendarToggle.addEventListener("click", () => showView(calendarView.hidden ? "calendar" : "tasks"));
 backToTasks.addEventListener("click", () => showView("tasks"));
 initAppearance();
+initMusic();
 initFocusView({
   getTask: (id) => tasks.find((task) => task.id === id),
   toggle: toggleTask,

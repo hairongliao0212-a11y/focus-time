@@ -7,6 +7,7 @@ import {
   saveAppearance,
 } from "./appearance";
 import { decorationMarkup } from "./decorations";
+import { closeOnOutsideClick } from "./dialogs";
 
 const panel = document.querySelector<HTMLDialogElement>("#appearance-panel")!;
 const openButton = document.querySelector<HTMLButtonElement>("#appearance-toggle")!;
@@ -86,8 +87,5 @@ export function initAppearance(): void {
   openButton.addEventListener("click", () => panel.showModal());
   closeButton.addEventListener("click", () => panel.close());
   calmToggle.addEventListener("change", () => change({ calm: calmToggle.checked }));
-  // Tapping the dimmed area outside the panel closes it.
-  panel.addEventListener("click", (event) => {
-    if (event.target === panel) panel.close();
-  });
+  closeOnOutsideClick(panel);
 }

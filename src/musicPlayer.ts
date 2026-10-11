@@ -1,0 +1,168 @@
+import { closeOnOutsideClick } from "./dialogs";
+import { type RecentVideo, addRecent, loadRecent, removeRecent, saveRecent, setRecentTitle } from "./musicHistory";
+import { parseYouTubeId, playerErrorMessage } from "./youtube";
+
+/** YouTube's player script calls this global function once it has loaded. */
+declare global {
+  interface Window {
+    onYouTubeIframeAPIReady?: () => void;
+  }
+}
+
+const panel = document.querySelector<HTMLDialogElement>("#music-panel")!;
+const openButton = document.querySelector<HTMLButtonElement>("#music-toggle")!;
+const closeButton = document.querySelector<HTMLButtonElement>("#music-close")!;
+const form = document.querySelector<HTMLFormElement>("#music-form")!;
+const linkInput = document.querySelector<HTMLInputElement>("#music-link")!;
+const errorMessage = document.querySelector<HTMLParagraphElement>("#music-error")!;
+const recentSection = document.querySelector<HTMLElement>("#music-recent")!;
+const recentList = document.querySelector<HTMLUListElement>("#music-recent-list")!;
+const playerCard = document.querySelector<HTMLDivElement>("#music-player")!;
+const stopButton = document.querySelector<HTMLButtonElement>("#music-stop")!;
+
+let recent: RecentVideo[] = loadRecent();
+let player: YT.Player | null = null;
+let currentVideoId: string | null = null;
+let apiReady: Promise<void> | null = null;
+
+/** Loads YouTube's player code the first time music is played, instead of on every visit. */
+function loadYouTubeApi(): Promise<void> {
+  apiReady ??= new Promise((resolve, reject) => {
+    window.onYouTubeIframeAPIReady = () => resolve();
+    const script = document.createElement("script");
+    script.src = "https://www.youtube.com/iframe_api";
+    script.onerror = () => {
+      apiReady = null;
+      reject(new Error("YouTube couldn't be reached"));
+    };
+    document.head.append(script);
+  });
+  return apiReady;
+}
+
+function showError(message: string): void {
+  errorMessage.textContent = message;
+  errorMessage.hidden = false;
+  if (!panel.open) panel.showModal();
+}
+
+function updateRecent(newRecent: RecentVideo[]): void {
+  recent = newRecent;
+  saveRecent(recent);
+  renderRecent();
+}
+
+function renderRecent(): void {
+  recentSection.hidden = recent.length === 0;
+  recentList.replaceChildren(
+    ...recent.map(({ videoId, title }) => {
+      const item = document.createElement("li");
+      item.className = "recent-item";
+      item.classList.toggle("playing", videoId === currentVideoId);
+
+      const playButton = document.createElement("button");
+      playButton.type = "button";
+      playButton.className = "recent-play";
+      playButton.textContent = title ?? `youtu.be/${videoId}`;
+      playButton.setAttribute("aria-label", `Play ${title ?? "this video"}`);
+      playButton.addEventListener("click", () => void playVideo(videoId));
+
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "delete";
+      remove.textContent = "×";
+      remove.setAttribute("aria-label", `Remove ${title ?? "this video"} from recently played`);
+      remove.addEventListener("click", () => updateRecent(removeRecent(recent, videoId)));
+
+      item.append(playButton, remove);
+      return item;
+    }),
+  );
+}
+
+function onStateChange(event: YT.OnStateChangeEvent): void {
+  // Loop forever: when the video ends, start it again from the beginning.
+  if (event.data === YT.PlayerState.ENDED) {
+    event.target.seekTo(0, true);
+    event.target.playVideo();
+  }
+  if (event.data === YT.PlayerState.PLAYING && currentVideoId !== null) {
+    const { title } = event.target.getVideoData();
+    if (title) updateRecent(setRecentTitle(recent, currentVideoId, title));
+  }
+}
+
+async function playVideo(videoId: string): Promise<void> {
+  errorMessage.hidden = true;
+  currentVideoId = videoId;
+  updateRecent(addRecent(recent, videoId));
+  playerCard.hidden = false;
+  document.body.classList.add("music-on");
+  if (panel.open) panel.close();
+
+  if (player !== null) {
+    player.loadVideoById(videoId);
+    return;
+  }
+  try {
+    await loadYouTubeApi();
+  } catch {
+    stop();
+    showError("YouTube couldn't be reached. Check your internet connection and try again.");
+    return;
+  }
+  player = new YT.Player("music-frame", {
+    host: "https://www.youtube-nocookie.com",
+    videoId,
+    playerVars: { autoplay: 1, playsinline: 1, rel: 0 },
+    events: {
+      onReady: (event) => event.target.playVideo(),
+      onStateChange,
+      onError: (event) => {
+        // A video that can't play here shouldn't stay in the recent list.
+        if (currentVideoId !== null) updateRecent(removeRecent(recent, currentVideoId));
+        stop();
+        showError(playerErrorMessage(event.data));
+      },
+    },
+  });
+}
+
+/** Removes the player entirely, so nothing can keep playing out of sight; the next song creates a fresh one. */
+function stop(): void {
+  player?.destroy();
+  player = null;
+  if (document.getElementById("music-frame") === null) {
+    const frame = document.createElement("div");
+    frame.id = "music-frame";
+    playerCard.prepend(frame);
+  }
+  currentVideoId = null;
+  playerCard.hidden = true;
+  document.body.classList.remove("music-on");
+  renderRecent();
+}
+
+export function initMusic(): void {
+  renderRecent();
+  openButton.addEventListener("click", () => {
+    errorMessage.hidden = true;
+    panel.showModal();
+  });
+  closeButton.addEventListener("click", () => panel.close());
+  closeOnOutsideClick(panel);
+  stopButton.addEventListener("click", stop);
+  linkInput.addEventListener("input", () => (errorMessage.hidden = true));
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const videoId = parseYouTubeId(linkInput.value);
+    if (videoId === null) {
+      showError("That doesn't look like a YouTube video link. Copy the link from the video's Share button and paste it here.");
+      linkInput.focus();
+      return;
+    }
+    linkInput.value = "";
+    void playVideo(videoId);
+  });
+}
