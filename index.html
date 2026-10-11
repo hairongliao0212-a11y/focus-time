@@ -12,18 +12,29 @@
     />
   </head>
   <body>
+    <div id="decoration" class="decoration" aria-hidden="true"></div>
+
     <main>
       <header class="app-header">
         <h1>Focus Time</h1>
-        <button id="calendar-toggle" type="button" class="icon-button" aria-label="Open calendar" aria-pressed="false">
-          <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
-            <rect x="3.5" y="5" width="17" height="15.5" rx="3" />
-            <path d="M3.5 10h17M8 3v4M16 3v4" />
-            <circle cx="8.5" cy="14.5" r="1" class="dot" />
-            <circle cx="12" cy="14.5" r="1" class="dot" />
-            <circle cx="15.5" cy="14.5" r="1" class="dot" />
-          </svg>
-        </button>
+        <div class="header-actions">
+          <button id="appearance-toggle" type="button" class="icon-button" aria-label="Appearance">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+              <path d="M10.2 13.8l8.6-8.6a1.5 1.5 0 0 1 2.1 2.1l-8.6 8.6" />
+              <path d="M10.2 13.8l2.1 2.1" />
+              <path d="M10.2 13.8c-2.3-.4-4.3 1-4.6 3.3-.2 1.4-.9 2.4-2.1 2.9 3 1 7.6.6 8.8-2.1" />
+            </svg>
+          </button>
+          <button id="calendar-toggle" type="button" class="icon-button" aria-label="Open calendar" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+              <rect x="3.5" y="5" width="17" height="15.5" rx="3" />
+              <path d="M3.5 10h17M8 3v4M16 3v4" />
+              <circle cx="8.5" cy="14.5" r="1" class="dot" />
+              <circle cx="12" cy="14.5" r="1" class="dot" />
+              <circle cx="15.5" cy="14.5" r="1" class="dot" />
+            </svg>
+          </button>
+        </div>
       </header>
       <p class="subtitle">A little bit at a time ♡ Pick a task and press Start.</p>
       <p class="keyboard-hint">Tip: press <kbd>Space</kbd> to pause or resume.</p>
@@ -69,6 +80,25 @@
         <ul id="week-stats" class="week-stats"></ul>
       </section>
     </main>
+
+    <dialog id="appearance-panel" aria-labelledby="appearance-title">
+      <div class="panel-header">
+        <h2 id="appearance-title">Appearance</h2>
+        <button id="appearance-close" type="button" class="delete panel-close" aria-label="Close">×</button>
+      </div>
+      <fieldset>
+        <legend>Edge design</legend>
+        <div id="decoration-choices" class="choices"></div>
+      </fieldset>
+      <label class="calm-row">
+        <input id="calm-toggle" type="checkbox" />
+        Calm (no motion)
+      </label>
+      <fieldset>
+        <legend>Theme</legend>
+        <div id="theme-choices" class="choices"></div>
+      </fieldset>
+    </dialog>
 
     <div id="celebration" role="status" hidden>
       <div class="celebration-card">

@@ -1,4 +1,5 @@
 import confetti from "canvas-confetti";
+import { initAppearance } from "./appearancePanel";
 import { initCalendar, renderCalendar } from "./calendarView";
 import { randomEncouragement } from "./encouragement";
 import { type FocusSession, liveSessions, loadSessions, saveSessions, stoppedSessions } from "./sessions";
@@ -25,6 +26,7 @@ import {
   restoreFromTrash,
   saveTrash,
 } from "./trash";
+import "./themes.css";
 import "./style.css";
 
 let tasks: Task[] = loadTasks();
@@ -228,6 +230,12 @@ undoButton.addEventListener("click", () => {
   hideUndo();
 });
 
+/** Reads the current theme's colors so the confetti matches it. */
+function themeColors(names: string[]): string[] {
+  const styles = getComputedStyle(document.documentElement);
+  return names.map((name) => styles.getPropertyValue(name).trim());
+}
+
 let hideCelebrationTimer: number | undefined;
 
 function celebrate(message: string): void {
@@ -235,7 +243,7 @@ function celebrate(message: string): void {
     particleCount: 150,
     spread: 80,
     origin: { y: 0.7 },
-    colors: ["#f4c0d1", "#c58aa6", "#ffffff", "#e8c27a", "#d9b8e8"],
+    colors: themeColors(["--accent", "--timer", "--deco", "--soft"]).concat("#ffffff", "#e8c27a"),
   });
   celebrationText.textContent = message;
   celebration.hidden = false;
@@ -260,13 +268,14 @@ form.addEventListener("submit", (event) => {
 document.addEventListener("keydown", (event) => {
   if (event.code !== "Space" || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
   const target = event.target as HTMLElement;
-  if (target.matches("input, textarea, select, [contenteditable]")) return;
+  if (target.matches("input, textarea, select, [contenteditable]") || target.closest("dialog")) return;
   event.preventDefault();
   update(togglePlayPause(tasks, Date.now()));
 });
 
 calendarToggle.addEventListener("click", () => showView(calendarView.hidden ? "calendar" : "tasks"));
 backToTasks.addEventListener("click", () => showView("tasks"));
+initAppearance();
 initCalendar(() => [...sessions, ...liveSessions(tasks, Date.now())]);
 
 document.querySelector("#retention-days")!.textContent = RETENTION_DAYS.toString();

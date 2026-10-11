@@ -1,0 +1,63 @@
+import { loadJson } from "./storage";
+
+const STORAGE_KEY = "focus-timer.appearance";
+
+/** Swatch colors are the theme's accent, timer, and soft colors in light mode. */
+export const THEMES = [
+  { id: "blush", name: "Blush", swatch: ["#a8577f", "#b76e8f", "#f6e6ec"] },
+  { id: "sage", name: "Sage", swatch: ["#4f7a60", "#5b7f6a", "#e2ebdf"] },
+  { id: "lavender", name: "Lavender", swatch: ["#6a59b0", "#7e6cc4", "#ebe6f8"] },
+  { id: "ocean", name: "Ocean", swatch: ["#366a88", "#4a86a6", "#dfecf3"] },
+  { id: "latte", name: "Latte", swatch: ["#85643e", "#9b7a52", "#f0e7d8"] },
+] as const;
+
+export const DECORATIONS = [
+  { id: "none", name: "None" },
+  { id: "ripples", name: "Water ripples" },
+  { id: "clouds", name: "Clouds" },
+  { id: "waves", name: "Waves" },
+  { id: "bamboo", name: "Bamboo" },
+  { id: "tree-shadow", name: "Tree shadow" },
+  { id: "snow", name: "Snow" },
+] as const;
+
+export type ThemeId = (typeof THEMES)[number]["id"];
+export type DecorationId = (typeof DECORATIONS)[number]["id"];
+
+export interface Appearance {
+  theme: ThemeId;
+  decoration: DecorationId;
+  /** True turns off decoration motion. */
+  calm: boolean;
+}
+
+export function defaultAppearance(prefersReducedMotion: boolean): Appearance {
+  return { theme: "blush", decoration: "none", calm: prefersReducedMotion };
+}
+
+function isThemeId(value: unknown): value is ThemeId {
+  return THEMES.some((theme) => theme.id === value);
+}
+
+function isDecorationId(value: unknown): value is DecorationId {
+  return DECORATIONS.some((decoration) => decoration.id === value);
+}
+
+/** Keeps each saved setting that is valid and uses the default for the rest. */
+export function parseAppearance(saved: unknown, fallback: Appearance): Appearance {
+  if (typeof saved !== "object" || saved === null) return fallback;
+  const { theme, decoration, calm } = saved as Record<string, unknown>;
+  return {
+    theme: isThemeId(theme) ? theme : fallback.theme,
+    decoration: isDecorationId(decoration) ? decoration : fallback.decoration,
+    calm: typeof calm === "boolean" ? calm : fallback.calm,
+  };
+}
+
+export function loadAppearance(fallback: Appearance, storage: Storage = localStorage): Appearance {
+  return parseAppearance(loadJson(STORAGE_KEY, storage), fallback);
+}
+
+export function saveAppearance(appearance: Appearance, storage: Storage = localStorage): void {
+  storage.setItem(STORAGE_KEY, JSON.stringify(appearance));
+}

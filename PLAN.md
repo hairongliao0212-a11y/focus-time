@@ -17,6 +17,7 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
 - 2026-10-11 — Calendar: every work session is recorded (split at midnight, kept for deleted tasks); a month grid shaded by focus time, a task filter, a per-task breakdown for the tapped day, a month total, and weekly totals.
 - 2026-10-11 — Calendar opens from a small calendar icon in the top-right corner (tap again or "‹ Tasks" to go back) instead of tabs.
 - 2026-10-11 — Completed and Recently deleted sit at the bottom of the screen when the task list is short, with a larger gap when it's long.
+- 2026-10-11 — Appearance panel (paintbrush beside the calendar icon): five color themes with dark versions, and six animated edge decorations (water ripples, clouds, waves, bamboo, tree shadow, snow) or none, with a Calm switch that freezes motion. Choices are remembered.
 
 ## Next
 
@@ -41,5 +42,6 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
 - **2026-10-11 — Space = play/pause like a music player.** Hairong chose this over pause-only, so one key steps away from and back into work.
 - **2026-10-11 — Calendar records sessions from now on.** Earlier time was saved only as one total per task, so it can't be placed on dates. Deleted tasks' time stays in the calendar because the work really happened (Hairong's call). Weeks start Monday; dates always in English.
 - **2026-10-11 — Calendar icon instead of tabs.** Hairong didn't like the Tasks/Calendar tab bar; a corner icon keeps the main screen cleaner.
+- **2026-10-11 — Decorations are realistic, soft, and clearly animated.** Hairong found the first outline-style versions too faint and cartoonish ("anime clouds"), wanted bigger shapes and more visible motion, and dropped petals/vines/sparkles in favor of clouds, waves, bamboo, tree shadow, and snow. The paintbrush moved from the top-left (didn't look pretty) to beside the calendar icon.
 
 ## Problems
