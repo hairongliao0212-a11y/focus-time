@@ -1,5 +1,7 @@
 import confetti from "canvas-confetti";
+import { initCalendar, renderCalendar } from "./calendarView";
 import { randomEncouragement } from "./encouragement";
+import { type FocusSession, liveSessions, loadSessions, saveSessions, stoppedSessions } from "./sessions";
 import {
   type Task,
   completeTask,
@@ -26,6 +28,7 @@ import {
 import "./style.css";
 
 let tasks: Task[] = loadTasks();
+let sessions: FocusSession[] = loadSessions();
 let trash: DeletedEntry[] = purgeExpired(loadTrash(), Date.now());
 saveTrash(trash);
 
@@ -40,16 +43,35 @@ const celebrationText = document.querySelector<HTMLParagraphElement>("#celebrati
 const trashSection = document.querySelector<HTMLDetailsElement>("#trash-section")!;
 const trashCount = document.querySelector<HTMLSpanElement>("#trash-count")!;
 const trashList = document.querySelector<HTMLUListElement>("#deleted-tasks")!;
+const tasksTab = document.querySelector<HTMLButtonElement>("#tasks-tab")!;
+const calendarTab = document.querySelector<HTMLButtonElement>("#calendar-tab")!;
+const tasksView = document.querySelector<HTMLElement>("#tasks-view")!;
+const calendarView = document.querySelector<HTMLElement>("#calendar-view")!;
 const undoBar = document.querySelector<HTMLDivElement>("#undo-bar")!;
 const undoMessage = document.querySelector<HTMLSpanElement>("#undo-message")!;
 const undoButton = document.querySelector<HTMLButtonElement>("#undo-button")!;
 
+/** The one place task changes go through, so every stopped timer is recorded as a session. */
 function update(newTasks: Task[], newTrash: DeletedEntry[] = trash): void {
+  const finished = stoppedSessions(tasks, newTasks, Date.now());
+  if (finished.length > 0) {
+    sessions = [...sessions, ...finished];
+    saveSessions(sessions);
+  }
   tasks = newTasks;
   trash = newTrash;
   saveTasks(tasks);
   saveTrash(trash);
   render();
+}
+
+function showView(view: "tasks" | "calendar"): void {
+  const showCalendar = view === "calendar";
+  tasksView.hidden = showCalendar;
+  calendarView.hidden = !showCalendar;
+  tasksTab.setAttribute("aria-pressed", String(!showCalendar));
+  calendarTab.setAttribute("aria-pressed", String(showCalendar));
+  if (showCalendar) renderCalendar();
 }
 
 function replaceTask(updated: Task): Task[] {
@@ -160,6 +182,7 @@ function render(): void {
   trashList.replaceChildren(...trash.map(renderDeletedEntry));
   trashCount.textContent = trash.length.toString();
   trashSection.hidden = trash.length === 0;
+  renderCalendar();
 }
 
 /** Updates only the time labels each second, so buttons are not rebuilt mid-tap. */
@@ -242,6 +265,14 @@ document.addEventListener("keydown", (event) => {
   update(togglePlayPause(tasks, Date.now()));
 });
 
+tasksTab.addEventListener("click", () => showView("tasks"));
+calendarTab.addEventListener("click", () => showView("calendar"));
+initCalendar(() => [...sessions, ...liveSessions(tasks, Date.now())]);
+
 document.querySelector("#retention-days")!.textContent = RETENTION_DAYS.toString();
 render();
 window.setInterval(tick, 1000);
+/** Keeps the calendar's in-progress time current while it's open. */
+window.setInterval(() => {
+  if (!calendarView.hidden) renderCalendar();
+}, 30_000);

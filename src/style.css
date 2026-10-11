@@ -269,6 +269,179 @@ button:active {
   color: var(--muted);
 }
 
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.tab {
+  flex: 1;
+  background: var(--soft);
+  color: var(--soft-text);
+}
+
+.tab[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.month-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.month-nav h2 {
+  margin: 0;
+  color: var(--text);
+}
+
+.month-arrow {
+  width: 44px;
+  padding: 0;
+  font-size: 1.6rem;
+  background: transparent;
+  color: var(--muted);
+}
+
+#task-filter {
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px 14px;
+  font: inherit;
+  font-size: 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--text);
+}
+
+.month-total {
+  margin: 10px 0;
+  font-size: 1.15rem;
+  font-variant-numeric: lining-nums;
+  color: var(--muted);
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+  font-variant-numeric: lining-nums;
+}
+
+.weekday {
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.day {
+  aspect-ratio: 1;
+  min-height: 0;
+  padding: 0;
+  font-size: 1.05rem;
+  font-weight: 500;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+}
+
+.day.shade-1 {
+  background: color-mix(in srgb, var(--timer) 20%, var(--card));
+}
+
+.day.shade-2 {
+  background: color-mix(in srgb, var(--timer) 40%, var(--card));
+}
+
+.day.shade-3 {
+  background: color-mix(in srgb, var(--timer) 65%, var(--card));
+  color: var(--accent-text);
+}
+
+.day.shade-4 {
+  background: var(--done);
+  color: var(--accent-text);
+}
+
+.day.outside-month {
+  opacity: 0.35;
+}
+
+.day.today {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.day.selected {
+  outline: 2px solid var(--done);
+  outline-offset: 1px;
+}
+
+.day-details {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--card);
+  font-variant-numeric: lining-nums;
+}
+
+.day-heading {
+  margin: 0 0 6px;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.day-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 1.1rem;
+  padding: 2px 0;
+}
+
+.day-row-time {
+  color: var(--timer);
+}
+
+.day-none {
+  margin: 0;
+  color: var(--muted);
+}
+
+.week-heading {
+  margin-top: 28px;
+}
+
+.week-stats {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  font-variant-numeric: lining-nums;
+}
+
+.week-stats li {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 14px;
+  font-size: 1.1rem;
+  border-radius: 14px;
+}
+
+.week-stats li.current-week {
+  background: var(--soft);
+  color: var(--soft-text);
+  font-weight: 600;
+}
+
+.week-total {
+  color: var(--timer);
+}
+
 .empty {
   margin-top: 28px;
   font-size: 1.2rem;
