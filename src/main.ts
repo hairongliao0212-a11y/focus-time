@@ -1,0 +1,128 @@
+import confetti from "canvas-confetti";
+import { randomEncouragement } from "./encouragement";
+import {
+  type Task,
+  completeTask,
+  createTask,
+  elapsedMs,
+  formatDuration,
+  loadTasks,
+  pauseTask,
+  saveTasks,
+  startTask,
+} from "./tasks";
+import "./style.css";
+
+let tasks: Task[] = loadTasks();
+
+const form = document.querySelector<HTMLFormElement>("#new-task-form")!;
+const nameInput = document.querySelector<HTMLInputElement>("#new-task-name")!;
+const activeList = document.querySelector<HTMLUListElement>("#active-tasks")!;
+const completedList = document.querySelector<HTMLUListElement>("#completed-tasks")!;
+const completedSection = document.querySelector<HTMLElement>("#completed-section")!;
+const emptyMessage = document.querySelector<HTMLParagraphElement>("#empty-message")!;
+const celebration = document.querySelector<HTMLDivElement>("#celebration")!;
+const celebrationText = document.querySelector<HTMLParagraphElement>("#celebration-text")!;
+
+function update(newTasks: Task[]): void {
+  tasks = newTasks;
+  saveTasks(tasks);
+  render();
+}
+
+function replaceTask(updated: Task): Task[] {
+  return tasks.map((task) => (task.id === updated.id ? updated : task));
+}
+
+function button(label: string, className: string, onClick: () => void): HTMLButtonElement {
+  const element = document.createElement("button");
+  element.type = "button";
+  element.textContent = label;
+  element.className = className;
+  element.addEventListener("click", onClick);
+  return element;
+}
+
+function renderTask(task: Task): HTMLLIElement {
+  const item = document.createElement("li");
+  item.className = "task";
+  item.classList.toggle("running", task.runningSince !== null);
+
+  const name = document.createElement("span");
+  name.className = "task-name";
+  name.textContent = task.name;
+
+  const time = document.createElement("span");
+  time.className = "task-time";
+  time.dataset.taskId = task.id;
+  time.textContent = formatDuration(elapsedMs(task, Date.now()));
+
+  const actions = document.createElement("div");
+  actions.className = "task-actions";
+  if (task.completed) {
+    actions.append(button("Reopen", "secondary", () => update(startTask(tasks, task.id, Date.now()))));
+  } else if (task.runningSince === null) {
+    const label = task.accumulatedMs > 0 ? "Resume" : "Start";
+    actions.append(button(label, "primary", () => update(startTask(tasks, task.id, Date.now()))));
+    actions.append(button("Done", "done", () => finish(task)));
+  } else {
+    actions.append(button("Pause", "secondary", () => update(replaceTask(pauseTask(task, Date.now())))));
+    actions.append(button("Done", "done", () => finish(task)));
+  }
+
+  item.append(name, time, actions);
+  return item;
+}
+
+function render(): void {
+  const active = tasks.filter((task) => !task.completed);
+  const completed = tasks.filter((task) => task.completed);
+  activeList.replaceChildren(...active.map(renderTask));
+  completedList.replaceChildren(...completed.map(renderTask));
+  emptyMessage.hidden = active.length > 0;
+  emptyMessage.textContent =
+    completed.length > 0 ? "All caught up! 🎉 Add a new task above." : "No tasks yet. Add one above to get started!";
+  completedSection.hidden = completed.length === 0;
+}
+
+/** Updates only the time labels each second, so buttons are not rebuilt mid-tap. */
+function tick(): void {
+  const now = Date.now();
+  for (const task of tasks) {
+    if (task.runningSince === null) continue;
+    const label = document.querySelector<HTMLSpanElement>(`.task-time[data-task-id="${task.id}"]`);
+    if (label) label.textContent = formatDuration(elapsedMs(task, now));
+  }
+}
+
+function finish(task: Task): void {
+  const done = completeTask(task, Date.now());
+  update(replaceTask(done));
+  celebrate(`${randomEncouragement()}\n${done.name}: ${formatDuration(done.accumulatedMs)}`);
+}
+
+let hideCelebrationTimer: number | undefined;
+
+function celebrate(message: string): void {
+  void confetti({ particleCount: 150, spread: 80, origin: { y: 0.7 } });
+  celebrationText.textContent = message;
+  celebration.hidden = false;
+  window.clearTimeout(hideCelebrationTimer);
+  hideCelebrationTimer = window.setTimeout(() => (celebration.hidden = true), 3500);
+}
+
+celebration.addEventListener("click", () => (celebration.hidden = true));
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const name = nameInput.value.trim();
+  if (name === "") {
+    nameInput.focus();
+    return;
+  }
+  update([createTask(name), ...tasks]);
+  nameInput.value = "";
+});
+
+render();
+window.setInterval(tick, 1000);

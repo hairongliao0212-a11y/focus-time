@@ -8,9 +8,11 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
 
 ## Done
 
+- 2026-10-11 — Milestone 1: add tasks; start/pause/resume a count-up timer that keeps counting while the page is closed; Done shows confetti and an encouraging message; completed tasks can be reopened; everything survives a refresh (saved in localStorage).
+
 ## Next
 
-1. **Milestone 1:** add a task; start, pause, and resume its timer with a running total; Done shows confetti and an encouraging message; tasks and times survive a page refresh.
+1. Restyle: option C's soft blush colors with option A's elegant serif font.
 2. Gentle celebrations at time marks (e.g. every 15 minutes) that appear in a corner and fade out without interrupting.
 3. YouTube looper: paste a link, video/music repeats while working.
 4. Host on GitHub Pages so a classmate can open it from a link.
@@ -22,5 +24,9 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
 - **2026-10-06 — Tasks accumulate time and can be resumed.** Mostly one-off homework tasks, but Hairong wants to leave a task and come back to it later.
 - **2026-10-06 — Web app, mobile-first.** Hairong will use it mostly on their phone but also on a laptop; YouTube embeds work easily in a browser; a classmate can open a link. Alternatives considered: native iOS/Android (would need installation and wouldn't run on a laptop). Known limit: mobile browsers usually stop YouTube audio when the screen locks or the app is in the background.
 - **2026-10-06 — TypeScript + Vite, localStorage, GitHub Pages.** Small mainstream stack, no accounts or server needed, free hosting. Suggested by Claude; Hairong can overrule.
+
+- **2026-10-11 — A running timer keeps counting when the page is closed.** Hairong chose this so switching to another app to write a report still counts. Stored as banked time + start timestamp rather than a ticking counter.
+- **2026-10-11 — Only one timer runs at a time.** Starting a task pauses others, keeping totals honest. Suggested by Claude.
+- **2026-10-06 — Installed Node with nvm** (no Homebrew/Node on the Mac); nvm needs no admin password. Alternative: the nodejs.org installer.
 
 ## Problems

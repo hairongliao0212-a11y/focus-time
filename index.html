@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Focus Timer</title>
+  </head>
+  <body>
+    <main>
+      <h1>Focus Timer</h1>
+      <p class="subtitle">Pick a task, press Start, and keep going. You've got this.</p>
+
+      <form id="new-task-form">
+        <label for="new-task-name" class="visually-hidden">New task</label>
+        <input id="new-task-name" type="text" placeholder="What are you working on?" maxlength="80" autocomplete="off" />
+        <button type="submit" class="primary">Add</button>
+      </form>
+
+      <ul id="active-tasks" class="task-list"></ul>
+      <p id="empty-message" class="empty">No tasks yet. Add one above to get started!</p>
+
+      <section id="completed-section" hidden>
+        <h2>Completed</h2>
+        <ul id="completed-tasks" class="task-list"></ul>
+      </section>
+    </main>
+
+    <div id="celebration" role="status" hidden>
+      <div class="celebration-card">
+        <div class="celebration-star">⭐</div>
+        <p id="celebration-text"></p>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
