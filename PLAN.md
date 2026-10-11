@@ -12,13 +12,13 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
 - 2026-10-11 — Restyle: blush colors and rounded cards (option C) with Cormorant Garamond serif (option A's font); matching dark mode; renamed to "Focus Time".
 - 2026-10-11 — Delete a task with the × on its card; an Undo bar shows for 5 seconds.
 - 2026-10-11 — Recently deleted: deleted tasks are kept 14 days (paused) in a folded section with Restore and two-tap Delete forever, then removed automatically.
+- 2026-10-11 — Space bar works as play/pause on a laptop: pauses the running task, or resumes the most recently paused one; ignored while typing. A tip shows on laptops only.
 
 ## Next
 
-1. Keyboard shortcut: Space pauses the running task (laptop).
-2. Gentle celebrations at time marks (e.g. every 15 minutes) that appear in a corner and fade out without interrupting.
-3. YouTube looper: paste a link, video/music repeats while working.
-4. Host on GitHub Pages so a classmate can open it from a link.
+1. Gentle celebrations at time marks (e.g. every 15 minutes) that appear in a corner and fade out without interrupting.
+2. YouTube looper: paste a link, video/music repeats while working.
+3. Host on GitHub Pages so a classmate can open it from a link.
 
 ## Decisions
 
@@ -34,5 +34,6 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
 - **2026-10-11 — Style: option C's colors with option A's font.** Hairong wanted the app more elegant and refined (更精致); chose from three mockups (classic serif, quiet minimal, soft and sweet).
 - **2026-10-11 — Delete uses Undo, not a confirmation popup.** Hairong preferred this: popups are annoying on a phone, and Undo still protects against mis-taps.
 - **2026-10-11 — Keep deleted tasks for 14 days.** Hairong wanted a way to get tasks back later, like a recycle bin; deleting pauses the timer so days in the history don't count as work. Delete forever takes two taps instead of a popup.
+- **2026-10-11 — Space = play/pause like a music player.** Hairong chose this over pause-only, so one key steps away from and back into work.
 
 ## Problems

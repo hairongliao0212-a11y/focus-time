@@ -9,6 +9,7 @@ import {
   pauseTask,
   saveTasks,
   startTask,
+  togglePlayPause,
 } from "./tasks";
 
 const MINUTE = 60_000;
@@ -47,6 +48,35 @@ describe("task timer", () => {
     const done = completeTask(tasks[0], 7 * MINUTE);
     expect(done.completed).toBe(true);
     expect(elapsedMs(done, 60 * MINUTE)).toBe(7 * MINUTE);
+  });
+});
+
+describe("space bar play/pause", () => {
+  it("pauses the running task, then resumes it", () => {
+    const task = createTask("Lab report");
+    let tasks = startTask([task], task.id, 0);
+    tasks = togglePlayPause(tasks, 5 * MINUTE);
+    expect(tasks[0].runningSince).toBeNull();
+    expect(tasks[0].accumulatedMs).toBe(5 * MINUTE);
+
+    tasks = togglePlayPause(tasks, 8 * MINUTE);
+    expect(tasks[0].runningSince).toBe(8 * MINUTE);
+  });
+
+  it("resumes the most recently paused unfinished task", () => {
+    let tasks = [createTask("A"), createTask("B"), createTask("C")];
+    tasks = startTask(tasks, tasks[0].id, 0);
+    tasks = startTask(tasks, tasks[1].id, 1 * MINUTE);
+    tasks = startTask(tasks, tasks[2].id, 2 * MINUTE);
+    tasks = [tasks[0], tasks[1], completeTask(tasks[2], 3 * MINUTE)];
+
+    tasks = togglePlayPause(tasks, 4 * MINUTE);
+    expect(tasks.map((task) => task.runningSince !== null)).toEqual([false, true, false]);
+  });
+
+  it("does nothing when no task has been paused yet", () => {
+    const tasks = [createTask("New")];
+    expect(togglePlayPause(tasks, 0)).toEqual(tasks);
   });
 });
 

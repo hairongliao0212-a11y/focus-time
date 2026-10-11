@@ -10,6 +10,7 @@ import {
   pauseTask,
   saveTasks,
   startTask,
+  togglePlayPause,
 } from "./tasks";
 import {
   type DeletedEntry,
@@ -230,6 +231,15 @@ form.addEventListener("submit", (event) => {
   }
   update([createTask(name), ...tasks]);
   nameInput.value = "";
+});
+
+/** Space works like a music player's play/pause, except while typing in a text field. */
+document.addEventListener("keydown", (event) => {
+  if (event.code !== "Space" || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+  const target = event.target as HTMLElement;
+  if (target.matches("input, textarea, select, [contenteditable]")) return;
+  event.preventDefault();
+  update(togglePlayPause(tasks, Date.now()));
 });
 
 document.querySelector("#retention-days")!.textContent = RETENTION_DAYS.toString();

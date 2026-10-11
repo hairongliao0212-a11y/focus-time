@@ -7,6 +7,8 @@ export interface Task {
   accumulatedMs: number;
   /** When the timer was last started (epoch ms), or null if paused. */
   runningSince: number | null;
+  /** When the timer was last paused (epoch ms); missing if it has never been paused. */
+  lastPausedAt?: number;
   completed: boolean;
 }
 
@@ -30,7 +32,7 @@ export function elapsedMs(task: Task, now: number): number {
 
 export function pauseTask(task: Task, now: number): Task {
   if (task.runningSince === null) return task;
-  return { ...task, accumulatedMs: elapsedMs(task, now), runningSince: null };
+  return { ...task, accumulatedMs: elapsedMs(task, now), runningSince: null, lastPausedAt: now };
 }
 
 /** Starts one task's timer and pauses every other task, so only one runs at a time. */
@@ -40,6 +42,22 @@ export function startTask(tasks: Task[], id: string, now: number): Task[] {
     if (task.runningSince !== null) return task;
     return { ...task, runningSince: now, completed: false };
   });
+}
+
+/**
+ * Works like a music player's play/pause: pauses the running task, or if none is
+ * running, resumes the unfinished task that was paused most recently.
+ */
+export function togglePlayPause(tasks: Task[], now: number): Task[] {
+  if (tasks.some((task) => task.runningSince !== null)) {
+    return tasks.map((task) => pauseTask(task, now));
+  }
+  let lastPaused: Task | null = null;
+  for (const task of tasks) {
+    if (task.completed || task.lastPausedAt === undefined) continue;
+    if (lastPaused === null || task.lastPausedAt > (lastPaused.lastPausedAt ?? 0)) lastPaused = task;
+  }
+  return lastPaused === null ? tasks : startTask(tasks, lastPaused.id, now);
 }
 
 export function completeTask(task: Task, now: number): Task {

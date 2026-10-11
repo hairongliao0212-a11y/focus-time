@@ -75,6 +75,28 @@ h2 {
   color: var(--muted);
 }
 
+.keyboard-hint {
+  display: none;
+  margin: -16px 0 24px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* Only devices with a mouse usually have a keyboard, so phones don't see this tip. */
+@media (hover: hover) and (pointer: fine) {
+  .keyboard-hint {
+    display: block;
+  }
+}
+
+kbd {
+  padding: 1px 6px;
+  font: inherit;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--card);
+}
+
 #new-task-form {
   display: flex;
   gap: 8px;
