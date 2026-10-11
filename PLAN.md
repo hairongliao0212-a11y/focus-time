@@ -22,7 +22,7 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
 - 2026-10-11 — Bamboo is now a forest with far, middle, and near layers (with a soft mist down the middle for readability); waves are taller; "Leaf shadow" replaces "Tree shadow"; new black-and-white theme, named "Ink".
 - 2026-10-11 — Each bamboo stalk sways on its own random rhythm instead of whole sides moving in step; stalks extend past the bottom of the screen so their bases never show.
 - 2026-10-11 — Water ripples behave like raindrops: random spots, sizes, ring counts, speeds, and drift each visit.
-- 2026-10-11 — Clouds have unique random shapes at three distances (far: small and hazy; near: large and solid) and are shaded as one mass, with lumpy soft bases (no flat oval underneath); cloud banks fill each corner like the view from a plane window.
+- 2026-10-11 — Clouds have unique random shapes at three distances (far: small and hazy; near: large and solid) and are shaded as one mass, with lumpy soft bases (no flat oval underneath); cloud banks fill each corner like the view from a plane window. 13 free-floating clouds; clouds in the corner banks sway individually.
 
 ## Next
 

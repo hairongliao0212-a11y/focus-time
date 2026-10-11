@@ -782,6 +782,19 @@ button:active {
   opacity: 0.92;
 }
 
+.bank-sway {
+  animation: bank-sway 9s ease-in-out infinite alternate;
+}
+
+@keyframes bank-sway {
+  from {
+    transform: translate(calc(-1 * var(--sway-x)), calc(-1 * var(--sway-y)));
+  }
+  to {
+    transform: translate(var(--sway-x), var(--sway-y));
+  }
+}
+
 .bank-bottom-left {
   bottom: -14%;
   left: -12%;
