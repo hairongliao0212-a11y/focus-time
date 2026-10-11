@@ -33,7 +33,7 @@ If the **Project** section below is still empty, this is the first session. Befo
 
 - **Vision:** A focus app that helps Hairong stay focused on homework (lab reports, reviewing) once started. Tasks have a count-up timer (no forced Pomodoro breaks, which break their flow) that accumulates time across sessions, so a task can be left and resumed. Finishing a task gives positive feedback (confetti, encouraging messages, cute animations). Later: gentle non-interrupting celebrations at time marks, and a YouTube link looper for background music.
 - **Platform:** Web app (TypeScript + Vite, data in browser localStorage, hosted on GitHub Pages). Mobile-first, since Hairong will mostly use it on their phone, but it must also work well on a laptop.
-- **Current milestone:** Restyle the app: option C's soft blush colors and rounded shapes with option A's elegant serif (Cormorant Garamond). Milestone 1 (tasks, timer, celebration, saving) is done.
+- **Current milestone:** Delete a task (× on each card, with Undo). Done so far: tasks, timer, celebration, saving, and the blush + serif restyle.
 
 ## Keeping PLAN.md
 

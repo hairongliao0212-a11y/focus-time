@@ -1,25 +1,39 @@
 :root {
-  --bg: #fff8f1;
+  --bg: #fdf4f4;
   --card: #ffffff;
-  --text: #2d2a32;
-  --muted: #6f6a75;
-  --primary: #7c5cff;
-  --done: #2fb67c;
-  --running: #fff1d6;
-  --border: #ece4da;
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --text: #4a3a45;
+  --muted: #a07f92;
+  --border: #f3dce3;
+  --running-bg: #fff8fb;
+  --running-border: #e3a9c2;
+  --accent: #a8577f;
+  --accent-text: #ffffff;
+  --timer: #b76e8f;
+  --done: #7d4462;
+  --soft: #f6e6ec;
+  --soft-text: #8a4d68;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: Inter, system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
   color: var(--text);
   background: var(--bg);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #1c1a22;
-    --card: #28252f;
-    --text: #f2eff6;
-    --muted: #a59fae;
-    --running: #3a3220;
-    --border: #3a3642;
+    --bg: #241c22;
+    --card: #2f252c;
+    --text: #f5e9ef;
+    --muted: #b89aab;
+    --border: #45343e;
+    --running-bg: #3a2833;
+    --running-border: #9c5f7d;
+    --accent: #c47a9d;
+    --accent-text: #241c22;
+    --timer: #e6a3c2;
+    --done: #e6a3c2;
+    --soft: #45343e;
+    --soft-text: #f0cfdd;
   }
 }
 
@@ -35,22 +49,29 @@ body {
 main {
   max-width: 560px;
   margin: 0 auto;
-  padding: 24px 16px 48px;
+  padding: 32px 16px 48px;
 }
 
 h1 {
   margin: 0;
-  font-size: 1.8rem;
+  font-family: var(--font-serif);
+  font-size: 2.6rem;
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.1;
 }
 
 h2 {
-  margin-top: 32px;
-  font-size: 1.1rem;
+  margin: 36px 0 0;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
   color: var(--muted);
 }
 
 .subtitle {
-  margin: 4px 0 20px;
+  margin: 4px 0 24px;
+  font-size: 0.9rem;
   color: var(--muted);
 }
 
@@ -62,22 +83,34 @@ h2 {
 #new-task-form input {
   flex: 1;
   min-width: 0;
-  padding: 12px;
+  padding: 12px 16px;
+  font: inherit;
   font-size: 1rem;
-  border: 2px solid var(--border);
-  border-radius: 12px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
   background: var(--card);
   color: var(--text);
 }
 
+#new-task-form input::placeholder {
+  color: var(--muted);
+}
+
+#new-task-form input:focus {
+  outline: none;
+  border-color: var(--running-border);
+}
+
 button {
   min-height: 44px;
-  padding: 0 18px;
-  font-size: 1rem;
+  padding: 0 20px;
+  font: inherit;
+  font-size: 0.95rem;
   font-weight: 600;
   border: none;
-  border-radius: 12px;
+  border-radius: 16px;
   cursor: pointer;
+  transition: transform 0.1s;
 }
 
 button:active {
@@ -85,58 +118,67 @@ button:active {
 }
 
 .primary {
-  background: var(--primary);
-  color: white;
+  background: var(--accent);
+  color: var(--accent-text);
 }
 
 .done {
   background: var(--done);
-  color: white;
+  color: var(--accent-text);
 }
 
 .secondary {
-  background: var(--border);
-  color: var(--text);
+  background: var(--soft);
+  color: var(--soft-text);
 }
 
 .task-list {
   list-style: none;
-  margin: 16px 0 0;
+  margin: 18px 0 0;
   padding: 0;
   display: grid;
-  gap: 10px;
+  gap: 12px;
 }
 
 .task {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 8px 12px;
-  align-items: center;
-  padding: 14px;
-  border: 2px solid var(--border);
-  border-radius: 16px;
+  gap: 2px;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
   background: var(--card);
 }
 
 .task.running {
-  background: var(--running);
-  border-color: #ffb84d;
+  background: var(--running-bg);
+  border-color: var(--running-border);
 }
 
 .task-name {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
   font-weight: 600;
   overflow-wrap: anywhere;
 }
 
 .task-time {
-  font-variant-numeric: tabular-nums;
-  font-size: 1.2rem;
+  font-family: var(--font-serif);
+  font-size: 2.6rem;
+  font-weight: 500;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1.1;
+  color: var(--timer);
+}
+
+#completed-tasks .task-time {
+  font-size: 1.6rem;
+  color: var(--muted);
 }
 
 .task-actions {
-  grid-column: 1 / -1;
   display: flex;
   gap: 8px;
+  margin-top: 10px;
 }
 
 .task-actions button {
@@ -144,7 +186,7 @@ button:active {
 }
 
 .empty {
-  margin-top: 24px;
+  margin-top: 28px;
   text-align: center;
   color: var(--muted);
 }
@@ -155,7 +197,7 @@ button:active {
   display: grid;
   place-items: center;
   padding: 16px;
-  background: rgb(0 0 0 / 0.25);
+  background: rgb(74 58 69 / 0.25);
   z-index: 10;
 }
 
@@ -165,9 +207,10 @@ button:active {
 
 .celebration-card {
   max-width: 320px;
-  padding: 24px;
+  padding: 28px 24px;
   text-align: center;
-  border-radius: 20px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
   background: var(--card);
   animation: pop-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
@@ -179,8 +222,10 @@ button:active {
 
 #celebration-text {
   margin: 8px 0 0;
-  font-size: 1.15rem;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
   font-weight: 600;
+  line-height: 1.3;
   white-space: pre-line;
 }
 

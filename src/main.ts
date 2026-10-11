@@ -104,7 +104,12 @@ function finish(task: Task): void {
 let hideCelebrationTimer: number | undefined;
 
 function celebrate(message: string): void {
-  void confetti({ particleCount: 150, spread: 80, origin: { y: 0.7 } });
+  void confetti({
+    particleCount: 150,
+    spread: 80,
+    origin: { y: 0.7 },
+    colors: ["#f4c0d1", "#c58aa6", "#ffffff", "#e8c27a", "#d9b8e8"],
+  });
   celebrationText.textContent = message;
   celebration.hidden = false;
   window.clearTimeout(hideCelebrationTimer);
