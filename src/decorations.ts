@@ -87,19 +87,26 @@ function ripples(random: () => number = Math.random): string {
   return gradients + `<style>${keyframes}</style>` + spots;
 }
 
-/** A one-of-a-kind cloud shape: a row of puffs, tallest in the middle, on a flat base, with a shaded underside. */
+/** A one-of-a-kind cloud shape: a row of puffs, tallest in the middle, over a lumpy, mostly flat base. */
 function cloudShape(random: () => number): string {
   const puffy = random() < 0.65;
   const base = 125;
-  const puffCount = 6 + Math.floor(random() * 6);
-  let body = `<ellipse cx="150" cy="${base}" rx="128" ry="${puffy ? 18 : 10}" />`;
+  let body = "";
+  // Small uneven puffs make a soft, slightly lumpy base instead of a hard flat edge.
+  for (let i = 0, count = 5 + Math.floor(random() * 3); i < count; i++) {
+    const radius = (puffy ? 16 : 10) + random() * 10;
+    const x = 55 + (i / (count - 1)) * 190 + (random() - 0.5) * 20;
+    body += `<circle cx="${round(x)}" cy="${round(base - radius * 0.45)}" r="${round(radius)}" />`;
+  }
   let tallest = { x: 150, y: base };
+  const puffCount = 6 + Math.floor(random() * 6);
   for (let i = 0; i < puffCount; i++) {
     const t = (i + 0.5) / puffCount;
     const bell = Math.sin(Math.PI * t);
     const radius = (puffy ? 20 + bell * 40 : 12 + bell * 16) * (0.75 + random() * 0.5);
-    const x = 28 + t * 244 + (random() - 0.5) * 22;
-    const y = base - radius * (puffy ? 0.55 : 0.3) - bell * (puffy ? 22 : 5) + (random() - 0.5) * 10;
+    const x = 40 + t * 220 + (random() - 0.5) * 22;
+    // Every puff sits on the base, so none hangs below it.
+    const y = Math.min(base - radius * 0.5, base - radius * (puffy ? 0.55 : 0.3) - bell * (puffy ? 22 : 5) + (random() - 0.5) * 10);
     if (y - radius < tallest.y) tallest = { x, y: y - radius };
     body += `<circle cx="${round(x)}" cy="${round(y)}" r="${round(radius)}" />`;
   }
@@ -112,13 +119,9 @@ function cloudShape(random: () => number): string {
       body += `<circle cx="${round(x)}" cy="${round(y)}" r="${round(radius)}" />`;
     }
   }
-  let shade = "";
-  for (let i = 0; i < 3; i++) {
-    shade += `<ellipse cx="${round(70 + random() * 160)}" cy="${base - 6}" rx="${round(40 + random() * 40)}" ry="${puffy ? 14 : 7}" />`;
-  }
   const flip = random() < 0.5 ? ` transform="translate(300 0) scale(-1 1)"` : "";
   return (
-    `<g${flip}><g fill="url(#cloud-body)">${body}</g><g class="cloud-shade">${shade}</g>` +
+    `<g${flip}><g fill="url(#cloud-body)">${body}</g>` +
     `<ellipse cx="${round(tallest.x)}" cy="${round(tallest.y + 30)}" rx="70" ry="28" fill="url(#cloud-shine)" /></g>`
   );
 }
@@ -134,7 +137,7 @@ function clouds(random: () => number = Math.random): string {
   const gradients = defs(
     // One gradient across the whole cloud (not per puff), so it's lit from above as a single mass.
     `<linearGradient id="cloud-body" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="145">` +
-      `${stop(0, lighter(85), 0.95)}${stop(0.55, lighter(55), 0.85)}${stop(1, DECO, 0.7)}</linearGradient>` +
+      `${stop(0, lighter(85), 0.95)}${stop(0.6, lighter(60), 0.88)}${stop(1, lighter(30), 0.8)}</linearGradient>` +
       `<radialGradient id="cloud-shine" cx="0.5" cy="0.4" r="0.5">${stop(0, "white", 0.85)}${stop(1, "white", 0)}</radialGradient>`,
   );
   let keyframes = "";
@@ -160,7 +163,42 @@ function clouds(random: () => number = Math.random): string {
       pieces += `<svg class="deco-piece cloud cloud-${name}" viewBox="0 0 300 165" style="${style}">${cloudShape(random)}</svg>`;
     }
   }
+  for (const corner of ["bottom-left", "bottom-right", "top-left", "top-right"]) {
+    const animation = `cloud-bank-${corner}`;
+    keyframes += wanderKeyframes(animation, random, 6, 4);
+    const duration = 40 + random() * 20;
+    pieces +=
+      `<div class="cloud-bank bank-${corner}" style="animation:${animation} ${round(duration)}s ease-in-out ${round(-random() * duration)}s infinite alternate">` +
+      `<svg viewBox="0 0 600 400">${cloudBank(random)}</svg></div>`;
+  }
   return gradients + `<style>${keyframes}</style>` + pieces;
+}
+
+/**
+ * Clouds piled around the bottom-left corner of a 600×400 box, like the view from a plane window.
+ * CSS flips it for the other corners.
+ */
+function cloudBank(random: () => number): string {
+  const placed: { x: number; y: number; scale: number }[] = [];
+  // A ring of clouds curving around the corner, biggest on the diagonal.
+  for (let i = 0; i < 5; i++) {
+    const angle = (i / 4) * (Math.PI / 2);
+    const distance = 220 + random() * 80;
+    placed.push({
+      x: Math.cos(angle) * distance,
+      y: 400 - Math.sin(angle) * distance,
+      scale: 0.9 + Math.sin(angle * 2) * 0.5 + random() * 0.3,
+    });
+  }
+  // Large clouds filling the corner itself.
+  placed.push({ x: 60 + random() * 40, y: 340 - random() * 30, scale: 1.7 + random() * 0.3 });
+  placed.push({ x: 150 + random() * 60, y: 380, scale: 1.4 + random() * 0.3 });
+  return placed
+    .map(
+      ({ x, y, scale }) =>
+        `<g transform="translate(${round(x - 150 * scale)} ${round(y - 100 * scale)}) scale(${round(scale * 100) / 100})">${cloudShape(random)}</g>`,
+    )
+    .join("");
 }
 
 /** An uneven swell made of three sine waves whose shape repeats every 800 units, so it can loop seamlessly. */
