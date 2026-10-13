@@ -207,6 +207,27 @@ function enableDragging(): void {
   window.addEventListener("resize", placePlayer);
 }
 
+/** How close (in pixels) the mouse must come before the player's bar fades in. */
+const REVEAL_DISTANCE = 30;
+
+/**
+ * Shows the player's bar when the mouse comes near. Hover alone isn't enough: once the mouse is over the
+ * YouTube video, this page stops seeing it, so the last position seen (right beside the player) keeps the bar shown.
+ */
+function revealBarNearPointer(): void {
+  document.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse" || playerCard.hidden) return;
+    const box = playerCard.getBoundingClientRect();
+    const near =
+      event.clientX >= box.left - REVEAL_DISTANCE &&
+      event.clientX <= box.right + REVEAL_DISTANCE &&
+      event.clientY >= box.top - REVEAL_DISTANCE &&
+      event.clientY <= box.bottom + REVEAL_DISTANCE;
+    playerCard.classList.toggle("pointer-near", near);
+  });
+  document.documentElement.addEventListener("pointerleave", () => playerCard.classList.remove("pointer-near"));
+}
+
 /** Switches between the normal player and the compact square, the smallest size YouTube allows. */
 function setCompact(compact: boolean): void {
   playerCard.classList.toggle("compact", compact);
@@ -218,6 +239,7 @@ function setCompact(compact: boolean): void {
 
 export function initMusic(): void {
   enableDragging();
+  revealBarNearPointer();
   setCompact(loadCompact());
   sizeButton.addEventListener("click", () => setCompact(!playerCard.classList.contains("compact")));
   renderRecent();

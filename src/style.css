@@ -912,21 +912,37 @@ button.task-name {
   bottom: 16px;
   z-index: 4;
   width: min(356px, calc(100vw - 32px));
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  overflow: hidden;
-  background: var(--card);
 }
 
 .music-player[hidden] {
   display: none;
 }
 
+/* The bar floats just above the video as its own small pill, so hiding it leaves only the video. */
 .music-bar {
   display: flex;
   align-items: center;
-  height: 30px;
-  border-bottom: 1px solid var(--border);
+  height: 28px;
+  margin-bottom: 4px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+  transition: opacity 0.25s;
+}
+
+/* With a mouse, the bar stays invisible until the mouse comes near, or the player is focused or being dragged. */
+@media (hover: hover) {
+  /* Only keyboard focus (:focus-visible) keeps it shown; a clicked button stays focused but shouldn't. */
+  .music-player:not(:hover, :has(:focus-visible), .dragging, .pointer-near) .music-bar {
+    opacity: 0;
+  }
+}
+
+/* Touchscreens can't hover and taps on the video go to YouTube, so the bar stays faintly visible there. */
+@media (hover: none) {
+  .music-player:not(:has(:focus-visible), .dragging) .music-bar {
+    opacity: 0.3;
+  }
 }
 
 .music-handle {
@@ -957,19 +973,10 @@ button.task-name {
 /* Compact: the smallest size YouTube allows (200 × 200), with a quieter, borderless look. */
 .music-player.compact {
   width: 200px;
-  border: none;
-  border-radius: 12px;
 }
 
 .music-player.compact .music-bar {
   height: 24px;
-  border-bottom: none;
-  opacity: 0.6;
-}
-
-.music-player.compact .music-bar:hover,
-.music-player.compact .music-bar:focus-within {
-  opacity: 1;
 }
 
 #music-size svg {
@@ -986,6 +993,11 @@ button.task-name {
 
 #music-size[aria-pressed="true"] .grow {
   display: inline;
+}
+
+.music-video {
+  overflow: hidden;
+  border-radius: 14px;
 }
 
 .music-video,

@@ -28,7 +28,7 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
 
 ## Next
 
-1. Hide the music player's top bar unless the player is being interacted with.
+1. (Question asked) Spotify / Apple Music playlists in the app.
 2. Gentle celebrations at time marks (e.g. every 15 minutes) that appear in a corner and fade out without interrupting.
 3. Host on GitHub Pages so a classmate can open it from a link.
 
@@ -56,6 +56,7 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
 - 2026-10-13 — YouTube looper: paste a link from the music-note icon; it plays and loops in a small corner player on every screen (including the focus view); last 5 videos remembered; × stops it. Hairong tried it with their own music.
 - 2026-10-13 — The music player can be dragged anywhere by its ⠿ bar (or moved with arrow keys); it stays on screen and remembers its spot.
 - 2026-10-13 — Compact music player: a shrink button toggles a quiet 200 × 200 square (the smallest YouTube allows); the choice is remembered.
+- 2026-10-13 — The music player's top bar is invisible until the mouse comes near the player (faint on touchscreens); only keyboard focus keeps it shown.
 - **2026-10-13 — Music player can be small but never hidden.** Hairong wanted an icon-only player so music doesn't draw attention; YouTube's embed rules forbid hiding or covering the player or making it smaller than 200 × 200, so a compact, quieter 200 × 200 mode was built instead.
 
 ## Problems
@@ -63,4 +64,5 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
 - **2026-10-06 — No Node.js on the Mac.** Installed Node 24 with nvm (no admin password needed). Commands run with `~/.nvm/versions/node/v24.21.0/bin` on the PATH.
 - **2026-10-11 — Clouds looked fake.** Shading was applied per puff (looked like balls), and a flat base oval plus darker shade ovals showed as a "saucer" under each cloud. Fixed by one gradient across the whole cloud and a lumpy base of small puffs.
 - **2026-10-11 — Panels closed when tapping near their edges.** "Tap outside to close" treated the dialog's own padding as outside. Fixed in `src/dialogs.ts` by checking the click target and position.
+- **2026-10-13 — Hidden player bar wouldn't hide.** Hovering the YouTube video isn't visible to the page, so the bar now appears when the mouse comes within 30px. It also stayed visible after clicking a bar button because the button kept focus; now only keyboard focus (`:focus-visible`) keeps it shown.
 - **2026-10-11 — Stopping music might leave it playing hidden.** The player still reported "playing" right after stop. × now destroys the player entirely; the next song creates a fresh one.
