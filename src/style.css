@@ -905,16 +905,16 @@ button.task-name {
   position: static;
 }
 
-/* The player stays visible (YouTube requires it) in the bottom-right corner on every screen. */
+/* The player stays visible (YouTube requires it) on every screen; it starts bottom-right and can be dragged. */
 .music-player {
   position: fixed;
   right: 16px;
   bottom: 16px;
   z-index: 4;
   width: min(356px, calc(100vw - 32px));
-  height: 200px;
   border: 1px solid var(--border);
   border-radius: 16px;
+  overflow: hidden;
   background: var(--card);
 }
 
@@ -922,36 +922,65 @@ button.task-name {
   display: none;
 }
 
-.music-player iframe {
-  width: 100%;
+.music-bar {
+  display: flex;
+  align-items: center;
+  height: 30px;
+  border-bottom: 1px solid var(--border);
+}
+
+.music-handle {
+  flex: 1;
+  display: grid;
+  place-items: center;
   height: 100%;
+  font-size: 1.1rem;
+  color: var(--muted);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.music-handle:focus-visible {
+  outline: 2px solid var(--done);
+  outline-offset: -2px;
+}
+
+.music-player.dragging .music-handle {
+  cursor: grabbing;
+}
+
+.music-player.dragging .music-video {
+  pointer-events: none;
+}
+
+.music-video,
+.music-video iframe {
+  display: block;
+  width: 100%;
+  height: 200px;
   border: 0;
-  border-radius: 15px;
 }
 
 .music-stop {
-  position: absolute;
-  top: -12px;
-  right: -12px;
-  width: 32px;
+  width: 36px;
   min-height: 0;
-  height: 32px;
+  height: 100%;
   padding: 0;
   font-size: 1.3rem;
   line-height: 1;
-  border: 1px solid var(--border);
-  border-radius: 50%;
-  background: var(--card);
-  color: var(--text);
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted);
 }
 
 /* Leave room so the player never covers the end of the list or the Undo bar. */
 body.music-on main {
-  padding-bottom: 240px;
+  padding-bottom: 270px;
 }
 
 body.music-on #undo-bar {
-  bottom: 232px;
+  bottom: 262px;
 }
 
 /* ---------- Edge decorations ---------- */

@@ -28,7 +28,7 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
 
 ## Next
 
-1. Make the music player window draggable anywhere on the page.
+1. A smaller, less distracting music player option.
 2. Gentle celebrations at time marks (e.g. every 15 minutes) that appear in a corner and fade out without interrupting.
 3. Host on GitHub Pages so a classmate can open it from a link.
 
@@ -54,6 +54,7 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
 - 2026-10-11 — The Done celebration's emoji and encouraging messages match the chosen theme (e.g. Ocean: 🌊 "Another wave conquered! 🐚").
 - 2026-10-11 — Appearance panel lists Theme first, then Edge design and Calm.
 - 2026-10-13 — YouTube looper: paste a link from the music-note icon; it plays and loops in a small corner player on every screen (including the focus view); last 5 videos remembered; × stops it. Hairong tried it with their own music.
+- 2026-10-13 — The music player can be dragged anywhere by its ⠿ bar (or moved with arrow keys); it stays on screen and remembers its spot.
 
 ## Problems
 

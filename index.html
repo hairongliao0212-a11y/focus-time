@@ -131,8 +131,13 @@
     </dialog>
 
     <div id="music-player" class="music-player" hidden>
-      <div id="music-frame"></div>
-      <button id="music-stop" type="button" class="music-stop" aria-label="Stop music">×</button>
+      <div class="music-bar">
+        <div id="music-handle" class="music-handle" tabindex="0" role="button" aria-label="Move the player: drag, or use the arrow keys">
+          <span aria-hidden="true">⠿</span>
+        </div>
+        <button id="music-stop" type="button" class="music-stop" aria-label="Stop music">×</button>
+      </div>
+      <div id="music-video" class="music-video"><div id="music-frame"></div></div>
     </div>
 
     <dialog id="appearance-panel" aria-labelledby="appearance-title">

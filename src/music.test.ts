@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from "vitest";
+import { clampPosition, loadPosition, savePosition } from "./dragPosition";
 import { MAX_RECENT, addRecent, loadRecent, removeRecent, saveRecent, setRecentTitle } from "./musicHistory";
 import { parseYouTubeId, playerErrorMessage } from "./youtube";
 
@@ -51,5 +52,26 @@ describe("recently played", () => {
     const recent = removeRecent(addRecent(addRecent([], "aaaaaaaaaaa"), "bbbbbbbbbbb"), "aaaaaaaaaaa");
     saveRecent(recent, localStorage);
     expect(loadRecent(localStorage)).toEqual([{ videoId: "bbbbbbbbbbb", title: null }]);
+  });
+});
+
+describe("dragging the player", () => {
+  const size = { width: 356, height: 230 };
+  const phone = { width: 375, height: 812 };
+
+  it("keeps the player fully on screen when dragged past an edge", () => {
+    expect(clampPosition({ x: -200, y: -50 }, size, phone)).toEqual({ x: 8, y: 8 });
+    expect(clampPosition({ x: 900, y: 2000 }, size, phone)).toEqual({ x: 11, y: 574 });
+  });
+
+  it("leaves a position that's already on screen alone", () => {
+    expect(clampPosition({ x: 10, y: 300 }, size, phone)).toEqual({ x: 10, y: 300 });
+  });
+
+  it("remembers where the player was moved, ignoring damaged data", () => {
+    savePosition({ x: 20, y: 40 }, localStorage);
+    expect(loadPosition(localStorage)).toEqual({ x: 20, y: 40 });
+    localStorage.setItem("focus-timer.music-position", '{"x":"left"}');
+    expect(loadPosition(localStorage)).toBeNull();
   });
 });

@@ -1,4 +1,5 @@
 import { closeOnOutsideClick } from "./dialogs";
+import { type Position, clampPosition, loadPosition, savePosition } from "./dragPosition";
 import { type RecentVideo, addRecent, loadRecent, removeRecent, saveRecent, setRecentTitle } from "./musicHistory";
 import { parseYouTubeId, playerErrorMessage } from "./youtube";
 
@@ -19,11 +20,15 @@ const recentSection = document.querySelector<HTMLElement>("#music-recent")!;
 const recentList = document.querySelector<HTMLUListElement>("#music-recent-list")!;
 const playerCard = document.querySelector<HTMLDivElement>("#music-player")!;
 const stopButton = document.querySelector<HTMLButtonElement>("#music-stop")!;
+const handle = document.querySelector<HTMLDivElement>("#music-handle")!;
+const videoArea = document.querySelector<HTMLDivElement>("#music-video")!;
 
 let recent: RecentVideo[] = loadRecent();
 let player: YT.Player | null = null;
 let currentVideoId: string | null = null;
 let apiReady: Promise<void> | null = null;
+/** Where the player was dragged to, or null to sit in its default bottom-right corner. */
+let position: Position | null = loadPosition();
 
 /** Loads YouTube's player code the first time music is played, instead of on every visit. */
 function loadYouTubeApi(): Promise<void> {
@@ -98,6 +103,7 @@ async function playVideo(videoId: string): Promise<void> {
   updateRecent(addRecent(recent, videoId));
   playerCard.hidden = false;
   document.body.classList.add("music-on");
+  placePlayer();
   if (panel.open) panel.close();
 
   if (player !== null) {
@@ -135,7 +141,7 @@ function stop(): void {
   if (document.getElementById("music-frame") === null) {
     const frame = document.createElement("div");
     frame.id = "music-frame";
-    playerCard.prepend(frame);
+    videoArea.append(frame);
   }
   currentVideoId = null;
   playerCard.hidden = true;
@@ -143,7 +149,65 @@ function stop(): void {
   renderRecent();
 }
 
+/** Moves the player to its saved spot, kept on screen; without one it stays in the default corner. */
+function placePlayer(): void {
+  if (position === null || playerCard.hidden) return;
+  const viewport = { width: window.innerWidth, height: window.innerHeight };
+  position = clampPosition(position, playerCard.getBoundingClientRect(), viewport);
+  playerCard.style.left = `${position.x}px`;
+  playerCard.style.top = `${position.y}px`;
+  playerCard.style.right = "auto";
+  playerCard.style.bottom = "auto";
+}
+
+function moveTo(next: Position): void {
+  position = next;
+  placePlayer();
+}
+
+/** Lets the player be dragged by its grab bar with a mouse or finger, or nudged with the arrow keys. */
+function enableDragging(): void {
+  let grabOffset: Position | null = null;
+
+  handle.addEventListener("pointerdown", (event) => {
+    const box = playerCard.getBoundingClientRect();
+    grabOffset = { x: event.clientX - box.left, y: event.clientY - box.top };
+    handle.setPointerCapture(event.pointerId);
+    // The video would otherwise swallow pointer movement while dragging over it.
+    playerCard.classList.add("dragging");
+  });
+  handle.addEventListener("pointermove", (event) => {
+    if (grabOffset !== null) moveTo({ x: event.clientX - grabOffset.x, y: event.clientY - grabOffset.y });
+  });
+  const endDrag = () => {
+    if (grabOffset === null) return;
+    grabOffset = null;
+    playerCard.classList.remove("dragging");
+    if (position !== null) savePosition(position);
+  };
+  handle.addEventListener("pointerup", endDrag);
+  handle.addEventListener("pointercancel", endDrag);
+
+  const ARROW_STEPS: Record<string, Position> = {
+    ArrowLeft: { x: -24, y: 0 },
+    ArrowRight: { x: 24, y: 0 },
+    ArrowUp: { x: 0, y: -24 },
+    ArrowDown: { x: 0, y: 24 },
+  };
+  handle.addEventListener("keydown", (event) => {
+    const step = ARROW_STEPS[event.key];
+    if (step === undefined) return;
+    event.preventDefault();
+    const box = playerCard.getBoundingClientRect();
+    moveTo({ x: box.left + step.x, y: box.top + step.y });
+    if (position !== null) savePosition(position);
+  });
+
+  window.addEventListener("resize", placePlayer);
+}
+
 export function initMusic(): void {
+  enableDragging();
   renderRecent();
   openButton.addEventListener("click", () => {
     errorMessage.hidden = true;
