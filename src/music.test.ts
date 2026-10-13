@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from "vitest";
-import { clampPosition, loadPosition, savePosition } from "./dragPosition";
+import { clampPosition, loadCompact, loadPosition, saveCompact, savePosition } from "./playerLayout";
 import { MAX_RECENT, addRecent, loadRecent, removeRecent, saveRecent, setRecentTitle } from "./musicHistory";
 import { parseYouTubeId, playerErrorMessage } from "./youtube";
 
@@ -73,5 +73,14 @@ describe("dragging the player", () => {
     expect(loadPosition(localStorage)).toEqual({ x: 20, y: 40 });
     localStorage.setItem("focus-timer.music-position", '{"x":"left"}');
     expect(loadPosition(localStorage)).toBeNull();
+  });
+});
+
+describe("compact player", () => {
+  it("starts at normal size and remembers when it was made compact", () => {
+    localStorage.clear();
+    expect(loadCompact(localStorage)).toBe(false);
+    saveCompact(true, localStorage);
+    expect(loadCompact(localStorage)).toBe(true);
   });
 });

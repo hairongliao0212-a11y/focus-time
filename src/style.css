@@ -954,6 +954,40 @@ button.task-name {
   pointer-events: none;
 }
 
+/* Compact: the smallest size YouTube allows (200 × 200), with a quieter, borderless look. */
+.music-player.compact {
+  width: 200px;
+  border: none;
+  border-radius: 12px;
+}
+
+.music-player.compact .music-bar {
+  height: 24px;
+  border-bottom: none;
+  opacity: 0.6;
+}
+
+.music-player.compact .music-bar:hover,
+.music-player.compact .music-bar:focus-within {
+  opacity: 1;
+}
+
+#music-size svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+#music-size .grow,
+#music-size[aria-pressed="true"] .shrink {
+  display: none;
+}
+
+#music-size[aria-pressed="true"] .grow {
+  display: inline;
+}
+
 .music-video,
 .music-video iframe {
   display: block;
@@ -962,7 +996,7 @@ button.task-name {
   border: 0;
 }
 
-.music-stop {
+.music-bar-button {
   width: 36px;
   min-height: 0;
   height: 100%;

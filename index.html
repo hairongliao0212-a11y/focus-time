@@ -135,7 +135,13 @@
         <div id="music-handle" class="music-handle" tabindex="0" role="button" aria-label="Move the player: drag, or use the arrow keys">
           <span aria-hidden="true">⠿</span>
         </div>
-        <button id="music-stop" type="button" class="music-stop" aria-label="Stop music">×</button>
+        <button id="music-size" type="button" class="music-bar-button" aria-pressed="false" aria-label="Make the player smaller">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path class="shrink" d="M14 10l6-6M14 10h5M14 10V5M10 14l-6 6M10 14H5M10 14v5" />
+            <path class="grow" d="M20 4l-6 6M20 4h-5M20 4v5M4 20l6-6M4 20h5M4 20v-5" />
+          </svg>
+        </button>
+        <button id="music-stop" type="button" class="music-bar-button music-stop" aria-label="Stop music">×</button>
       </div>
       <div id="music-video" class="music-video"><div id="music-frame"></div></div>
     </div>

@@ -28,7 +28,7 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
 
 ## Next
 
-1. A smaller, less distracting music player option.
+1. Hide the music player's top bar unless the player is being interacted with.
 2. Gentle celebrations at time marks (e.g. every 15 minutes) that appear in a corner and fade out without interrupting.
 3. Host on GitHub Pages so a classmate can open it from a link.
 
@@ -55,6 +55,8 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
 - 2026-10-11 — Appearance panel lists Theme first, then Edge design and Calm.
 - 2026-10-13 — YouTube looper: paste a link from the music-note icon; it plays and loops in a small corner player on every screen (including the focus view); last 5 videos remembered; × stops it. Hairong tried it with their own music.
 - 2026-10-13 — The music player can be dragged anywhere by its ⠿ bar (or moved with arrow keys); it stays on screen and remembers its spot.
+- 2026-10-13 — Compact music player: a shrink button toggles a quiet 200 × 200 square (the smallest YouTube allows); the choice is remembered.
+- **2026-10-13 — Music player can be small but never hidden.** Hairong wanted an icon-only player so music doesn't draw attention; YouTube's embed rules forbid hiding or covering the player or making it smaller than 200 × 200, so a compact, quieter 200 × 200 mode was built instead.
 
 ## Problems
 

@@ -35,3 +35,14 @@ export function loadPosition(storage: Storage = localStorage): Position | null {
   const { x, y } = saved as Record<string, unknown>;
   return typeof x === "number" && typeof y === "number" && Number.isFinite(x) && Number.isFinite(y) ? { x, y } : null;
 }
+
+const COMPACT_KEY = "focus-timer.music-compact";
+
+export function saveCompact(compact: boolean, storage: Storage = localStorage): void {
+  storage.setItem(COMPACT_KEY, JSON.stringify(compact));
+}
+
+/** Whether the player was left in its small, quiet size; normal size unless saved otherwise. */
+export function loadCompact(storage: Storage = localStorage): boolean {
+  return loadJson(COMPACT_KEY, storage) === true;
+}

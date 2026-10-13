@@ -1,5 +1,5 @@
 import { closeOnOutsideClick } from "./dialogs";
-import { type Position, clampPosition, loadPosition, savePosition } from "./dragPosition";
+import { type Position, clampPosition, loadCompact, loadPosition, saveCompact, savePosition } from "./playerLayout";
 import { type RecentVideo, addRecent, loadRecent, removeRecent, saveRecent, setRecentTitle } from "./musicHistory";
 import { parseYouTubeId, playerErrorMessage } from "./youtube";
 
@@ -21,6 +21,7 @@ const recentList = document.querySelector<HTMLUListElement>("#music-recent-list"
 const playerCard = document.querySelector<HTMLDivElement>("#music-player")!;
 const stopButton = document.querySelector<HTMLButtonElement>("#music-stop")!;
 const handle = document.querySelector<HTMLDivElement>("#music-handle")!;
+const sizeButton = document.querySelector<HTMLButtonElement>("#music-size")!;
 const videoArea = document.querySelector<HTMLDivElement>("#music-video")!;
 
 let recent: RecentVideo[] = loadRecent();
@@ -206,8 +207,19 @@ function enableDragging(): void {
   window.addEventListener("resize", placePlayer);
 }
 
+/** Switches between the normal player and the compact square, the smallest size YouTube allows. */
+function setCompact(compact: boolean): void {
+  playerCard.classList.toggle("compact", compact);
+  sizeButton.setAttribute("aria-pressed", String(compact));
+  sizeButton.setAttribute("aria-label", compact ? "Make the player bigger" : "Make the player smaller");
+  saveCompact(compact);
+  placePlayer();
+}
+
 export function initMusic(): void {
   enableDragging();
+  setCompact(loadCompact());
+  sizeButton.addEventListener("click", () => setCompact(!playerCard.classList.contains("compact")));
   renderRecent();
   openButton.addEventListener("click", () => {
     errorMessage.hidden = true;
