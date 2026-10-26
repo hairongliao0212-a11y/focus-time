@@ -28,9 +28,8 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
 
 ## Next
 
-1. (Question asked) Spotify / Apple Music playlists in the app.
-2. Gentle celebrations at time marks (e.g. every 15 minutes) that appear in a corner and fade out without interrupting.
-3. Host on GitHub Pages so a classmate can open it from a link.
+1. Gentle celebrations at time marks (e.g. every 15 minutes) that appear in a corner and fade out without interrupting.
+2. Host on GitHub Pages so a classmate can open it from a link.
 
 ## Decisions
 
@@ -58,6 +57,7 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
 - 2026-10-13 — Compact music player: a shrink button toggles a quiet 200 × 200 square (the smallest YouTube allows); the choice is remembered.
 - 2026-10-13 — The music player's top bar is invisible until the mouse comes near the player (faint on touchscreens); only keyboard focus keeps it shown.
 - **2026-10-13 — Music player can be small but never hidden.** Hairong wanted an icon-only player so music doesn't draw attention; YouTube's embed rules forbid hiding or covering the player or making it smaller than 200 × 200, so a compact, quieter 200 × 200 mode was built instead.
+- **2026-10-25 — Spotify / Apple Music dropped.** Hairong decided they don't want it after hearing the options (pasted playlist embeds, or account login needing Spotify Premium / a paid Apple developer account).
 
 ## Problems
 
