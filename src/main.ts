@@ -1,9 +1,21 @@
 import confetti from "canvas-confetti";
-import { initAppearance } from "./appearancePanel";
+import { initAppearance, milestonesEnabled } from "./appearancePanel";
+import {
+  LAST_SEEN_INTERVAL_MS,
+  awayPromptDelay,
+  loadLastSeen,
+  pauseAt,
+  removeAwayTime,
+  saveLastSeen,
+  shouldPauseOnReopen,
+} from "./awayTime";
 import { initCalendar, renderCalendar } from "./calendarView";
 import { isThemeId } from "./appearance";
-import { celebrationEmoji, randomEncouragement } from "./encouragement";
+import { closeOnOutsideClick } from "./dialogs";
+import { celebrationEmoji, milestonePhrase, randomEncouragement } from "./encouragement";
 import { initFocusView, isFocusOpen, openFocus, renderFocus } from "./focusView";
+import { celebrateMilestone } from "./milestoneCelebration";
+import { MilestoneTracker, formatFocusLength, milestoneInterval } from "./milestones";
 import { initMusic } from "./musicPlayer";
 import { type FocusSession, liveSessions, loadSessions, saveSessions, stoppedSessions } from "./sessions";
 import {
@@ -54,13 +66,21 @@ const calendarToggle = document.querySelector<HTMLButtonElement>("#calendar-togg
 const backToTasks = document.querySelector<HTMLButtonElement>("#back-to-tasks")!;
 const tasksView = document.querySelector<HTMLElement>("#tasks-view")!;
 const calendarView = document.querySelector<HTMLElement>("#calendar-view")!;
+const awayPanel = document.querySelector<HTMLDialogElement>("#away-panel")!;
+const awayMessage = document.querySelector<HTMLParagraphElement>("#away-message")!;
+const awayKeep = document.querySelector<HTMLButtonElement>("#away-keep")!;
+const awayRemove = document.querySelector<HTMLButtonElement>("#away-remove")!;
+const noticeBar = document.querySelector<HTMLDivElement>("#notice-bar")!;
 const undoBar = document.querySelector<HTMLDivElement>("#undo-bar")!;
 const undoMessage = document.querySelector<HTMLSpanElement>("#undo-message")!;
 const undoButton = document.querySelector<HTMLButtonElement>("#undo-button")!;
 
-/** The one place task changes go through, so every stopped timer is recorded as a session. */
-function update(newTasks: Task[], newTrash: DeletedEntry[] = trash): void {
-  const finished = stoppedSessions(tasks, newTasks, Date.now());
+/**
+ * The one place task changes go through, so every stopped timer is recorded as a session. `stoppedAt` is when
+ * stopped timers stopped: usually now, but earlier when pausing at the moment the app was closed or left.
+ */
+function update(newTasks: Task[], newTrash: DeletedEntry[] = trash, stoppedAt: number = Date.now()): void {
+  const finished = stoppedSessions(tasks, newTasks, stoppedAt);
   if (finished.length > 0) {
     sessions = [...sessions, ...finished];
     saveSessions(sessions);
@@ -216,13 +236,34 @@ function render(): void {
   renderFocus();
 }
 
-/** Updates only the time labels each second, so buttons are not rebuilt mid-tap. */
+const milestoneMs = milestoneInterval();
+const milestones = new MilestoneTracker(milestoneMs);
+
+function currentTheme() {
+  const theme = document.documentElement.dataset.theme;
+  return isThemeId(theme) ? theme : "blush";
+}
+
+/** The last second the app ticked while on screen: when you left, even if the "hidden" signal arrives late. */
+let lastVisibleTick = Date.now();
+
+/** Updates only the time labels each second, so buttons are not rebuilt mid-tap, and checks for milestones. */
 function tick(): void {
   const now = Date.now();
+  if (document.visibilityState === "visible") lastVisibleTick = now;
+  checkPresence(now);
   for (const task of tasks) {
     if (task.runningSince === null) continue;
+    const elapsed = elapsedMs(task, now);
     for (const label of document.querySelectorAll(`[data-task-id="${task.id}"]`)) {
-      label.textContent = formatDuration(elapsedMs(task, now));
+      label.textContent = formatDuration(elapsed);
+    }
+    // Checked even when turned off, so switching it on later doesn't celebrate milestones already passed.
+    const reached = milestones.check(task.id, elapsed);
+    if (reached !== null && milestonesEnabled()) {
+      const theme = currentTheme();
+      const headline = `${formatFocusLength(reached * milestoneMs)} of focus ${celebrationEmoji(theme)}`;
+      celebrateMilestone(`${headline} ${milestonePhrase(theme)}`.split(" "), confettiColors());
     }
   }
 }
@@ -230,10 +271,9 @@ function tick(): void {
 function finish(task: Task): void {
   const done = completeTask(task, Date.now());
   update(replaceTask(done));
-  const theme = document.documentElement.dataset.theme;
-  const currentTheme = isThemeId(theme) ? theme : "blush";
-  celebrationEmojiLabel.textContent = celebrationEmoji(currentTheme);
-  celebrate(`${randomEncouragement(currentTheme)}\n${done.name}: ${formatDuration(done.accumulatedMs)}`);
+  const theme = currentTheme();
+  celebrationEmojiLabel.textContent = celebrationEmoji(theme);
+  celebrate(`${randomEncouragement(theme)}\n${done.name}: ${formatDuration(done.accumulatedMs)}`);
 }
 
 let lastDeletedId: string | null = null;
@@ -269,6 +309,91 @@ function themeColors(names: string[]): string[] {
   return names.map((name) => styles.getPropertyValue(name).trim());
 }
 
+function confettiColors(): string[] {
+  return themeColors(["--accent", "--timer", "--deco", "--soft"]).concat("#ffffff", "#e8c27a");
+}
+
+let hideNoticeTimer: number | undefined;
+
+function showNotice(message: string): void {
+  noticeBar.textContent = message;
+  noticeBar.hidden = false;
+  window.clearTimeout(hideNoticeTimer);
+  hideNoticeTimer = window.setTimeout(() => (noticeBar.hidden = true), 6000);
+}
+
+function runningTaskNames(): string {
+  return tasks
+    .filter((task) => task.runningSince !== null)
+    .map((task) => `"${task.name}"`)
+    .join(" and ");
+}
+
+/** If the app was really closed (not refreshed) with a timer running, pause it as of the moment it closed. */
+function pauseIfClosedWhileRunning(): void {
+  const closedAt = loadLastSeen();
+  if (closedAt === null || !shouldPauseOnReopen(closedAt, Date.now(), tasks)) return;
+  const names = runningTaskNames();
+  update(pauseAt(tasks, closedAt), trash, closedAt);
+  const time = new Date(closedAt).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+  showNotice(`Paused ${names} when you closed the app at ${time}.`);
+}
+
+const promptAfter = awayPromptDelay();
+
+/** When you left the app (switched apps or hid it), or null while you're here. */
+let leftAt: number | null = null;
+
+function markLeft(time: number): void {
+  leftAt ??= time;
+}
+
+/** On coming back after a long time away with a timer running, asks whether to count that time. */
+function markReturned(): void {
+  if (document.visibilityState !== "visible" || !document.hasFocus()) return;
+  const awayStart = leftAt;
+  const returnedAt = Date.now();
+  leftAt = null;
+  if (awayStart === null || returnedAt - awayStart < promptAfter) return;
+  if (!tasks.some((task) => task.runningSince !== null)) return;
+  awayMessage.textContent = `You were away for ${formatFocusLength(returnedAt - awayStart)} while ${runningTaskNames()} was running. Count that time?`;
+  // Only the time away is removed; time spent reading this question counts, since you're back.
+  awayRemove.onclick = () => {
+    update(removeAwayTime(tasks, awayStart, returnedAt), trash, awayStart);
+    awayPanel.close();
+    showNotice("Removed the time you were away.");
+  };
+  if (!awayPanel.open) awayPanel.showModal();
+}
+
+/**
+ * Checked every second: you're here when the page is showing and the browser is the app you're using.
+ * `hasFocus()` stays true while you use the YouTube player, since that frame is part of this page. Checking
+ * rather than only listening matters, because focus signals don't reach the page once focus is in the video.
+ */
+function checkPresence(now: number): void {
+  const here = document.visibilityState === "visible" && document.hasFocus();
+  if (here) markReturned();
+  else markLeft(now);
+}
+
+/** Signals give quicker, more exact times than the once-a-second check when the browser sends them. */
+function watchTimeAway(): void {
+  document.addEventListener("visibilitychange", () => {
+    // Some browsers (and phones that freeze background pages) deliver this signal late, so use the last tick.
+    if (document.visibilityState === "hidden") markLeft(Math.min(Date.now(), lastVisibleTick + 1000));
+    else markReturned();
+  });
+  window.addEventListener("focus", () => markReturned());
+  awayKeep.addEventListener("click", () => awayPanel.close());
+  closeOnOutsideClick(awayPanel);
+
+  // Keep noting that the app is open; on closing, note the exact moment where the browser allows it.
+  saveLastSeen(Date.now());
+  window.setInterval(() => saveLastSeen(Date.now()), LAST_SEEN_INTERVAL_MS);
+  window.addEventListener("pagehide", () => saveLastSeen(Date.now()));
+}
+
 let hideCelebrationTimer: number | undefined;
 
 function celebrate(message: string): void {
@@ -276,7 +401,7 @@ function celebrate(message: string): void {
     particleCount: 150,
     spread: 80,
     origin: { y: 0.7 },
-    colors: themeColors(["--accent", "--timer", "--deco", "--soft"]).concat("#ffffff", "#e8c27a"),
+    colors: confettiColors(),
   });
   celebrationText.textContent = message;
   celebration.hidden = false;
@@ -321,6 +446,8 @@ initCalendar(() => [...sessions, ...liveSessions(tasks, Date.now())]);
 
 document.querySelector("#retention-days")!.textContent = RETENTION_DAYS.toString();
 render();
+pauseIfClosedWhileRunning();
+watchTimeAway();
 window.setInterval(tick, 1000);
 /** Keeps the calendar's in-progress time current while it's open. */
 window.setInterval(() => {

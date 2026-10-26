@@ -15,6 +15,7 @@ const closeButton = document.querySelector<HTMLButtonElement>("#appearance-close
 const decorationChoices = document.querySelector<HTMLDivElement>("#decoration-choices")!;
 const themeChoices = document.querySelector<HTMLDivElement>("#theme-choices")!;
 const calmToggle = document.querySelector<HTMLInputElement>("#calm-toggle")!;
+const milestoneToggle = document.querySelector<HTMLInputElement>("#milestone-toggle")!;
 const decorationLayer = document.querySelector<HTMLDivElement>("#decoration")!;
 
 let appearance: Appearance;
@@ -76,6 +77,11 @@ function buildChoices(): void {
     ),
   );
   calmToggle.checked = appearance.calm;
+  milestoneToggle.checked = appearance.milestones;
+}
+
+export function milestonesEnabled(): boolean {
+  return appearance.milestones;
 }
 
 export function initAppearance(): void {
@@ -87,5 +93,6 @@ export function initAppearance(): void {
   openButton.addEventListener("click", () => panel.showModal());
   closeButton.addEventListener("click", () => panel.close());
   calmToggle.addEventListener("change", () => change({ calm: calmToggle.checked }));
+  milestoneToggle.addEventListener("change", () => change({ milestones: milestoneToggle.checked }));
   closeOnOutsideClick(panel);
 }

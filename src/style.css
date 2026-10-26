@@ -496,7 +496,8 @@ button.task-name {
   color: var(--muted);
 }
 
-#undo-bar {
+#undo-bar,
+.toast {
   position: fixed;
   left: 50%;
   bottom: 20px;
@@ -514,8 +515,32 @@ button.task-name {
   z-index: 5;
 }
 
-#undo-bar[hidden] {
+#undo-bar[hidden],
+.toast[hidden] {
   display: none;
+}
+
+.toast {
+  padding: 12px 18px;
+  font-size: 1.1rem;
+}
+
+#away-panel {
+  width: min(calc(100% - 32px), 400px);
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--card);
+  color: var(--text);
+}
+
+#away-panel::backdrop {
+  background: rgb(0 0 0 / 0.25);
+}
+
+#away-panel h2 {
+  margin: 0;
+  color: var(--text);
 }
 
 #undo-message {
@@ -536,6 +561,54 @@ button.task-name {
   from {
     transform: translate(-50%, 20px);
     opacity: 0;
+  }
+}
+
+/* Milestone message: words appear one by one, then scatter and fall like confetti. Never blocks clicks. */
+.milestone-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+}
+
+.milestone {
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  width: min(90vw, 520px);
+  margin: 0;
+  font-size: clamp(1.4rem, 5vw, 2rem);
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--text);
+  text-shadow: 0 0 12px var(--bg), 0 0 4px var(--bg);
+  transform: translateX(-50%);
+}
+
+.milestone-word {
+  display: inline-block;
+  animation: milestone-in 0.5s ease-out both;
+  animation-delay: calc(var(--i) * 70ms);
+}
+
+.milestone.scatter .milestone-word {
+  animation: milestone-fall 2s cubic-bezier(0.4, 0, 0.9, 0.6) forwards;
+  animation-delay: calc(var(--i) * 40ms);
+}
+
+@keyframes milestone-in {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.8);
+  }
+}
+
+@keyframes milestone-fall {
+  to {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) rotate(var(--rot));
   }
 }
 
@@ -1025,7 +1098,8 @@ body.music-on main {
   padding-bottom: 270px;
 }
 
-body.music-on #undo-bar {
+body.music-on #undo-bar,
+body.music-on .toast {
   bottom: 262px;
 }
 

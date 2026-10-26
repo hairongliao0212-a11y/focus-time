@@ -163,7 +163,16 @@
         <input id="calm-toggle" type="checkbox" />
         Calm (no motion)
       </label>
+      <fieldset>
+        <legend>While focusing</legend>
+        <label class="calm-row">
+          <input id="milestone-toggle" type="checkbox" />
+          Celebrate every 25 minutes
+        </label>
+      </fieldset>
     </dialog>
+
+    <div id="milestone-layer" class="milestone-layer" aria-live="polite"></div>
 
     <div id="celebration" role="status" hidden>
       <div class="celebration-card">
@@ -171,6 +180,17 @@
         <p id="celebration-text"></p>
       </div>
     </div>
+
+    <dialog id="away-panel" aria-labelledby="away-title">
+      <h2 id="away-title">Welcome back</h2>
+      <p id="away-message" class="panel-note"></p>
+      <div class="task-actions">
+        <button id="away-keep" type="button" class="secondary">Keep</button>
+        <button id="away-remove" type="button" class="primary">Remove</button>
+      </div>
+    </dialog>
+
+    <div id="notice-bar" class="toast" role="status" hidden></div>
 
     <div id="undo-bar" role="status" hidden>
       <span id="undo-message"></span>

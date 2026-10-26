@@ -4,6 +4,8 @@ interface Celebration {
   /** The large emoji that wiggles above the message. */
   emoji: string;
   messages: string[];
+  /** Short nudges shown with the confetti at each 25-minute focus milestone. */
+  milestones: string[];
 }
 
 /** Each theme celebrates in its own mood. */
@@ -18,6 +20,7 @@ const CELEBRATIONS: Record<ThemeId, Celebration> = {
       "Done, and doing lovely. 🎀",
       "One more bloom for today. 💐",
     ],
+    milestones: ["Keep blooming.", "Lovely focus.", "Still going strong.", "Gently onward."],
   },
   sage: {
     emoji: "🌿",
@@ -29,6 +32,7 @@ const CELEBRATIONS: Record<ThemeId, Celebration> = {
       "Calm, grounded, and done. 🪴",
       "Little by little, you're thriving. 🌳",
     ],
+    milestones: ["Keep growing.", "Steady roots.", "Nice and grounded.", "Onward, little by little."],
   },
   lavender: {
     emoji: "🪻",
@@ -40,6 +44,7 @@ const CELEBRATIONS: Record<ThemeId, Celebration> = {
       "Soft focus, real progress. 🪻",
       "One more done, breathe it in. 💜",
     ],
+    milestones: ["Keep it calm.", "Soft and steady.", "Breathe, then onward.", "Peaceful progress."],
   },
   ocean: {
     emoji: "🌊",
@@ -51,6 +56,7 @@ const CELEBRATIONS: Record<ThemeId, Celebration> = {
       "Shore reached! Well done. 🏝️",
       "Making waves today! 🌊",
     ],
+    milestones: ["Keep flowing.", "Riding the current.", "Steady tides.", "Deep focus."],
   },
   latte: {
     emoji: "☕",
@@ -62,6 +68,7 @@ const CELEBRATIONS: Record<ThemeId, Celebration> = {
       "Smooth as a latte. Finished! 🤎",
       "One more done, perfectly roasted. 🫘",
     ],
+    milestones: ["Keep brewing.", "Warm and steady.", "Sip, then onward.", "Nicely roasted."],
   },
   ink: {
     emoji: "🖋️",
@@ -73,6 +80,7 @@ const CELEBRATIONS: Record<ThemeId, Celebration> = {
       "Inked into today's story. ✒️",
       "Clean lines, clear mind. Done! 🖋️",
     ],
+    milestones: ["Keep writing.", "Steady strokes.", "Page by page.", "Clear mind, onward."],
   },
 };
 
@@ -83,4 +91,9 @@ export function celebrationEmoji(theme: ThemeId): string {
 export function randomEncouragement(theme: ThemeId, random: () => number = Math.random): string {
   const { messages } = CELEBRATIONS[theme];
   return messages[Math.floor(random() * messages.length)];
+}
+
+export function milestonePhrase(theme: ThemeId, random: () => number = Math.random): string {
+  const { milestones } = CELEBRATIONS[theme];
+  return milestones[Math.floor(random() * milestones.length)];
 }

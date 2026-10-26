@@ -30,10 +30,12 @@ export interface Appearance {
   decoration: DecorationId;
   /** True turns off decoration motion. */
   calm: boolean;
+  /** True shows confetti and a message at every 25 minutes of focus. */
+  milestones: boolean;
 }
 
 export function defaultAppearance(prefersReducedMotion: boolean): Appearance {
-  return { theme: "blush", decoration: "none", calm: prefersReducedMotion };
+  return { theme: "blush", decoration: "none", calm: prefersReducedMotion, milestones: true };
 }
 
 export function isThemeId(value: unknown): value is ThemeId {
@@ -47,11 +49,12 @@ function isDecorationId(value: unknown): value is DecorationId {
 /** Keeps each saved setting that is valid and uses the default for the rest. */
 export function parseAppearance(saved: unknown, fallback: Appearance): Appearance {
   if (typeof saved !== "object" || saved === null) return fallback;
-  const { theme, decoration, calm } = saved as Record<string, unknown>;
+  const { theme, decoration, calm, milestones } = saved as Record<string, unknown>;
   return {
     theme: isThemeId(theme) ? theme : fallback.theme,
     decoration: isDecorationId(decoration) ? decoration : fallback.decoration,
     calm: typeof calm === "boolean" ? calm : fallback.calm,
+    milestones: typeof milestones === "boolean" ? milestones : fallback.milestones,
   };
 }
 

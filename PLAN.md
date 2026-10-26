@@ -28,7 +28,10 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
 
 ## Next
 
-1. Gentle celebrations at time marks (e.g. every 15 minutes) that appear in a corner and fade out without interrupting.
+1. **Check in real Chrome (built 2026-10-25, not yet confirmed by Hairong):**
+   - Time-away prompt: open `localhost:5173/?away-minutes=0.1`, start a task, ⌘+Tab away ~10 s, come back → "Welcome back" box with Keep / Remove. (The Claude preview browser can't test this: it never reports focus or app switches.)
+   - Closing the tab pauses a running task (reopen after 15+ s → paused, with a note). Refresh keeps it running.
+   - 25-minute celebrations: add `?milestone-seconds=10`, keep a task running → light confetti + themed message whose words scatter; switch in Appearance → "While focusing".
 2. Host on GitHub Pages so a classmate can open it from a link.
 
 ## Decisions
@@ -58,11 +61,14 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
 - 2026-10-13 — The music player's top bar is invisible until the mouse comes near the player (faint on touchscreens); only keyboard focus keeps it shown.
 - **2026-10-13 — Music player can be small but never hidden.** Hairong wanted an icon-only player so music doesn't draw attention; YouTube's embed rules forbid hiding or covering the player or making it smaller than 200 × 200, so a compact, quieter 200 × 200 mode was built instead.
 - **2026-10-25 — Spotify / Apple Music dropped.** Hairong decided they don't want it after hearing the options (pasted playlist embeds, or account login needing Spotify Premium / a paid Apple developer account).
+- **2026-10-25 — Closing pauses; long time away asks.** Hairong found it confusing that the timer kept counting after leaving. Chose: closing the window pauses the task at the moment it closed; returning after 20+ minutes in another app asks "Count that time?" (Keep / Remove). 20 minutes so short app switches don't nag.
+- **2026-10-25 — Celebrate every 25 minutes of focus.** Hairong chose 25 minutes, confetti with words that scatter like confetti, text + emoji, and an off switch.
 
 ## Problems
 
 - **2026-10-06 — No Node.js on the Mac.** Installed Node 24 with nvm (no admin password needed). Commands run with `~/.nvm/versions/node/v24.21.0/bin` on the PATH.
 - **2026-10-11 — Clouds looked fake.** Shading was applied per puff (looked like balls), and a flat base oval plus darker shade ovals showed as a "saucer" under each cloud. Fixed by one gradient across the whole cloud and a lumpy base of small puffs.
 - **2026-10-11 — Panels closed when tapping near their edges.** "Tap outside to close" treated the dialog's own padding as outside. Fixed in `src/dialogs.ts` by checking the click target and position.
+- **2026-10-25 — Detecting "closed" and "away" was unreliable.** Tab closes don't always announce themselves (phones especially), so the app notes "still open" every 5 s and treats a gap of 15+ s as closed. Switching apps in Chrome doesn't hide the page and focus signals don't arrive when focus is in the YouTube frame, so the app checks every second whether the page is visible and focused. The Claude preview browser reports neither, so these must be tested in real Chrome.
 - **2026-10-13 — Hidden player bar wouldn't hide.** Hovering the YouTube video isn't visible to the page, so the bar now appears when the mouse comes within 30px. It also stayed visible after clicking a bar button because the button kept focus; now only keyboard focus (`:focus-visible`) keeps it shown.
 - **2026-10-11 — Stopping music might leave it playing hidden.** The player still reported "playing" right after stop. × now destroys the player entirely; the next song creates a fresh one.
