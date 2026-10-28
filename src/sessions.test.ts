@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from "vitest";
 import { formatPreciseDuration, formatShortDuration, monthWeeks } from "./calendar";
-import { dailyTotals, dayKey, dayTotal, liveSessions, loadSessions, saveSessions, stoppedSessions } from "./sessions";
+import { ALL_TIME, dailyTotals, dayKey, dayTotal, liveSessions, loadSessions, saveSessions, stoppedSessions } from "./sessions";
 import { completeTask, createTask, pauseTask, startTask, togglePlayPause } from "./tasks";
 import { moveToTrash } from "./trash";
 
@@ -50,15 +50,15 @@ describe("daily totals", () => {
       { taskId: "chem", taskName: "Chem lab report", start: at(20), end: at(20, 10) },
     ]);
     const day = dayKey(new Date(at(9)));
-    expect(dayTotal(totals, day, "chem")).toBe(90 * MINUTE);
-    expect(dayTotal(totals, day, "physics")).toBe(45 * MINUTE);
-    expect(dayTotal(totals, day, null)).toBe(135 * MINUTE);
+    expect(dayTotal(totals, day, { kind: "task", id: "chem" })).toBe(90 * MINUTE);
+    expect(dayTotal(totals, day, { kind: "task", id: "physics" })).toBe(45 * MINUTE);
+    expect(dayTotal(totals, day, ALL_TIME)).toBe(135 * MINUTE);
   });
 
   it("splits a session that runs past midnight between the two days", () => {
     const totals = dailyTotals([{ taskId: "a", taskName: "A", start: at(23, 30), end: at(0, 45, 9) }]);
-    expect(dayTotal(totals, dayKey(new Date(at(12))), null)).toBe(30 * MINUTE);
-    expect(dayTotal(totals, dayKey(new Date(at(12, 0, 9))), null)).toBe(45 * MINUTE);
+    expect(dayTotal(totals, dayKey(new Date(at(12))), ALL_TIME)).toBe(30 * MINUTE);
+    expect(dayTotal(totals, dayKey(new Date(at(12, 0, 9))), ALL_TIME)).toBe(45 * MINUTE);
   });
 
   it("survives a page refresh", () => {

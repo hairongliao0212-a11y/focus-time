@@ -25,6 +25,7 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
 - 2026-10-11 — Clouds have unique random shapes at three distances (far: small and hazy; near: large and solid) and are shaded as one mass, with lumpy soft bases (no flat oval underneath); cloud banks fill each corner like the view from a plane window. 13 free-floating clouds; clouds in the corner banks sway and billow individually; about half the drifting clouds move mostly up and down, and some start in the middle of the screen.
 - 2026-10-11 — Weekly and monthly calendar totals show tenths of a minute (e.g. "2h 05.5m"), rounded down; the day breakdown is unchanged.
 - 2026-10-11 — Focus view: Start/Resume (or Space, or tapping a task) opens a full-window view with the task name, a large timer, Pause/Resume and Done; ‹ Tasks returns with the timer still running; a ⤢ button enters browser full screen where supported (not iPhone).
+- 2026-10-27 — Task groups: named groups with 6 theme-matched colors (create, rename, recolor, delete); grouped task cards get a colored edge; the calendar shows group dots per day, group totals with each task under them, and a group filter for day/week/month totals.
 
 ## Next
 
@@ -32,7 +33,7 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
    - Time-away prompt: open `localhost:5173/?away-minutes=0.1`, start a task, ⌘+Tab away ~10 s, come back → "Welcome back" box with Keep / Remove. (The Claude preview browser can't test this: it never reports focus or app switches.)
    - Closing the tab pauses a running task (reopen after 15+ s → paused, with a note). Refresh keeps it running.
    - 25-minute celebrations: add `?milestone-seconds=10`, keep a task running → light confetti + themed message whose words scatter; switch in Appearance → "While focusing".
-2. Host on GitHub Pages so a classmate can open it from a link.
+2. From Saloni's feedback (2026-10-27): she hesitated when the timer suddenly went full screen on Start. First-time-user questions also worth answering in the app: what happens when expected time runs out, whether the timer keeps counting after leaving, and where daily/weekly totals are.
 
 ## Decisions
 
@@ -62,6 +63,8 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
 - **2026-10-13 — Music player can be small but never hidden.** Hairong wanted an icon-only player so music doesn't draw attention; YouTube's embed rules forbid hiding or covering the player or making it smaller than 200 × 200, so a compact, quieter 200 × 200 mode was built instead.
 - **2026-10-25 — Spotify / Apple Music dropped.** Hairong decided they don't want it after hearing the options (pasted playlist embeds, or account login needing Spotify Premium / a paid Apple developer account).
 - **2026-10-25 — Closing pauses; long time away asks.** Hairong found it confusing that the timer kept counting after leaving. Chose: closing the window pauses the task at the moment it closed; returning after 20+ minutes in another app asks "Count that time?" (Keep / Remove). 20 minutes so short app switches don't nag.
+- **2026-10-27 — Classmates try it on Hairong's laptop.** GitHub Pages isn't possible (the repo is private in the course org, and Hairong lacks admin rights); Hairong declined Netlify and preferred a local preview on their laptop for classmate testing.
+- **2026-10-27 — Task groups first, from Saloni's feedback.** Saloni (classmate, 10/27) asked to group and color-code tasks so the calendar shows a group's total and each task inside it, with colors that follow the theme. Hairong chose it first "because it helps people better track their progress on a certain type of work." Cards keep their order with a colored edge rather than being sorted under headings (Claude's choice, open to change); moving a task into a group also moves its earlier time.
 - **2026-10-25 — Celebrate every 25 minutes of focus.** Hairong chose 25 minutes, confetti with words that scatter like confetti, text + emoji, and an off switch.
 
 ## Problems

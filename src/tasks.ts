@@ -10,17 +10,20 @@ export interface Task {
   /** When the timer was last paused (epoch ms); missing if it has never been paused. */
   lastPausedAt?: number;
   completed: boolean;
+  /** The group this task belongs to; missing if it has none. */
+  groupId?: string;
 }
 
 const STORAGE_KEY = "focus-timer.tasks";
 
-export function createTask(name: string): Task {
+export function createTask(name: string, groupId?: string): Task {
   return {
     id: crypto.randomUUID(),
     name: name.trim(),
     accumulatedMs: 0,
     runningSince: null,
     completed: false,
+    groupId,
   };
 }
 

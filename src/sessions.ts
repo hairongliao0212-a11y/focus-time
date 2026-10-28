@@ -7,6 +7,8 @@ const STORAGE_KEY = "focus-timer.sessions";
 export interface FocusSession {
   taskId: string;
   taskName: string;
+  /** The task's group when the session was recorded, used once the task itself is gone for good. */
+  groupId?: string;
   start: number;
   end: number;
 }
@@ -22,7 +24,7 @@ export function stoppedSessions(before: Task[], after: Task[], now: number): Foc
     if (task.runningSince === null) continue;
     if (afterById.get(task.id)?.runningSince === task.runningSince) continue;
     if (now > task.runningSince) {
-      sessions.push({ taskId: task.id, taskName: task.name, start: task.runningSince, end: now });
+      sessions.push({ taskId: task.id, taskName: task.name, groupId: task.groupId, start: task.runningSince, end: now });
     }
   }
   return sessions;
@@ -32,9 +34,21 @@ export function stoppedSessions(before: Task[], after: Task[], now: number): Foc
 export function liveSessions(tasks: Task[], now: number): FocusSession[] {
   return tasks.flatMap((task) =>
     task.runningSince !== null && now > task.runningSince
-      ? [{ taskId: task.id, taskName: task.name, start: task.runningSince, end: now }]
+      ? [{ taskId: task.id, taskName: task.name, groupId: task.groupId, start: task.runningSince, end: now }]
       : [],
   );
+}
+
+/**
+ * Gives each session its task's current group, so moving a task into a group also moves its earlier time.
+ * Sessions whose task no longer exists keep the group they were recorded with.
+ */
+export function withCurrentGroups(sessions: FocusSession[], knownTasks: Task[]): FocusSession[] {
+  const byId = new Map(knownTasks.map((task) => [task.id, task]));
+  return sessions.map((session) => {
+    const task = byId.get(session.taskId);
+    return task === undefined ? session : { ...session, groupId: task.groupId };
+  });
 }
 
 /** A local calendar date as "YYYY-MM-DD". */
@@ -45,7 +59,19 @@ export function dayKey(date: Date): string {
 
 export interface TaskTime {
   taskName: string;
+  groupId?: string;
   ms: number;
+}
+
+/** Which time to count: everything, one task, or every task in one group. */
+export type TimeFilter = { kind: "all" } | { kind: "task"; id: string } | { kind: "group"; id: string };
+
+export const ALL_TIME: TimeFilter = { kind: "all" };
+
+export function matchesFilter(filter: TimeFilter, taskId: string, time: TaskTime): boolean {
+  if (filter.kind === "task") return taskId === filter.id;
+  if (filter.kind === "group") return time.groupId === filter.id;
+  return true;
 }
 
 /** Day key → task id → time on that task that day. Sessions crossing midnight are split between days. */
@@ -61,8 +87,12 @@ export function dailyTotals(sessions: FocusSession[]): DailyTotals {
       const end = Math.min(session.end, nextMidnight);
       const key = dayKey(day);
       const tasksThatDay = totals.get(key) ?? new Map<string, TaskTime>();
-      const entry = tasksThatDay.get(session.taskId) ?? { taskName: session.taskName, ms: 0 };
-      tasksThatDay.set(session.taskId, { taskName: session.taskName, ms: entry.ms + end - start });
+      const earlierMs = tasksThatDay.get(session.taskId)?.ms ?? 0;
+      tasksThatDay.set(session.taskId, {
+        taskName: session.taskName,
+        groupId: session.groupId,
+        ms: earlierMs + end - start,
+      });
       totals.set(key, tasksThatDay);
       start = end;
     }
@@ -70,13 +100,12 @@ export function dailyTotals(sessions: FocusSession[]): DailyTotals {
   return totals;
 }
 
-/** Total time on one day, for every task or only the chosen one. */
-export function dayTotal(totals: DailyTotals, key: string, taskId: string | null): number {
-  const tasksThatDay = totals.get(key);
-  if (tasksThatDay === undefined) return 0;
-  if (taskId !== null) return tasksThatDay.get(taskId)?.ms ?? 0;
+/** Total time on one day that matches the filter. */
+export function dayTotal(totals: DailyTotals, key: string, filter: TimeFilter): number {
   let sum = 0;
-  for (const { ms } of tasksThatDay.values()) sum += ms;
+  for (const [taskId, time] of totals.get(key) ?? []) {
+    if (matchesFilter(filter, taskId, time)) sum += time.ms;
+  }
   return sum;
 }
 

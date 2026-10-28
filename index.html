@@ -51,6 +51,11 @@
           <label for="new-task-name" class="visually-hidden">New task</label>
           <input id="new-task-name" type="text" placeholder="What are you working on?" maxlength="80" autocomplete="off" />
           <button type="submit" class="primary">Add</button>
+          <div class="group-picker">
+            <label for="new-task-group">Group</label>
+            <select id="new-task-group"></select>
+            <button id="groups-open" type="button" class="text-button">Edit groups</button>
+          </div>
         </form>
 
         <ul id="active-tasks" class="task-list"></ul>
@@ -145,6 +150,21 @@
       </div>
       <div id="music-video" class="music-video"><div id="music-frame"></div></div>
     </div>
+
+    <dialog id="group-panel" aria-labelledby="group-title">
+      <div class="panel-header">
+        <h2 id="group-title">Groups</h2>
+        <button id="group-close" type="button" class="delete panel-close" aria-label="Close">×</button>
+      </div>
+      <p class="panel-note">Group tasks by kind of work to see their total time on the calendar. Colors follow your theme.</p>
+      <form id="new-group-form" class="panel-form">
+        <label for="new-group-name" class="visually-hidden">New group name</label>
+        <input id="new-group-name" type="text" placeholder="e.g. Chemistry" maxlength="40" autocomplete="off" />
+        <button type="submit" class="primary">Add</button>
+      </form>
+      <p id="group-empty" class="panel-note group-empty">No groups yet.</p>
+      <ul id="group-list" class="group-list"></ul>
+    </dialog>
 
     <dialog id="appearance-panel" aria-labelledby="appearance-title">
       <div class="panel-header">

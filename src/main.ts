@@ -14,10 +14,19 @@ import { isThemeId } from "./appearance";
 import { closeOnOutsideClick } from "./dialogs";
 import { celebrationEmoji, milestonePhrase, randomEncouragement } from "./encouragement";
 import { initFocusView, isFocusOpen, openFocus, renderFocus } from "./focusView";
+import { initGroupPanel, openGroupPanel, renderGroupPanel } from "./groupPanel";
+import { type TaskGroup, createGroup, deleteGroup, groupColor, loadGroups, saveGroups } from "./groups";
 import { celebrateMilestone } from "./milestoneCelebration";
 import { MilestoneTracker, formatFocusLength, milestoneInterval } from "./milestones";
 import { initMusic } from "./musicPlayer";
-import { type FocusSession, liveSessions, loadSessions, saveSessions, stoppedSessions } from "./sessions";
+import {
+  type FocusSession,
+  liveSessions,
+  loadSessions,
+  saveSessions,
+  stoppedSessions,
+  withCurrentGroups,
+} from "./sessions";
 import {
   type Task,
   completeTask,
@@ -48,9 +57,14 @@ let tasks: Task[] = loadTasks();
 let sessions: FocusSession[] = loadSessions();
 let trash: DeletedEntry[] = purgeExpired(loadTrash(), Date.now());
 saveTrash(trash);
+let groups: TaskGroup[] = loadGroups();
+/** The group new tasks go into, or null for none; kept between tasks so adding several to one group is quick. */
+let newTaskGroupId: string | null = null;
 
 const form = document.querySelector<HTMLFormElement>("#new-task-form")!;
 const nameInput = document.querySelector<HTMLInputElement>("#new-task-name")!;
+const newTaskGroup = document.querySelector<HTMLSelectElement>("#new-task-group")!;
+const groupsOpen = document.querySelector<HTMLButtonElement>("#groups-open")!;
 const activeList = document.querySelector<HTMLUListElement>("#active-tasks")!;
 const completedList = document.querySelector<HTMLUListElement>("#completed-tasks")!;
 const completedSection = document.querySelector<HTMLElement>("#completed-section")!;
@@ -90,6 +104,44 @@ function update(newTasks: Task[], newTrash: DeletedEntry[] = trash, stoppedAt: n
   saveTasks(tasks);
   saveTrash(trash);
   render();
+}
+
+/** Saves a change to the groups, along with any change it made to the tasks. */
+function updateGroups(newGroups: TaskGroup[], newTasks: Task[] = tasks): void {
+  groups = newGroups;
+  saveGroups(groups);
+  update(newTasks);
+}
+
+function findGroup(id: string | null | undefined): TaskGroup | undefined {
+  return groups.find((group) => group.id === id);
+}
+
+const NEW_GROUP = "new";
+
+function groupOptions(): HTMLOptionElement[] {
+  return [new Option("No group", ""), ...groups.map((group) => new Option(group.name, group.id))];
+}
+
+function renderNewTaskGroup(): void {
+  if (findGroup(newTaskGroupId) === undefined) newTaskGroupId = null;
+  newTaskGroup.replaceChildren(...groupOptions(), new Option("+ New group…", NEW_GROUP));
+  newTaskGroup.value = newTaskGroupId ?? "";
+}
+
+/** The group picker on a task card; it only appears once there is a group to pick. */
+function taskGroupPicker(task: Task, group: TaskGroup | undefined): HTMLLabelElement {
+  const picker = document.createElement("label");
+  picker.className = "task-group";
+  const dot = document.createElement("span");
+  dot.className = "group-dot";
+  const select = document.createElement("select");
+  select.setAttribute("aria-label", `Group for ${task.name}`);
+  select.append(...groupOptions());
+  select.value = group?.id ?? "";
+  select.addEventListener("change", () => update(replaceTask({ ...task, groupId: select.value || undefined })));
+  picker.append(dot, select);
+  return picker;
 }
 
 function showView(view: "tasks" | "calendar"): void {
@@ -137,7 +189,7 @@ function renderTask(task: Task): HTMLLIElement {
     // Tapping an unfinished task (anywhere but its buttons) opens its focus view.
     item.classList.add("openable");
     item.addEventListener("click", (event) => {
-      if (!(event.target as HTMLElement).closest("button")) openFocus(task.id);
+      if (!(event.target as HTMLElement).closest("button, label, select")) openFocus(task.id);
     });
     name = button(task.name, "", () => openFocus(task.id));
     name.setAttribute("aria-label", `Open focus view for ${task.name}`);
@@ -166,7 +218,14 @@ function renderTask(task: Task): HTMLLIElement {
   const deleteButton = button("×", "delete", () => remove(task));
   deleteButton.setAttribute("aria-label", `Delete ${task.name}`);
 
-  item.append(deleteButton, name, time, actions);
+  const group = findGroup(task.groupId);
+  if (group !== undefined) {
+    item.classList.add("grouped");
+    item.style.setProperty("--group-color", groupColor(group.color));
+  }
+  item.append(deleteButton);
+  if (groups.length > 0) item.append(taskGroupPicker(task, group));
+  item.append(name, time, actions);
   return item;
 }
 
@@ -232,6 +291,8 @@ function render(): void {
   trashList.replaceChildren(...trash.map(renderDeletedEntry));
   trashCount.textContent = trash.length.toString();
   trashSection.hidden = trash.length === 0;
+  renderNewTaskGroup();
+  renderGroupPanel();
   renderCalendar();
   renderFocus();
 }
@@ -418,7 +479,7 @@ form.addEventListener("submit", (event) => {
     nameInput.focus();
     return;
   }
-  update([createTask(name), ...tasks]);
+  update([createTask(name, newTaskGroupId ?? undefined), ...tasks]);
   nameInput.value = "";
 });
 
@@ -433,6 +494,18 @@ document.addEventListener("keydown", (event) => {
   if (running !== undefined && !isFocusOpen()) openFocus(running.id);
 });
 
+newTaskGroup.addEventListener("change", () => {
+  if (newTaskGroup.value !== NEW_GROUP) {
+    newTaskGroupId = newTaskGroup.value || null;
+    return;
+  }
+  openGroupPanel((group) => {
+    newTaskGroupId = group.id;
+    renderNewTaskGroup();
+  });
+});
+groupsOpen.addEventListener("click", () => openGroupPanel());
+
 calendarToggle.addEventListener("click", () => showView(calendarView.hidden ? "calendar" : "tasks"));
 backToTasks.addEventListener("click", () => showView("tasks"));
 initAppearance();
@@ -442,7 +515,29 @@ initFocusView({
   toggle: toggleTask,
   finish,
 });
-initCalendar(() => [...sessions, ...liveSessions(tasks, Date.now())]);
+initGroupPanel({
+  groups: () => groups,
+  add: (name) => {
+    const group = createGroup(name, groups);
+    updateGroups([...groups, group]);
+    return group;
+  },
+  change: (id, changes) => updateGroups(groups.map((group) => (group.id === id ? { ...group, ...changes } : group))),
+  remove: (id) => {
+    const result = deleteGroup(groups, tasks, id);
+    updateGroups(result.groups, result.tasks);
+  },
+  // Puts the new-task picker back on a real group if "New group…" was chosen and then cancelled.
+  closed: renderNewTaskGroup,
+});
+initCalendar(
+  () =>
+    withCurrentGroups(
+      [...sessions, ...liveSessions(tasks, Date.now())],
+      [...tasks, ...trash.map((entry) => entry.task)],
+    ),
+  () => groups,
+);
 
 document.querySelector("#retention-days")!.textContent = RETENTION_DAYS.toString();
 render();
