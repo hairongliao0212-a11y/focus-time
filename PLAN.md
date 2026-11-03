@@ -4,7 +4,7 @@
 
 ## The App
 
-A focus app for Hairong's homework (writing lab reports, reviewing). Their main struggle is staying focused once they have started, so the app rewards progress: each task has a count-up timer that adds up across sessions, and finishing a task triggers confetti and an encouraging message. Later it will also loop music from a pasted YouTube link while they work. Built mainly for Hairong's own use on their phone, and also on a laptop.
+A focus app for Hairong's homework (writing lab reports, reviewing). Their main struggle is staying focused once they have started, so the app rewards progress: each task has a count-up timer that adds up across sessions, and finishing a task triggers confetti and an encouraging message. Built mainly for Hairong's own use on their phone, and also on a laptop.
 
 ## Done
 
@@ -26,6 +26,7 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
 - 2026-10-11 — Weekly and monthly calendar totals show tenths of a minute (e.g. "2h 05.5m"), rounded down; the day breakdown is unchanged.
 - 2026-10-11 — Focus view: Start/Resume (or Space, or tapping a task) opens a full-window view with the task name, a large timer, Pause/Resume and Done; ‹ Tasks returns with the timer still running; a ⤢ button enters browser full screen where supported (not iPhone).
 - 2026-10-27 — Task groups: named groups with 6 theme-matched colors (create, rename, recolor, delete); grouped task cards get a colored edge; the calendar shows group dots per day, group totals with each task under them, and a group filter for day/week/month totals.
+- 2026-11-03 — YouTube looper removed: no music icon, panel or corner player. Hairong checked that only the brush and calendar icons remain and the timer still works.
 
 ## Next
 
@@ -34,6 +35,7 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
    - Closing the tab pauses a running task (reopen after 15+ s → paused, with a note). Refresh keeps it running.
    - 25-minute celebrations: add `?milestone-seconds=10`, keep a task running → light confetti + themed message whose words scatter; switch in Appearance → "While focusing".
 2. From Saloni's feedback (2026-10-27): she hesitated when the timer suddenly went full screen on Start. First-time-user questions also worth answering in the app: what happens when expected time runs out, whether the timer keeps counting after leaving, and where daily/weekly totals are.
+3. From the group presentation (2026-11-03): the calendar could be designed more cleanly.
 
 ## Decisions
 
@@ -66,6 +68,7 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
 - **2026-10-27 — Classmates try it on Hairong's laptop.** GitHub Pages isn't possible (the repo is private in the course org, and Hairong lacks admin rights); Hairong declined Netlify and preferred a local preview on their laptop for classmate testing.
 - **2026-10-27 — Task groups first, from Saloni's feedback.** Saloni (classmate, 10/27) asked to group and color-code tasks so the calendar shows a group's total and each task inside it, with colors that follow the theme. Hairong chose it first "because it helps people better track their progress on a certain type of work." Cards keep their order with a colored edge rather than being sorted under headings (Claude's choice, open to change); moving a task into a group also moves its earlier time.
 - **2026-10-25 — Celebrate every 25 minutes of focus.** Hairong chose 25 minutes, confetti with words that scatter like confetti, text + emoji, and an off switch.
+- **2026-11-03 — YouTube looper dropped.** At the group presentation, classmates said it seemed unnecessary: YouTube has its own loop, and people can play background music there and hide it behind the screen. Hairong took this back as the one change: "Make the looper disappear." Removed for good rather than hidden behind an on/off switch (Claude's suggestion, which Hairong approved), so there is less on screen and less code to maintain. Songs saved earlier stay in the browser, unused.
 
 ## Problems
 

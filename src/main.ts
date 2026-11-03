@@ -18,7 +18,6 @@ import { initGroupPanel, openGroupPanel, renderGroupPanel } from "./groupPanel";
 import { type TaskGroup, createGroup, deleteGroup, groupColor, loadGroups, saveGroups } from "./groups";
 import { celebrateMilestone } from "./milestoneCelebration";
 import { MilestoneTracker, formatFocusLength, milestoneInterval } from "./milestones";
-import { initMusic } from "./musicPlayer";
 import {
   type FocusSession,
   liveSessions,
@@ -429,8 +428,7 @@ function markReturned(): void {
 
 /**
  * Checked every second: you're here when the page is showing and the browser is the app you're using.
- * `hasFocus()` stays true while you use the YouTube player, since that frame is part of this page. Checking
- * rather than only listening matters, because focus signals don't reach the page once focus is in the video.
+ * Checking rather than only listening matters, because switching apps doesn't always send a focus signal.
  */
 function checkPresence(now: number): void {
   const here = document.visibilityState === "visible" && document.hasFocus();
@@ -509,7 +507,6 @@ groupsOpen.addEventListener("click", () => openGroupPanel());
 calendarToggle.addEventListener("click", () => showView(calendarView.hidden ? "calendar" : "tasks"));
 backToTasks.addEventListener("click", () => showView("tasks"));
 initAppearance();
-initMusic();
 initFocusView({
   getTask: (id) => tasks.find((task) => task.id === id),
   toggle: toggleTask,

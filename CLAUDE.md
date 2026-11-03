@@ -30,9 +30,9 @@ If the **Project** section below is still empty, this is the first session. Befo
 
 <!-- Fill this in during the first session, and keep it current. -->
 
-- **Vision:** A focus app that helps Hairong stay focused on homework (lab reports, reviewing) once started. Tasks have a count-up timer (no forced Pomodoro breaks, which break their flow) that accumulates time across sessions, so a task can be left and resumed. Finishing a task gives positive feedback (confetti, encouraging messages, cute animations). Later: gentle non-interrupting celebrations at time marks, and a YouTube link looper for background music.
+- **Vision:** A focus app that helps Hairong stay focused on homework (lab reports, reviewing) once started. Tasks have a count-up timer (no forced Pomodoro breaks, which break their flow) that accumulates time across sessions, so a task can be left and resumed. Finishing a task gives positive feedback (confetti, encouraging messages, cute animations). Also: gentle non-interrupting celebrations every 25 minutes. (A YouTube looper was built, then removed on 2026-11-03 after classmates' feedback.)
 - **Platform:** Web app (TypeScript + Vite, data in browser localStorage, hosted on GitHub Pages). Mobile-first, since Hairong will mostly use it on their phone, but it must also work well on a laptop.
-- **Current milestone:** Hairong to confirm in real Chrome: time-away prompt, pause-on-close, and 25-minute celebrations (see Next in PLAN.md). Done so far: tasks, timer, celebration, saving, blush + serif restyle, delete with Undo, 14-day Recently deleted history, Space play/pause, focus calendar with weekly stats (opened from a corner icon), color themes and animated edge decorations, focus view, YouTube looper.
+- **Current milestone:** Hairong to confirm in real Chrome: time-away prompt, pause-on-close, and 25-minute celebrations (see Next in PLAN.md). Done so far: tasks, timer, celebration, saving, blush + serif restyle, delete with Undo, 14-day Recently deleted history, Space play/pause, focus calendar with weekly stats (opened from a corner icon), color themes and animated edge decorations, focus view, task groups. (YouTube looper removed 2026-11-03.)
 
 ## Keeping PLAN.md
 
