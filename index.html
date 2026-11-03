@@ -13,6 +13,7 @@
   </head>
   <body>
     <div id="decoration" class="decoration" aria-hidden="true"></div>
+    <div id="companion" class="companion" aria-hidden="true" hidden></div>
 
     <main>
       <header class="app-header">
@@ -148,6 +149,14 @@
           <input id="milestone-toggle" type="checkbox" />
           Celebrate every 25 minutes
         </label>
+      </fieldset>
+      <fieldset>
+        <legend>Companion</legend>
+        <label class="calm-row">
+          <input id="companion-toggle" type="checkbox" />
+          Show a little companion in the corner
+        </label>
+        <div id="companion-options" class="companion-options"></div>
       </fieldset>
     </dialog>
 

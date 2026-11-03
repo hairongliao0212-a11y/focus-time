@@ -1,18 +1,33 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from "vitest";
 import { DECORATIONS, THEMES, defaultAppearance, loadAppearance, parseAppearance, saveAppearance } from "./appearance";
+import { DEFAULT_LOOK } from "./companionLook";
 import { decorationMarkup } from "./decorations";
 import { celebrationEmoji, milestonePhrase, randomEncouragement } from "./encouragement";
 import { MilestoneTracker, formatFocusLength } from "./milestones";
 
 describe("appearance settings", () => {
   it("starts with Blush and no decoration, calm only if the device asks for less motion", () => {
-    expect(defaultAppearance(false)).toEqual({ theme: "blush", decoration: "none", calm: false, milestones: true });
+    expect(defaultAppearance(false)).toEqual({
+      theme: "blush",
+      decoration: "none",
+      calm: false,
+      milestones: true,
+      companion: true,
+      look: DEFAULT_LOOK,
+    });
     expect(defaultAppearance(true).calm).toBe(true);
   });
 
-  it("remembers the chosen theme, decoration, and calm setting after a refresh", () => {
-    const chosen = { theme: "ocean", decoration: "ripples", calm: true, milestones: false } as const;
+  it("remembers the chosen theme, decoration, calm setting, and companion after a refresh", () => {
+    const chosen = {
+      theme: "ocean",
+      decoration: "ripples",
+      calm: true,
+      milestones: false,
+      companion: false,
+      look: { hairColor: "auburn", hairStyle: "ponytail", hairLength: "short", skin: "deep", outfit: "mint", outfitStyle: "skirt" },
+    } as const;
     saveAppearance(chosen, localStorage);
     expect(loadAppearance(defaultAppearance(false), localStorage)).toEqual(chosen);
   });
@@ -25,6 +40,8 @@ describe("appearance settings", () => {
       decoration: "snow",
       calm: false,
       milestones: true,
+      companion: true,
+      look: DEFAULT_LOOK,
     });
   });
 });

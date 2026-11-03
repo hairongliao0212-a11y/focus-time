@@ -1,3 +1,4 @@
+import { type CompanionLook, DEFAULT_LOOK, parseLook } from "./companionLook";
 import { loadJson } from "./storage";
 
 const STORAGE_KEY = "focus-timer.appearance";
@@ -32,10 +33,20 @@ export interface Appearance {
   calm: boolean;
   /** True shows confetti and a message at every 25 minutes of focus. */
   milestones: boolean;
+  /** True shows the little companion in the corner. */
+  companion: boolean;
+  look: CompanionLook;
 }
 
 export function defaultAppearance(prefersReducedMotion: boolean): Appearance {
-  return { theme: "blush", decoration: "none", calm: prefersReducedMotion, milestones: true };
+  return {
+    theme: "blush",
+    decoration: "none",
+    calm: prefersReducedMotion,
+    milestones: true,
+    companion: true,
+    look: DEFAULT_LOOK,
+  };
 }
 
 export function isThemeId(value: unknown): value is ThemeId {
@@ -49,12 +60,14 @@ function isDecorationId(value: unknown): value is DecorationId {
 /** Keeps each saved setting that is valid and uses the default for the rest. */
 export function parseAppearance(saved: unknown, fallback: Appearance): Appearance {
   if (typeof saved !== "object" || saved === null) return fallback;
-  const { theme, decoration, calm, milestones } = saved as Record<string, unknown>;
+  const { theme, decoration, calm, milestones, companion, look } = saved as Record<string, unknown>;
   return {
     theme: isThemeId(theme) ? theme : fallback.theme,
     decoration: isDecorationId(decoration) ? decoration : fallback.decoration,
     calm: typeof calm === "boolean" ? calm : fallback.calm,
     milestones: typeof milestones === "boolean" ? milestones : fallback.milestones,
+    companion: typeof companion === "boolean" ? companion : fallback.companion,
+    look: parseLook(look, fallback.look),
   };
 }
 

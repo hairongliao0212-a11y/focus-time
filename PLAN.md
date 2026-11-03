@@ -27,6 +27,8 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
 - 2026-10-11 — Focus view: Start/Resume (or Space, or tapping a task) opens a full-window view with the task name, a large timer, Pause/Resume and Done; ‹ Tasks returns with the timer still running; a ⤢ button enters browser full screen where supported (not iPhone).
 - 2026-10-27 — Task groups: named groups with 6 theme-matched colors (create, rename, recolor, delete); grouped task cards get a colored edge; the calendar shows group dots per day, group totals with each task under them, and a group filter for day/week/month totals.
 - 2026-11-03 — YouTube looper removed: no music icon, panel or corner player. Hairong checked that only the brush and calendar icons remain and the timer still works.
+- 2026-11-03 — Companion: a little person in the bottom-left corner who switches every 3 minutes between watering plants, baking cookies, reading and working on a laptop (gentle animations, frozen by Calm). In Appearance she can be turned off, and her hair color, hair style (bun, ponytail, loose), hair length, skin tone, outfit color and clothes are changeable.
+- 2026-11-03 — Clothes: a dress, a top with pants, or a top with a skirt. Hairong tried each option and saw her clothes change.
 
 ## Next
 
@@ -36,6 +38,7 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
    - 25-minute celebrations: add `?milestone-seconds=10`, keep a task running → light confetti + themed message whose words scatter; switch in Appearance → "While focusing".
 2. From Saloni's feedback (2026-10-27): she hesitated when the timer suddenly went full screen on Start. First-time-user questions also worth answering in the app: what happens when expected time runs out, whether the timer keeps counting after leaving, and where daily/weekly totals are.
 3. From the group presentation (2026-11-03): the calendar could be designed more cleanly.
+4. Companion: more hair styles, and changeable bangs (刘海).
 
 ## Decisions
 
@@ -69,6 +72,8 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
 - **2026-10-27 — Task groups first, from Saloni's feedback.** Saloni (classmate, 10/27) asked to group and color-code tasks so the calendar shows a group's total and each task inside it, with colors that follow the theme. Hairong chose it first "because it helps people better track their progress on a certain type of work." Cards keep their order with a colored edge rather than being sorted under headings (Claude's choice, open to change); moving a task into a group also moves its earlier time.
 - **2026-10-25 — Celebrate every 25 minutes of focus.** Hairong chose 25 minutes, confetti with words that scatter like confetti, text + emoji, and an off switch.
 - **2026-11-03 — YouTube looper dropped.** At the group presentation, classmates said it seemed unnecessary: YouTube has its own loop, and people can play background music there and hide it behind the screen. Hairong took this back as the one change: "Make the looper disappear." Removed for good rather than hidden behind an on/off switch (Claude's suggestion, which Hairong approved), so there is less on screen and less code to maintain. Songs saved earlier stay in the browser, unused.
+- **2026-11-03 — A companion to feel accompanied.** Hairong wanted a little person doing her own things on the screen, so users feel accompanied when they look up and see her watering plants, baking cookies, reading or working on a laptop. At the plan stage Hairong added that users should be able to change her hair color, length, style, skin color and clothes. Drawn as simple flat shapes in code, so she follows the theme and needs no image files.
+- **2026-11-03 — Changeable clothes.** Hairong didn't want her always in a dress. Done meant the tests pass and Hairong can change her clothes themself.
 
 ## Problems
 

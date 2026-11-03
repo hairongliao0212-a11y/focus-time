@@ -1542,3 +1542,276 @@ button.task-name {
   outline: 2px dashed var(--done);
   outline-offset: 3px;
 }
+
+/* ---------- Companion ---------- */
+
+/* She sits in the bottom-left corner and never takes taps. */
+.companion {
+  position: fixed;
+  left: 8px;
+  bottom: 4px;
+  z-index: 3;
+  width: 124px;
+  pointer-events: none;
+  transition: opacity 0.6s;
+}
+
+.companion[hidden] {
+  display: none;
+}
+
+.companion.switching {
+  opacity: 0;
+}
+
+.companion svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Room at the end of the page so she never sits on top of the last task. */
+body:has(.companion:not([hidden])) main {
+  padding-bottom: 150px;
+}
+
+@media (max-width: 480px) {
+  .companion {
+    width: 92px;
+  }
+}
+
+.companion .c-hair {
+  fill: var(--hair);
+}
+
+.companion .c-skin {
+  fill: var(--skin);
+}
+
+.companion .c-outfit {
+  fill: var(--outfit);
+}
+
+.companion .c-bottom {
+  fill: color-mix(in srgb, var(--outfit) 60%, #3e3236);
+}
+
+.companion .legs,
+.companion .eyes,
+.companion .chip {
+  fill: #3e3236;
+}
+
+.companion .cheek {
+  fill: #e88fa8;
+  opacity: 0.55;
+}
+
+.companion .mouth,
+.companion .arm,
+.companion .stem,
+.companion .spout,
+.companion .spoon-handle,
+.companion .page-lines {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.companion .mouth {
+  stroke: #3e3236;
+  stroke-width: 1.2;
+}
+
+.companion .arm {
+  stroke: var(--skin);
+  stroke-width: 5;
+}
+
+.companion .stem {
+  stroke: #6a9c79;
+  stroke-width: 2.5;
+}
+
+.companion .leaf {
+  fill: #6a9c79;
+}
+
+.companion .prop-pot {
+  fill: var(--deco);
+}
+
+.companion .prop-accent {
+  fill: var(--accent);
+}
+
+.companion .spout {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+.companion .drop {
+  fill: #6aa5d0;
+  animation: companion-drip 1.35s ease-in infinite;
+}
+
+.companion .apron {
+  fill: #ffffff;
+  opacity: 0.85;
+}
+
+.companion .prop-soft {
+  fill: var(--deco);
+}
+
+.companion .cookie {
+  fill: #c9974a;
+}
+
+.companion .prop-bowl,
+.companion .prop-page {
+  fill: #fffdf9;
+  stroke: var(--deco);
+  stroke-width: 1.5;
+}
+
+.companion .spoon-handle {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+.companion .page-lines {
+  stroke: var(--border);
+  stroke-width: 1.4;
+}
+
+.companion .prop-laptop {
+  fill: var(--muted);
+}
+
+.companion .prop-keys {
+  fill: #3e3236;
+}
+
+.companion .screen {
+  fill: var(--bg);
+  animation: companion-glow 3s ease-in-out infinite;
+}
+
+/* Small looping motions, each centered on the part that moves. */
+.companion .figure {
+  animation: companion-breathe 4s ease-in-out infinite;
+}
+
+.companion .eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: companion-blink 5s infinite;
+}
+
+.companion .can {
+  transform-box: view-box;
+  transform-origin: 62px 96px;
+  animation: companion-tilt 4s ease-in-out infinite;
+}
+
+.companion .spoon {
+  transform-box: view-box;
+  transform-origin: 57px 94px;
+  animation: companion-stir 1.6s ease-in-out infinite;
+}
+
+.companion .page {
+  transform-box: view-box;
+  transform-origin: 45px 110px;
+  animation: companion-page 6s ease-in-out infinite;
+}
+
+.companion .hands {
+  animation: companion-type 0.45s steps(2) infinite;
+}
+
+@keyframes companion-breathe {
+  50% {
+    transform: translateY(0.8px);
+  }
+}
+
+@keyframes companion-blink {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes companion-drip {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(32px);
+    opacity: 0;
+  }
+}
+
+@keyframes companion-tilt {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes companion-stir {
+  50% {
+    transform: rotate(-14deg);
+  }
+}
+
+@keyframes companion-page {
+  0%,
+  70% {
+    transform: scaleX(1);
+  }
+  85%,
+  100% {
+    transform: scaleX(-1);
+  }
+}
+
+@keyframes companion-type {
+  50% {
+    transform: translateY(-1.5px);
+  }
+}
+
+@keyframes companion-glow {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/* Calm mode: she holds still. */
+:root[data-calm] .companion * {
+  animation: none !important;
+}
+
+.companion-options[hidden] {
+  display: none;
+}
+
+.look-label {
+  margin: 14px 0 6px;
+  font-size: 1rem;
+  color: var(--muted);
+}

@@ -6,6 +6,16 @@ import {
   loadAppearance,
   saveAppearance,
 } from "./appearance";
+import { renderCompanion } from "./companion";
+import {
+  type CompanionLook,
+  HAIR_COLORS,
+  HAIR_LENGTHS,
+  HAIR_STYLES,
+  OUTFITS,
+  OUTFIT_STYLES,
+  SKIN_TONES,
+} from "./companionLook";
 import { decorationMarkup } from "./decorations";
 import { closeOnOutsideClick } from "./dialogs";
 
@@ -16,6 +26,8 @@ const decorationChoices = document.querySelector<HTMLDivElement>("#decoration-ch
 const themeChoices = document.querySelector<HTMLDivElement>("#theme-choices")!;
 const calmToggle = document.querySelector<HTMLInputElement>("#calm-toggle")!;
 const milestoneToggle = document.querySelector<HTMLInputElement>("#milestone-toggle")!;
+const companionToggle = document.querySelector<HTMLInputElement>("#companion-toggle")!;
+const companionOptions = document.querySelector<HTMLDivElement>("#companion-options")!;
 const decorationLayer = document.querySelector<HTMLDivElement>("#decoration")!;
 
 let appearance: Appearance;
@@ -28,6 +40,8 @@ function apply(): void {
     decorationLayer.dataset.decoration = appearance.decoration;
     decorationLayer.innerHTML = decorationMarkup(appearance.decoration);
   }
+  renderCompanion(appearance.companion, appearance.look);
+  companionOptions.hidden = !appearance.companion;
 }
 
 function change(update: Partial<Appearance>): void {
@@ -61,6 +75,32 @@ function swatch(colors: readonly string[]): HTMLSpanElement {
   return dots;
 }
 
+/** One row of choices for a part of the companion's look, such as hair color. */
+function lookRow<K extends keyof CompanionLook>(
+  label: string,
+  part: K,
+  options: readonly { id: CompanionLook[K]; name: string; color?: string }[],
+): HTMLDivElement {
+  const heading = document.createElement("p");
+  heading.className = "look-label";
+  heading.textContent = label;
+  const choices = document.createElement("div");
+  choices.className = "choices";
+  choices.setAttribute("role", "radiogroup");
+  choices.setAttribute("aria-label", label);
+  choices.append(
+    ...options.map(({ id, name, color }) => {
+      const content = color === undefined ? [] : [swatch([color])];
+      return choice(`look-${part}`, id, id === appearance.look[part], [...content, document.createTextNode(name)], () =>
+        change({ look: { ...appearance.look, [part]: id } }),
+      );
+    }),
+  );
+  const row = document.createElement("div");
+  row.append(heading, choices);
+  return row;
+}
+
 function buildChoices(): void {
   decorationChoices.replaceChildren(
     ...DECORATIONS.map(({ id, name }) =>
@@ -78,6 +118,15 @@ function buildChoices(): void {
   );
   calmToggle.checked = appearance.calm;
   milestoneToggle.checked = appearance.milestones;
+  companionToggle.checked = appearance.companion;
+  companionOptions.replaceChildren(
+    lookRow("Hair color", "hairColor", HAIR_COLORS),
+    lookRow("Hair style", "hairStyle", HAIR_STYLES),
+    lookRow("Hair length", "hairLength", HAIR_LENGTHS),
+    lookRow("Skin", "skin", SKIN_TONES),
+    lookRow("Outfit", "outfitStyle", OUTFIT_STYLES),
+    lookRow("Clothes color", "outfit", OUTFITS),
+  );
 }
 
 export function milestonesEnabled(): boolean {
@@ -94,5 +143,6 @@ export function initAppearance(): void {
   closeButton.addEventListener("click", () => panel.close());
   calmToggle.addEventListener("change", () => change({ calm: calmToggle.checked }));
   milestoneToggle.addEventListener("change", () => change({ milestones: milestoneToggle.checked }));
+  companionToggle.addEventListener("change", () => change({ companion: companionToggle.checked }));
   closeOnOutsideClick(panel);
 }

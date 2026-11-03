@@ -1,5 +1,6 @@
 import confetti from "canvas-confetti";
 import { initAppearance, milestonesEnabled } from "./appearancePanel";
+import { initCompanion } from "./companion";
 import {
   LAST_SEEN_INTERVAL_MS,
   awayPromptDelay,
@@ -507,6 +508,7 @@ groupsOpen.addEventListener("click", () => openGroupPanel());
 calendarToggle.addEventListener("click", () => showView(calendarView.hidden ? "calendar" : "tasks"));
 backToTasks.addEventListener("click", () => showView("tasks"));
 initAppearance();
+initCompanion();
 initFocusView({
   getTask: (id) => tasks.find((task) => task.id === id),
   toggle: toggleTask,
