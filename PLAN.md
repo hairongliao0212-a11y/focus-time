@@ -30,6 +30,7 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
 - 2026-11-03 — Companion: a little person in the bottom-left corner who switches every 3 minutes between watering plants, baking cookies, reading and working on a laptop (gentle animations, frozen by Calm). In Appearance she can be turned off, and her hair color, hair style (bun, ponytail, loose), hair length, skin tone, outfit color and clothes are changeable.
 - 2026-11-03 — Clothes: a dress, a top with pants, or a top with a skirt. Hairong tried each option and saw her clothes change.
 - 2026-11-05 — Schedule a task: a Schedule link on each unfinished card opens a small panel (day, start time, length); "Add to Google Calendar" opens Google's new-event page already filled in, and the card shows "Scheduled Thu, Nov 5, 3:00 PM". Remove from plan undoes it; finishing the task clears it. Hairong tried it: "I like this scheduling!!"
+- 2026-11-05 — Each hairstyle has its own bangs: side-swept (bun), parted in the middle (ponytail), cut straight across (loose). Found in the say-what-you-saw lesson, when Hairong noticed the bangs never changed; Hairong checked all three.
 
 ## Next
 
@@ -39,7 +40,7 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
    - 25-minute celebrations: add `?milestone-seconds=10`, keep a task running → light confetti + themed message whose words scatter; switch in Appearance → "While focusing".
 2. From Saloni's feedback (2026-10-27): she hesitated when the timer suddenly went full screen on Start. First-time-user questions also worth answering in the app: what happens when expected time runs out, whether the timer keeps counting after leaving, and where daily/weekly totals are.
 3. From the group presentation (2026-11-03): the calendar could be designed more cleanly.
-4. Companion: more hair styles, and changeable bangs (刘海).
+4. Companion: more hair styles.
 
 ## Decisions
 

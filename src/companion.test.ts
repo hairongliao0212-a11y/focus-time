@@ -22,6 +22,15 @@ describe("the companion", () => {
     }
   });
 
+  it("gives each hairstyle its own bangs", () => {
+    const bangs = (["bun", "ponytail", "loose"] as const).map((hairStyle) => {
+      const markup = companionMarkup("reading", { ...DEFAULT_LOOK, hairStyle });
+      return markup.match(/<path class="c-hair c-bangs" d="([^"]+)"/)?.[1];
+    });
+    expect(bangs).not.toContain(undefined);
+    expect(new Set(bangs).size).toBe(3);
+  });
+
   it("wears the chosen kind of outfit, not only dresses", () => {
     for (const outfitStyle of ["dress", "pants", "skirt"]) {
       const look = { ...DEFAULT_LOOK, outfitStyle } as CompanionLook;

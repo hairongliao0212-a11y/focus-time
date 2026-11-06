@@ -33,12 +33,24 @@ function backHair({ hairStyle, hairLength }: CompanionLook): string {
   return `<circle class="c-hair" cx="45" cy="${long ? 50 : 53}" r="${long ? 10 : 7}"/>`;
 }
 
-const FACE = `
+/** The hair over her forehead, different for each hairstyle. */
+const BANGS: Record<CompanionLook["hairStyle"], string> = {
+  // Swept to one side, longer on her left.
+  bun: "M30 68 a15 15 0 0 1 30 0 c-8 -2 -16 -4 -22 -9 c-2 4 -5 7 -8 9z",
+  // Parted in the middle.
+  ponytail: "M30 68 a15 15 0 0 1 30 0 c-6 -6 -12 -2 -15 -6 c-4 5 -9 2 -15 6z",
+  // Cut straight across.
+  loose: "M30 69 a15 15 0 0 1 30 0 q-1 -3 -2 -4 h-26 q-1 1 -2 4z",
+};
+
+function face({ hairStyle }: CompanionLook): string {
+  return `
   <circle class="c-skin" cx="45" cy="70" r="15"/>
-  <path class="c-hair" d="M30 68 a15 15 0 0 1 30 0 c-6 -6 -12 -2 -15 -6 c-4 5 -9 2 -15 6z"/>
+  <path class="c-hair c-bangs" d="${BANGS[hairStyle]}"/>
   <g class="eyes"><circle cx="40" cy="72" r="1.6"/><circle cx="50" cy="72" r="1.6"/></g>
   <circle class="cheek" cx="36" cy="77" r="2.6"/><circle class="cheek" cx="54" cy="77" r="2.6"/>
   <path class="mouth" d="M43 79 q2 2 4 0"/>`;
+}
 
 /** Her clothes and legs; the top or dress is in the chosen color, and pants or a skirt in a deeper shade of it. */
 const OUTFIT_SHAPES: Record<CompanionLook["outfitStyle"], string> = {
@@ -99,7 +111,7 @@ const SCENES: Record<Activity, string> = {
 
 export function companionMarkup(activity: Activity, look: CompanionLook): string {
   return `<svg viewBox="0 0 140 160" aria-hidden="true" data-activity="${activity}" data-outfit="${look.outfitStyle}">
-    <g class="figure">${backHair(look)}${OUTFIT_SHAPES[look.outfitStyle]}${FACE}</g>
+    <g class="figure">${backHair(look)}${OUTFIT_SHAPES[look.outfitStyle]}${face(look)}</g>
     ${SCENES[activity]}
   </svg>`;
 }
