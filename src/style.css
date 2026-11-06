@@ -1642,6 +1642,10 @@ body:has(.companion:not([hidden])) main {
   fill: var(--hair);
 }
 
+.companion .c-tie {
+  fill: color-mix(in srgb, var(--outfit) 70%, #fff);
+}
+
 .companion .c-skin {
   fill: var(--skin);
 }

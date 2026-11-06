@@ -31,6 +31,7 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
 - 2026-11-03 — Clothes: a dress, a top with pants, or a top with a skirt. Hairong tried each option and saw her clothes change.
 - 2026-11-05 — Schedule a task: a Schedule link on each unfinished card opens a small panel (day, start time, length); "Add to Google Calendar" opens Google's new-event page already filled in, and the card shows "Scheduled Thu, Nov 5, 3:00 PM". Remove from plan undoes it; finishing the task clears it. Hairong tried it: "I like this scheduling!!"
 - 2026-11-05 — Each hairstyle has its own bangs: side-swept (bun), parted in the middle (ponytail), cut straight across (loose). Found in the say-what-you-saw lesson, when Hairong noticed the bangs never changed; Hairong checked all three.
+- 2026-11-05 — Eight more companion hairstyles (11 in all): braids, twin buns, bob, high ponytail, twin tails, curly, half-up bun, and big waves (大波浪, which Hairong asked for), each with its own bangs and a short and long version. Hairong checked them in the brush panel.
 
 ## Next
 
@@ -40,7 +41,6 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
    - 25-minute celebrations: add `?milestone-seconds=10`, keep a task running → light confetti + themed message whose words scatter; switch in Appearance → "While focusing".
 2. From Saloni's feedback (2026-10-27): she hesitated when the timer suddenly went full screen on Start. First-time-user questions also worth answering in the app: what happens when expected time runs out, whether the timer keeps counting after leaving, and where daily/weekly totals are.
 3. From the group presentation (2026-11-03): the calendar could be designed more cleanly.
-4. Companion: more hair styles.
 
 ## Decisions
 
@@ -77,9 +77,11 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
 - **2026-11-03 — A companion to feel accompanied.** Hairong wanted a little person doing her own things on the screen, so users feel accompanied when they look up and see her watering plants, baking cookies, reading or working on a laptop. At the plan stage Hairong added that users should be able to change her hair color, length, style, skin color and clothes. Drawn as simple flat shapes in code, so she follows the theme and needs no image files.
 - **2026-11-03 — Changeable clothes.** Hairong didn't want her always in a dress. Done meant the tests pass and Hairong can change her clothes themself.
 - **2026-11-05 — Calendar connection by link, for scheduling ahead.** At the 11/03 group presentation, classmates suggested scheduling elements such as connecting to Google Calendar (and a count-down timer, not taken up). Hairong chose the calendar connection as the one change. Claude suggested Google Calendar's pre-filled "add event" link instead of a full sign-in connection, because the latter needs a Google developer project, a sign-in screen and approved test users, the kind of account setup Hairong found messy before; Hairong agreed. Removing a plan in the app does not delete the Google event.
+- **2026-11-05 — More hairstyles, Hairong's pick.** Hairong chose all seven styles Claude listed, then asked for big waves too. Hairong left the bangs to Claude; Claude picked them per style (e.g. swept back for the high ponytail, a curly fringe for curly).
 
 ## Problems
 
+- **2026-11-05 — Big waves looked cut off from her head.** Hairong said the round head and the wavy hair behind it felt disconnected (割裂). The waves started beside her eyes and bulged out straight away, so the head looked like a ball stuck on a wavy shape. Redrawn to start at the crown as a dome slightly larger than the head, hug her face, and only wave from the chin down; Hairong liked it.
 - **2026-10-06 — No Node.js on the Mac.** Installed Node 24 with nvm (no admin password needed). Commands run with `~/.nvm/versions/node/v24.21.0/bin` on the PATH.
 - **2026-10-11 — Clouds looked fake.** Shading was applied per puff (looked like balls), and a flat base oval plus darker shade ovals showed as a "saucer" under each cloud. Fixed by one gradient across the whole cloud and a lumpy base of small puffs.
 - **2026-10-11 — Panels closed when tapping near their edges.** "Tap outside to close" treated the dialog's own padding as outside. Fixed in `src/dialogs.ts` by checking the click target and position.

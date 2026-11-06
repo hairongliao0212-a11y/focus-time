@@ -12,6 +12,14 @@ export const HAIR_STYLES = [
   { id: "bun", name: "Bun" },
   { id: "ponytail", name: "Ponytail" },
   { id: "loose", name: "Loose" },
+  { id: "braids", name: "Braids" },
+  { id: "twinBuns", name: "Twin buns" },
+  { id: "bob", name: "Bob" },
+  { id: "highPonytail", name: "High ponytail" },
+  { id: "twinTails", name: "Twin tails" },
+  { id: "curly", name: "Curly" },
+  { id: "halfUp", name: "Half-up bun" },
+  { id: "waves", name: "Big waves" },
 ] as const;
 
 export const HAIR_LENGTHS = [
