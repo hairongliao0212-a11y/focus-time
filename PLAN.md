@@ -32,15 +32,13 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
 - 2026-11-05 — Schedule a task: a Schedule link on each unfinished card opens a small panel (day, start time, length); "Add to Google Calendar" opens Google's new-event page already filled in, and the card shows "Scheduled Thu, Nov 5, 3:00 PM". Remove from plan undoes it; finishing the task clears it. Hairong tried it: "I like this scheduling!!"
 - 2026-11-05 — Each hairstyle has its own bangs: side-swept (bun), parted in the middle (ponytail), cut straight across (loose). Found in the say-what-you-saw lesson, when Hairong noticed the bangs never changed; Hairong checked all three.
 - 2026-11-05 — Eight more companion hairstyles (11 in all): braids, twin buns, bob, high ponytail, twin tails, curly, half-up bun, and big waves (大波浪, which Hairong asked for), each with its own bangs and a short and long version. Hairong checked them in the brush panel.
+- 2026-11-05 — Hairong confirmed in real Chrome that the "Welcome back" box appears after leaving a running task (tested with `?away-minutes=0.1`, switching to another app for ~10 s).
+- 2026-11-05 — Hairong confirmed in real Chrome that closing the tab pauses a running task, with a note on reopening.
+- 2026-11-05 — Hairong confirmed in real Chrome that the 25-minute celebrations show confetti and a message (tested with `?milestone-seconds=10`).
 
 ## Next
 
-1. **Check in real Chrome (built 2026-10-25, not yet confirmed by Hairong):**
-   - Time-away prompt: open `localhost:5173/?away-minutes=0.1`, start a task, ⌘+Tab away ~10 s, come back → "Welcome back" box with Keep / Remove. (The Claude preview browser can't test this: it never reports focus or app switches.)
-   - Closing the tab pauses a running task (reopen after 15+ s → paused, with a note). Refresh keeps it running.
-   - 25-minute celebrations: add `?milestone-seconds=10`, keep a task running → light confetti + themed message whose words scatter; switch in Appearance → "While focusing".
-2. From Saloni's feedback (2026-10-27): she hesitated when the timer suddenly went full screen on Start. First-time-user questions also worth answering in the app: what happens when expected time runs out, whether the timer keeps counting after leaving, and where daily/weekly totals are.
-3. From the group presentation (2026-11-03): the calendar could be designed more cleanly.
+Nothing chosen yet; Hairong decides what comes next.
 
 ## Decisions
 
