@@ -39,7 +39,7 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
 
 ## Next
 
-Nothing chosen yet; Hairong decides what comes next.
+1. **Restyle the whole page in a clean, elegant, French-fashion style** (asked 2026-11-05, Hairong liked the new celebration word colors and wants the page to match). Waiting on Hairong's answers before building: how they'll know it's done (which screens), whether to keep and restyle all six themes or replace them, and what must stay (companion, edge decorations, serif font). Then Claude makes three small mockups of the task list (e.g. Parisian boutique, soft Provence, classic couture) for Hairong to pick from.
 
 ## Decisions
 
