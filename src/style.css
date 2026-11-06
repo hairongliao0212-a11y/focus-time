@@ -595,26 +595,31 @@ button.task-name {
 }
 
 /* Milestone message: words appear one by one, then scatter and fall like confetti. Never blocks clicks. */
-.milestone-layer {
-  position: fixed;
-  inset: 0;
-  z-index: 9;
+.milestone {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text);
   pointer-events: none;
 }
 
-.milestone {
-  position: absolute;
-  top: 18%;
-  left: 50%;
-  width: min(90vw, 520px);
-  margin: 0;
-  font-size: clamp(1.4rem, 5vw, 2rem);
-  font-weight: 600;
-  line-height: 1.4;
-  text-align: center;
-  color: var(--text);
+/* In the focus view, it sits just above the task name, growing upward so it never covers the name. */
+.focus-milestone .milestone {
+  width: min(100%, 520px);
+  margin: 0 auto 12px;
+  font-size: clamp(1.3rem, 4.5vw, 1.8rem);
   text-shadow: 0 0 12px var(--bg), 0 0 4px var(--bg);
-  transform: translateX(-50%);
+}
+
+/* In the task list, it sits in the running task's box, under the timer. */
+.task-milestone:empty {
+  display: none;
+}
+
+.task-milestone .milestone {
+  margin: 6px 0 2px;
+  font-size: 1.25rem;
+  text-shadow: 0 0 10px var(--card), 0 0 3px var(--card);
 }
 
 .milestone-word {
@@ -743,8 +748,12 @@ button.task-name {
   text-align: center;
 }
 
-.focus-name {
+.focus-above {
   align-self: end;
+  width: 100%;
+}
+
+.focus-name {
   margin: 0 0 clamp(24px, 6vh, 64px);
   font-size: clamp(1.6rem, 6vw, 2.4rem);
   font-weight: 600;

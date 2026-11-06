@@ -99,7 +99,10 @@
         </button>
       </div>
       <div class="focus-center">
-        <p id="focus-name" class="focus-name"></p>
+        <div class="focus-above">
+          <div id="focus-milestone" class="focus-milestone" aria-live="polite"></div>
+          <p id="focus-name" class="focus-name"></p>
+        </div>
         <p id="focus-time" class="focus-time"></p>
         <div class="focus-below">
           <p id="focus-status" class="focus-status">Paused</p>
@@ -180,7 +183,6 @@
       </fieldset>
     </dialog>
 
-    <div id="milestone-layer" class="milestone-layer" aria-live="polite"></div>
 
     <div id="celebration" role="status" hidden>
       <div class="celebration-card">

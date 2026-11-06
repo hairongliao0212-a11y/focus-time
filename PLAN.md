@@ -35,6 +35,7 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
 - 2026-11-05 — Hairong confirmed in real Chrome that the "Welcome back" box appears after leaving a running task (tested with `?away-minutes=0.1`, switching to another app for ~10 s).
 - 2026-11-05 — Hairong confirmed in real Chrome that closing the tab pauses a running task, with a note on reopening.
 - 2026-11-05 — Hairong confirmed in real Chrome that the 25-minute celebrations show confetti and a message (tested with `?milestone-seconds=10`).
+- 2026-11-05 — 25-minute celebrations reworked: words stay readable for 10 seconds before scattering; tapping Done clears them at once; one emoji only; warmer messages (praise plus what the work is building); each word in one of four muted theme colors; in the task list the message shows inside the running task's box under the timer, and above the task name in the focus view. Hairong tried it and liked the colors.
 
 ## Next
 
@@ -76,9 +77,12 @@ Nothing chosen yet; Hairong decides what comes next.
 - **2026-11-03 — Changeable clothes.** Hairong didn't want her always in a dress. Done meant the tests pass and Hairong can change her clothes themself.
 - **2026-11-05 — Calendar connection by link, for scheduling ahead.** At the 11/03 group presentation, classmates suggested scheduling elements such as connecting to Google Calendar (and a count-down timer, not taken up). Hairong chose the calendar connection as the one change. Claude suggested Google Calendar's pre-filled "add event" link instead of a full sign-in connection, because the latter needs a Google developer project, a sign-in screen and approved test users, the kind of account setup Hairong found messy before; Hairong agreed. Removing a plan in the app does not delete the Google event.
 - **2026-11-05 — More hairstyles, Hairong's pick.** Hairong chose all seven styles Claude listed, then asked for big waves too. Hairong left the bangs to Claude; Claude picked them per style (e.g. swept back for the high ponytail, a curly fringe for curly).
+- **2026-11-05 — Celebrations last longer, feel warmer, and sit with the task.** Hairong found the old 25-minute message too short, not encouraging enough, and still scattering over the Done celebration. Hairong chose 10 seconds, one emoji, messages in the tone of their examples, colored words, and the message inside the task's box. Hairong first chose a different color per letter, then per word. The first colors (the theme's group colors) didn't match the theme, so each theme got four muted word colors: three from its own color family plus one soft accent, each checked to be readable on its card.
+- **2026-11-05 — The app stays in English.** Claude put Hairong's example lines (one in Chinese) into the app as they were; Hairong pointed out the app and its requirements are English and the lines were only examples of tone. They were replaced with new English messages.
 
 ## Problems
 
+- **2026-11-05 — The longer celebration ran into the task name in the focus view.** It floated at a fixed spot near the top, so a two-line message covered the name. It now has its own slot just above the name and grows upward. Also, with the `?milestone-seconds=10` test shortcut, each message was replaced just before it would scatter, because messages now hold for 10 seconds; test with `?milestone-seconds=30`.
 - **2026-11-05 — Big waves looked cut off from her head.** Hairong said the round head and the wavy hair behind it felt disconnected (割裂). The waves started beside her eyes and bulged out straight away, so the head looked like a ball stuck on a wavy shape. Redrawn to start at the crown as a dome slightly larger than the head, hug her face, and only wave from the chin down; Hairong liked it.
 - **2026-10-06 — No Node.js on the Mac.** Installed Node 24 with nvm (no admin password needed). Commands run with `~/.nvm/versions/node/v24.21.0/bin` on the PATH.
 - **2026-10-11 — Clouds looked fake.** Shading was applied per puff (looked like balls), and a flat base oval plus darker shade ovals showed as a "saucer" under each cloud. Fixed by one gradient across the whole cloud and a lumpy base of small puffs.

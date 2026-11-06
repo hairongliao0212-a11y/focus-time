@@ -4,7 +4,7 @@ interface Celebration {
   /** The large emoji that wiggles above the message. */
   emoji: string;
   messages: string[];
-  /** Short nudges shown with the confetti at each 25-minute focus milestone. */
+  /** Encouragement shown with the confetti at each 25-minute focus milestone: praise, and what the work is building. */
   milestones: string[];
 }
 
@@ -20,7 +20,13 @@ const CELEBRATIONS: Record<ThemeId, Celebration> = {
       "Done, and doing lovely. 🎀",
       "One more bloom for today. 💐",
     ],
-    milestones: ["Keep blooming.", "Lovely focus.", "Still going strong.", "Gently onward."],
+    milestones: [
+      "Great job! Your effort is adding up.",
+      "You're building something beautiful for yourself.",
+      "Look at you, blooming through it!",
+      "Every minute here is a gift to future you.",
+      "You're doing so well. Keep going!",
+    ],
   },
   sage: {
     emoji: "🌿",
@@ -32,7 +38,13 @@ const CELEBRATIONS: Record<ThemeId, Celebration> = {
       "Calm, grounded, and done. 🪴",
       "Little by little, you're thriving. 🌳",
     ],
-    milestones: ["Keep growing.", "Steady roots.", "Nice and grounded.", "Onward, little by little."],
+    milestones: [
+      "Great work! Every minute counts.",
+      "You're growing into who you want to be.",
+      "Your hard work is taking root.",
+      "Every minute is growing something real.",
+      "You're stronger than you think. Keep going!",
+    ],
   },
   lavender: {
     emoji: "🪻",
@@ -44,7 +56,13 @@ const CELEBRATIONS: Record<ThemeId, Celebration> = {
       "Soft focus, real progress. 🪻",
       "One more done, breathe it in. 💜",
     ],
-    milestones: ["Keep it calm.", "Soft and steady.", "Breathe, then onward.", "Peaceful progress."],
+    milestones: [
+      "Well done! Keep this calm focus.",
+      "You're creating the future you want.",
+      "Calm and capable. You've got this.",
+      "This quiet effort is shaping your dreams.",
+      "So proud of how you're showing up.",
+    ],
   },
   ocean: {
     emoji: "🌊",
@@ -56,7 +74,13 @@ const CELEBRATIONS: Record<ThemeId, Celebration> = {
       "Shore reached! Well done. 🏝️",
       "Making waves today! 🌊",
     ],
-    milestones: ["Keep flowing.", "Riding the current.", "Steady tides.", "Deep focus."],
+    milestones: [
+      "Great job! You're making real waves.",
+      "Each minute moves you toward the future you're steering for.",
+      "You're riding this wave beautifully!",
+      "Every minute carries you closer to your goals.",
+      "Look how far you've come already!",
+    ],
   },
   latte: {
     emoji: "☕",
@@ -68,7 +92,13 @@ const CELEBRATIONS: Record<ThemeId, Celebration> = {
       "Smooth as a latte. Finished! 🤎",
       "One more done, perfectly roasted. 🫘",
     ],
-    milestones: ["Keep brewing.", "Warm and steady.", "Sip, then onward.", "Nicely roasted."],
+    milestones: [
+      "Nicely done! Your hard work is paying off.",
+      "You're building a future worth savoring.",
+      "Look at you go! You've earned this warmth.",
+      "Every minute is brewing a brighter future.",
+      "You're doing great work. Keep it up!",
+    ],
   },
   ink: {
     emoji: "🖋️",
@@ -80,7 +110,13 @@ const CELEBRATIONS: Record<ThemeId, Celebration> = {
       "Inked into today's story. ✒️",
       "Clean lines, clear mind. Done! 🖋️",
     ],
-    milestones: ["Keep writing.", "Steady strokes.", "Page by page.", "Clear mind, onward."],
+    milestones: [
+      "Great job! Your effort is leaving its mark.",
+      "You're the author of your own future.",
+      "You're writing your own story, one page at a time.",
+      "This effort will matter. Keep going!",
+      "Look at the progress you've made!",
+    ],
   },
 };
 

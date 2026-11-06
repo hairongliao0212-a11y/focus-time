@@ -17,7 +17,7 @@ import { celebrationEmoji, milestonePhrase, randomEncouragement } from "./encour
 import { initFocusView, isFocusOpen, openFocus, renderFocus } from "./focusView";
 import { initGroupPanel, openGroupPanel, renderGroupPanel } from "./groupPanel";
 import { type TaskGroup, createGroup, deleteGroup, groupColor, loadGroups, saveGroups } from "./groups";
-import { celebrateMilestone } from "./milestoneCelebration";
+import { celebrateMilestone, clearMilestone, placeMilestone } from "./milestoneCelebration";
 import { scheduleLabel } from "./schedule";
 import { initSchedulePanel, openSchedulePanel } from "./schedulePanel";
 import { MilestoneTracker, formatFocusLength, milestoneInterval } from "./milestones";
@@ -90,6 +90,7 @@ const noticeBar = document.querySelector<HTMLDivElement>("#notice-bar")!;
 const undoBar = document.querySelector<HTMLDivElement>("#undo-bar")!;
 const undoMessage = document.querySelector<HTMLSpanElement>("#undo-message")!;
 const undoButton = document.querySelector<HTMLButtonElement>("#undo-button")!;
+const focusMilestone = document.querySelector<HTMLDivElement>("#focus-milestone")!;
 
 /**
  * The one place task changes go through, so every stopped timer is recorded as a session. `stoppedAt` is when
@@ -235,7 +236,14 @@ function renderTask(task: Task): HTMLLIElement {
   }
   item.append(deleteButton);
   if (groups.length > 0) item.append(taskGroupPicker(task, group));
-  item.append(name, time);
+  // Where this task's 25-minute message shows while the task list is open.
+  const milestoneSlot = document.createElement("div");
+  milestoneSlot.className = "task-milestone";
+  milestoneSlot.dataset.milestoneFor = task.id;
+  milestoneSlot.setAttribute("aria-live", "polite");
+  placeMilestone(task.id, milestoneSlot);
+
+  item.append(name, time, milestoneSlot);
   if (!task.completed) item.append(scheduleButton(task));
   item.append(actions);
   return item;
@@ -336,12 +344,16 @@ function tick(): void {
     if (reached !== null && milestonesEnabled()) {
       const theme = currentTheme();
       const headline = `${formatFocusLength(reached * milestoneMs)} of focus ${celebrationEmoji(theme)}`;
-      celebrateMilestone(`${headline} ${milestonePhrase(theme)}`.split(" "), confettiColors());
+      const cardSlot = document.querySelector<HTMLElement>(`[data-milestone-for="${task.id}"]`);
+      const place = isFocusOpen() || cardSlot === null ? { slot: focusMilestone } : { slot: cardSlot, taskId: task.id };
+      celebrateMilestone(`${headline} ${milestonePhrase(theme)}`.split(" "), wordColors(), place);
     }
   }
 }
 
 function finish(task: Task): void {
+  // The Done celebration replaces any 25-minute message still on screen.
+  clearMilestone();
   const done = completeTask(task, Date.now());
   update(replaceTask(done));
   const theme = currentTheme();
@@ -380,6 +392,11 @@ undoButton.addEventListener("click", () => {
 function themeColors(names: string[]): string[] {
   const styles = getComputedStyle(document.documentElement);
   return names.map((name) => styles.getPropertyValue(name).trim());
+}
+
+/** The theme's colors for the words of the 25-minute message. */
+function wordColors(): string[] {
+  return themeColors(["--word-1", "--word-2", "--word-3", "--word-4"]);
 }
 
 function confettiColors(): string[] {

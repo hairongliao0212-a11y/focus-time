@@ -1,6 +1,8 @@
 /*
  * Each theme sets the same color variables; Blush is the default. Dark versions follow in the media query.
  * --group-0 to --group-5 are the task group colors, chosen to suit each theme and to differ from each other.
+ * --word-1 to --word-4 color the words of the 25-minute message: muted shades from the theme's own color family plus
+ * one soft contrasting accent, each readable on the theme's card.
  */
 
 :root {
@@ -24,6 +26,10 @@
   --group-3: #5f97bd;
   --group-4: #6fa283;
   --group-5: #c49a3e;
+  --word-1: #b4587d;
+  --word-2: #8a4f73;
+  --word-3: #b8625a;
+  --word-4: #9a6a8e;
 }
 
 :root[data-theme="sage"] {
@@ -47,6 +53,10 @@
   --group-3: #5d8fa1;
   --group-4: #8f72a8;
   --group-5: #bf9840;
+  --word-1: #4f7a60;
+  --word-2: #6b7a3e;
+  --word-3: #3f6e6a;
+  --word-4: #9a6a48;
 }
 
 :root[data-theme="lavender"] {
@@ -70,6 +80,10 @@
   --group-3: #c77c7c;
   --group-4: #5c9c8c;
   --group-5: #bc964a;
+  --word-1: #6a59b0;
+  --word-2: #8a5a9e;
+  --word-3: #4f6aa0;
+  --word-4: #a65a7e;
 }
 
 :root[data-theme="ocean"] {
@@ -93,6 +107,10 @@
   --group-3: #d4825f;
   --group-4: #7ca45d;
   --group-5: #c4983c;
+  --word-1: #366a88;
+  --word-2: #2f7676;
+  --word-3: #5a62a0;
+  --word-4: #b0634e;
 }
 
 :root[data-theme="latte"] {
@@ -116,6 +134,10 @@
   --group-3: #b06666;
   --group-4: #64849a;
   --group-5: #b8953f;
+  --word-1: #85643e;
+  --word-2: #a05c3c;
+  --word-3: #6e5a48;
+  --word-4: #6f7040;
 }
 
 :root[data-theme="ink"] {
@@ -139,6 +161,10 @@
   --group-3: #3b5a7a;
   --group-4: #55785a;
   --group-5: #9c7f3e;
+  --word-1: #222222;
+  --word-2: #5a5a5a;
+  --word-3: #8a3a3a;
+  --word-4: #4a5a6a;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -163,6 +189,10 @@
     --group-3: #86b6d6;
     --group-4: #94c2a3;
     --group-5: #dfb965;
+    --word-1: #e6a3c2;
+    --word-2: #d4a5d6;
+    --word-3: #f0ad9a;
+    --word-4: #c7b3c9;
   }
 
   :root[data-theme="sage"] {
@@ -186,6 +216,10 @@
     --group-3: #85b0bf;
     --group-4: #b097c3;
     --group-5: #d6b464;
+    --word-1: #a8d1b3;
+    --word-2: #c5d19a;
+    --word-3: #93cfc6;
+    --word-4: #dcb894;
   }
 
   :root[data-theme="lavender"] {
@@ -209,6 +243,10 @@
     --group-3: #e0a0a0;
     --group-4: #85bfb1;
     --group-5: #d8b770;
+    --word-1: #c2b6f2;
+    --word-2: #ddb0e8;
+    --word-3: #a9c0ee;
+    --word-4: #e8b0c6;
   }
 
   :root[data-theme="ocean"] {
@@ -232,6 +270,10 @@
     --group-3: #eaa385;
     --group-4: #a1c483;
     --group-5: #dcb661;
+    --word-1: #a3d0e8;
+    --word-2: #8fd6d0;
+    --word-3: #b3bdf0;
+    --word-4: #f0b8a0;
   }
 
   :root[data-theme="latte"] {
@@ -255,6 +297,10 @@
     --group-3: #cc8989;
     --group-4: #8aa8b8;
     --group-5: #d6b566;
+    --word-1: #e0c29b;
+    --word-2: #e6a98a;
+    --word-3: #cdb8a3;
+    --word-4: #c9c99a;
   }
 
   :root[data-theme="ink"] {
@@ -278,5 +324,9 @@
     --group-3: #7b9cc0;
     --group-4: #8fb895;
     --group-5: #ccb070;
+    --word-1: #f2f2f2;
+    --word-2: #b5b5b5;
+    --word-3: #e08f8f;
+    --word-4: #a9b8c7;
   }
 }
