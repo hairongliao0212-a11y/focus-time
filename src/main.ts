@@ -18,6 +18,8 @@ import { initFocusView, isFocusOpen, openFocus, renderFocus } from "./focusView"
 import { initGroupPanel, openGroupPanel, renderGroupPanel } from "./groupPanel";
 import { type TaskGroup, createGroup, deleteGroup, groupColor, loadGroups, saveGroups } from "./groups";
 import { celebrateMilestone } from "./milestoneCelebration";
+import { scheduleLabel } from "./schedule";
+import { initSchedulePanel, openSchedulePanel } from "./schedulePanel";
 import { MilestoneTracker, formatFocusLength, milestoneInterval } from "./milestones";
 import {
   type FocusSession,
@@ -177,6 +179,14 @@ function toggleTask(task: Task): void {
   else update(replaceTask(pauseTask(task, Date.now())));
 }
 
+/** "Schedule", or when it's planned for; either opens the schedule panel. */
+function scheduleButton(task: Task): HTMLButtonElement {
+  const label = task.schedule === undefined ? "Schedule" : `Scheduled ${scheduleLabel(task.schedule.start)}`;
+  const element = button(label, "text-button task-schedule", () => openSchedulePanel(task));
+  element.setAttribute("aria-label", `${label} for ${task.name}`);
+  return element;
+}
+
 function renderTask(task: Task): HTMLLIElement {
   const item = document.createElement("li");
   item.className = "task";
@@ -225,7 +235,9 @@ function renderTask(task: Task): HTMLLIElement {
   }
   item.append(deleteButton);
   if (groups.length > 0) item.append(taskGroupPicker(task, group));
-  item.append(name, time, actions);
+  item.append(name, time);
+  if (!task.completed) item.append(scheduleButton(task));
+  item.append(actions);
   return item;
 }
 
@@ -508,6 +520,10 @@ groupsOpen.addEventListener("click", () => openGroupPanel());
 calendarToggle.addEventListener("click", () => showView(calendarView.hidden ? "calendar" : "tasks"));
 backToTasks.addEventListener("click", () => showView("tasks"));
 initAppearance();
+initSchedulePanel((taskId, schedule) => {
+  const task = tasks.find((candidate) => candidate.id === taskId);
+  if (task !== undefined) update(replaceTask({ ...task, schedule }));
+});
 initCompanion();
 initFocusView({
   getTask: (id) => tasks.find((task) => task.id === id),

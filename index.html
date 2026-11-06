@@ -126,6 +126,26 @@
       <ul id="group-list" class="group-list"></ul>
     </dialog>
 
+    <dialog id="schedule-panel" aria-labelledby="schedule-title">
+      <div class="panel-header">
+        <h2 id="schedule-title">Schedule</h2>
+        <button id="schedule-close" type="button" class="delete panel-close" aria-label="Close">×</button>
+      </div>
+      <p id="schedule-task" class="schedule-task"></p>
+      <p class="panel-note">Pick when you'll work on it. Google Calendar opens with the event filled in; tap Save there to add it, and Google will remind you.</p>
+      <form id="schedule-form" class="schedule-form" novalidate>
+        <label>Day <input id="schedule-date" type="date" /></label>
+        <label>Start <input id="schedule-time" type="time" step="300" /></label>
+        <label>Length <select id="schedule-length"></select></label>
+        <p id="schedule-error" class="form-error" role="alert" hidden></p>
+        <button type="submit" class="primary">Add to Google Calendar</button>
+      </form>
+      <div id="schedule-clear-section" class="schedule-clear" hidden>
+        <button id="schedule-clear" type="button" class="text-button">Remove from plan</button>
+        <p class="panel-note">This doesn't delete the event in Google Calendar.</p>
+      </div>
+    </dialog>
+
     <dialog id="appearance-panel" aria-labelledby="appearance-title">
       <div class="panel-header">
         <h2 id="appearance-title">Appearance</h2>

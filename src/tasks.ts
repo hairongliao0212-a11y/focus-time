@@ -1,3 +1,4 @@
+import type { Schedule } from "./schedule";
 import { loadList, saveList } from "./storage";
 
 export interface Task {
@@ -12,6 +13,8 @@ export interface Task {
   completed: boolean;
   /** The group this task belongs to; missing if it has none. */
   groupId?: string;
+  /** When it's planned for; missing if it isn't scheduled. */
+  schedule?: Schedule;
 }
 
 const STORAGE_KEY = "focus-timer.tasks";
@@ -64,7 +67,7 @@ export function togglePlayPause(tasks: Task[], now: number): Task[] {
 }
 
 export function completeTask(task: Task, now: number): Task {
-  return { ...pauseTask(task, now), completed: true };
+  return { ...pauseTask(task, now), completed: true, schedule: undefined };
 }
 
 export function formatDuration(ms: number): string {

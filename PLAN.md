@@ -29,6 +29,7 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
 - 2026-11-03 — YouTube looper removed: no music icon, panel or corner player. Hairong checked that only the brush and calendar icons remain and the timer still works.
 - 2026-11-03 — Companion: a little person in the bottom-left corner who switches every 3 minutes between watering plants, baking cookies, reading and working on a laptop (gentle animations, frozen by Calm). In Appearance she can be turned off, and her hair color, hair style (bun, ponytail, loose), hair length, skin tone, outfit color and clothes are changeable.
 - 2026-11-03 — Clothes: a dress, a top with pants, or a top with a skirt. Hairong tried each option and saw her clothes change.
+- 2026-11-05 — Schedule a task: a Schedule link on each unfinished card opens a small panel (day, start time, length); "Add to Google Calendar" opens Google's new-event page already filled in, and the card shows "Scheduled Thu, Nov 5, 3:00 PM". Remove from plan undoes it; finishing the task clears it. Hairong tried it: "I like this scheduling!!"
 
 ## Next
 
@@ -74,6 +75,7 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
 - **2026-11-03 — YouTube looper dropped.** At the group presentation, classmates said it seemed unnecessary: YouTube has its own loop, and people can play background music there and hide it behind the screen. Hairong took this back as the one change: "Make the looper disappear." Removed for good rather than hidden behind an on/off switch (Claude's suggestion, which Hairong approved), so there is less on screen and less code to maintain. Songs saved earlier stay in the browser, unused.
 - **2026-11-03 — A companion to feel accompanied.** Hairong wanted a little person doing her own things on the screen, so users feel accompanied when they look up and see her watering plants, baking cookies, reading or working on a laptop. At the plan stage Hairong added that users should be able to change her hair color, length, style, skin color and clothes. Drawn as simple flat shapes in code, so she follows the theme and needs no image files.
 - **2026-11-03 — Changeable clothes.** Hairong didn't want her always in a dress. Done meant the tests pass and Hairong can change her clothes themself.
+- **2026-11-05 — Calendar connection by link, for scheduling ahead.** At the 11/03 group presentation, classmates suggested scheduling elements such as connecting to Google Calendar (and a count-down timer, not taken up). Hairong chose the calendar connection as the one change. Claude suggested Google Calendar's pre-filled "add event" link instead of a full sign-in connection, because the latter needs a Google developer project, a sign-in screen and approved test users, the kind of account setup Hairong found messy before; Hairong agreed. Removing a plan in the app does not delete the Google event.
 
 ## Problems
 

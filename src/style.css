@@ -924,7 +924,8 @@ button.task-name {
 
 /* ---------- Panels ---------- */
 
-#group-panel {
+#group-panel,
+#schedule-panel {
   width: min(calc(100% - 32px), 420px);
   max-height: calc(100dvh - 48px);
   padding: 20px;
@@ -934,7 +935,8 @@ button.task-name {
   color: var(--text);
 }
 
-#group-panel::backdrop {
+#group-panel::backdrop,
+#schedule-panel::backdrop {
   background: rgb(0 0 0 / 0.25);
 }
 
@@ -959,6 +961,61 @@ button.task-name {
   border-radius: 14px;
   background: var(--bg);
   color: var(--text);
+}
+
+/* ---------- Schedule ---------- */
+
+.task-schedule {
+  justify-self: start;
+  min-height: 32px;
+  margin-top: 2px;
+  padding: 0;
+  font-size: 1rem;
+  text-align: left;
+}
+
+.schedule-task {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.schedule-form {
+  display: grid;
+  gap: 12px;
+}
+
+.schedule-form label {
+  display: grid;
+  gap: 4px;
+  font-size: 1.05rem;
+  color: var(--muted);
+}
+
+.schedule-form input,
+.schedule-form select {
+  min-height: 44px;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.form-error {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--done);
+}
+
+.schedule-clear {
+  margin-top: 14px;
+}
+
+.schedule-clear .panel-note {
+  margin: 0;
 }
 
 /* ---------- Edge decorations ---------- */
