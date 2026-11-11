@@ -36,10 +36,12 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
 - 2026-11-05 — Hairong confirmed in real Chrome that closing the tab pauses a running task, with a note on reopening.
 - 2026-11-05 — Hairong confirmed in real Chrome that the 25-minute celebrations show confetti and a message (tested with `?milestone-seconds=10`).
 - 2026-11-05 — 25-minute celebrations reworked: words stay readable for 10 seconds before scattering; tapping Done clears them at once; one emoji only; warmer messages (praise plus what the work is building); each word in one of four muted theme colors; in the task list the message shows inside the running task's box under the timer, and above the task name in the focus view. Hairong tried it and liked the colors.
+- 2026-11-11 — Couture restyle of the task list (kept as the Classic look): centred spaced-capital title over a gold line, square double-framed task boxes, Jost spaced-capital buttons and labels, one filled main button, crisper near-white backgrounds, a shared gold hairline in all six themes. Focus view, calendar and panels are not restyled yet.
 
 ## Next
 
-1. **Restyle the whole page in a clean, elegant, French-fashion style** (asked 2026-11-05, Hairong liked the new celebration word colors and wants the page to match). Waiting on Hairong's answers before building: how they'll know it's done (which screens), whether to keep and restyle all six themes or replace them, and what must stay (companion, edge decorations, serif font). Then Claude makes three small mockups of the task list (e.g. Parisian boutique, soft Provence, classic couture) for Hairong to pick from.
+1. **Art styles** (asked 2026-11-11): a new "Art style" choice under the brush, separate from the six color themes. Classic is the couture look with the six themes; each art style brings its own colors and decorations (Hairong proposed pop art, cubism and surrealism, and asked for more suggestions). Art stays around the edges so the tasks and timer remain readable. Mockups first, then build one style at a time.
+2. Carry the couture style over to the focus view, calendar and panels.
 
 ## Decisions
 
@@ -79,6 +81,7 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
 - **2026-11-05 — More hairstyles, Hairong's pick.** Hairong chose all seven styles Claude listed, then asked for big waves too. Hairong left the bangs to Claude; Claude picked them per style (e.g. swept back for the high ponytail, a curly fringe for curly).
 - **2026-11-05 — Celebrations last longer, feel warmer, and sit with the task.** Hairong found the old 25-minute message too short, not encouraging enough, and still scattering over the Done celebration. Hairong chose 10 seconds, one emoji, messages in the tone of their examples, colored words, and the message inside the task's box. Hairong first chose a different color per letter, then per word. The first colors (the theme's group colors) didn't match the theme, so each theme got four muted word colors: three from its own color family plus one soft accent, each checked to be readable on its card.
 - **2026-11-05 — The app stays in English.** Claude put Hairong's example lines (one in Chinese) into the app as they were; Hairong pointed out the app and its requirements are English and the lines were only examples of tone. They were replaced with new English messages.
+- **2026-11-11 — Couture for Classic, art styles as their own choice.** Hairong picked the couture mockup (over Parisian boutique and Provence) for a French-fashion look, then found the result not stylish enough: "the page feels empty and poorly decorated". Hairong asked for art styles such as pop art, cubism and surrealism. Claude suggested an "Art style" choice with its own colors per style, rather than mixing every style with every theme (36 combinations, most unpolished); Hairong agreed and kept couture as the Classic look.
 
 ## Problems
 
