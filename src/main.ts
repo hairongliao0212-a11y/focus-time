@@ -1,5 +1,6 @@
 import confetti from "canvas-confetti";
 import { initAppearance, milestonesEnabled } from "./appearancePanel";
+import { initArtCompanion } from "./artCompanion";
 import { initCompanion } from "./companion";
 import {
   LAST_SEEN_INTERVAL_MS,
@@ -22,7 +23,11 @@ import { scheduleLabel } from "./schedule";
 import { initSchedulePanel, openSchedulePanel } from "./schedulePanel";
 import { MilestoneTracker, formatFocusLength, milestoneInterval } from "./milestones";
 import {
+  ALL_TIME,
   type FocusSession,
+  dailyTotals,
+  dayKey,
+  dayTotal,
   liveSessions,
   loadSessions,
   saveSessions,
@@ -54,6 +59,8 @@ import {
 } from "./trash";
 import "./themes.css";
 import "./style.css";
+// Art styles come after the base styles so their colors and shapes win while they're on.
+import "./art/surrealism.css";
 
 let tasks: Task[] = loadTasks();
 let sessions: FocusSession[] = loadSessions();
@@ -542,6 +549,10 @@ initSchedulePanel((taskId, schedule) => {
   if (task !== undefined) update(replaceTask({ ...task, schedule }));
 });
 initCompanion();
+initArtCompanion(() => {
+  const now = Date.now();
+  return dayTotal(dailyTotals([...sessions, ...liveSessions(tasks, now)]), dayKey(new Date(now)), ALL_TIME);
+});
 initFocusView({
   getTask: (id) => tasks.find((task) => task.id === id),
   toggle: toggleTask,

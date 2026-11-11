@@ -14,6 +14,7 @@
   <body>
     <div id="decoration" class="decoration" aria-hidden="true"></div>
     <div id="companion" class="companion" aria-hidden="true" hidden></div>
+    <button id="art-companion" type="button" class="art-companion" hidden></button>
 
     <main>
       <header class="app-header">
@@ -155,10 +156,17 @@
         <button id="appearance-close" type="button" class="delete panel-close" aria-label="Close">×</button>
       </div>
       <fieldset>
+        <legend>Art style</legend>
+        <div id="art-style-choices" class="choices"></div>
+        <p id="art-style-note" class="panel-note art-style-note" hidden>
+          This style brings its own colors, scenery and companion.
+        </p>
+      </fieldset>
+      <fieldset id="theme-fieldset">
         <legend>Theme</legend>
         <div id="theme-choices" class="choices"></div>
       </fieldset>
-      <fieldset>
+      <fieldset id="decoration-fieldset">
         <legend>Edge design</legend>
         <div id="decoration-choices" class="choices"></div>
       </fieldset>

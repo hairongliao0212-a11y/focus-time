@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
+import surrealismCss from "./art/surrealism.css?raw";
 import themesCss from "./themes.css?raw";
 
-/** Each theme block in themes.css (light and dark) as its variables, e.g. { "--card": "#ffffff", ... }. */
-function themeBlocks(): Record<string, string>[] {
-  return [...themesCss.matchAll(/\{([^{}]*)\}/g)].map(([, body]) =>
+/** Each block of color variables in a stylesheet (light and dark), e.g. { "--card": "#ffffff", ... }. */
+function themeBlocks(css: string = themesCss): Record<string, string>[] {
+  return [...css.matchAll(/\{([^{}]*)\}/g)].map(([, body]) =>
     Object.fromEntries([...body.matchAll(/(--[\w-]+):\s*(#[0-9a-f]{6})/gi)].map(([, name, value]) => [name, value])),
   );
 }
@@ -30,6 +31,17 @@ describe("theme colors", () => {
         expect(block[name], `${name} next to card ${block["--card"]}`).toBeDefined();
         // 3:1 is the guideline for large bold text, which the message is.
         expect(contrast(block[name], block["--card"])).toBeGreaterThanOrEqual(3);
+      }
+    }
+  });
+
+  it("gives Surrealism readable text, timer and message colors by day and by night", () => {
+    const palettes = themeBlocks(surrealismCss).filter((block) => block["--card"] !== undefined);
+    expect(palettes).toHaveLength(2);
+    for (const block of palettes) {
+      expect(contrast(block["--text"], block["--card"])).toBeGreaterThanOrEqual(4.5);
+      for (const name of ["--timer", "--word-1", "--word-2", "--word-3", "--word-4"]) {
+        expect(contrast(block[name], block["--card"]), name).toBeGreaterThanOrEqual(3);
       }
     }
   });

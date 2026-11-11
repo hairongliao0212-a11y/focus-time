@@ -1,0 +1,498 @@
+/*
+ * Surrealism: a dreamlike sky by day and a starry one by night. These colors replace the theme's while the style
+ * is on; the --sky, --sand, --hill and --glow colors paint a golden-hour scene, and --gold is the line color, terracotta
+ * here. One warm color grade over the scenery and the companion makes everything share the same light.
+ */
+
+:root[data-art="surrealism"] {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --bg: #c6d2cc;
+  --card: #fbf7ee;
+  --text: #2f3e55;
+  --muted: #56667c;
+  --border: #b9c7d4;
+  --running-bg: #fffaf0;
+  --running-border: #c26b3c;
+  --accent: #2f3e55;
+  --accent-text: #fbf7ee;
+  --timer: #b8592c;
+  --done: #2f3e55;
+  --soft: #e6edf2;
+  --soft-text: #2f3e55;
+  --deco: #f5ecdb;
+  --gold: #c26b3c;
+  --group-0: #c26b3c;
+  --group-1: #4f7fa6;
+  --group-2: #b08a2e;
+  --group-3: #7a6aa8;
+  --group-4: #4f8a6e;
+  --group-5: #b5587a;
+  --word-1: #2f3e55;
+  --word-2: #b8592c;
+  --word-3: #3f6f96;
+  --word-4: #8a6a2e;
+  --sun: #fbe3a6;
+  --sky-top: #9db5c0;
+  --sky-horizon: #ecd6a2;
+  --glow: rgb(255 196 110 / 0.35);
+  --hill: #b8925a;
+  --hill-shade: #93703f;
+  --sand-far: #cfa96a;
+  --sand-near: #8c6b43;
+  --sand-line: #a8844e;
+  --sea: #8da39c;
+  --sea-glow: #f0d9a0;
+  --cloud-lit: #f8eedb;
+  --cloud-shade: #e8c789;
+  --trunk: #3f2e21;
+  --trunk-lit: #b5864f;
+  --stone-lit: #ecd09a;
+  --stone-face: #cfae78;
+  --stone-shade: #9a7a52;
+  --arch-dark: #5f4a38;
+  --door-wall: #efe2c6;
+  --long-shadow: rgb(70 48 24 / 0.32);
+  --shadow: rgb(47 62 85 / 0.16);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-art="surrealism"] {
+    --bg: #1e2740;
+    --card: #222c42;
+    --text: #eef1f6;
+    --muted: #a9b4c6;
+    --border: #3a4a66;
+    --running-bg: #26324a;
+    --running-border: #f0b48a;
+    --accent: #f2d48a;
+    --accent-text: #172033;
+    --timer: #f0b48a;
+    --done: #f2d48a;
+    --soft: #2c3a55;
+    --soft-text: #f2d48a;
+    --deco: #34446a;
+    --gold: #f0b48a;
+    --group-0: #f0a77e;
+    --group-1: #8fb8e0;
+    --group-2: #e0c070;
+    --group-3: #b5a6e6;
+    --group-4: #8fc9aa;
+    --group-5: #e69ab5;
+    --word-1: #f2d48a;
+    --word-2: #f0b48a;
+    --word-3: #a9c8e8;
+    --word-4: #d8c4f0;
+    --sun: #f4ecd0;
+    --sky-top: #121a2c;
+    --sky-horizon: #4b3f5c;
+    --glow: rgb(190 150 210 / 0.22);
+    --hill: #3a3350;
+    --hill-shade: #2c2740;
+    --sand-far: #3a3248;
+    --sand-near: #1f1b2a;
+    --sand-line: #4c4262;
+    --sea: #2a3150;
+    --sea-glow: #6b5a82;
+    --cloud-lit: #3e4766;
+    --cloud-shade: #4d4264;
+    --trunk: #15121e;
+    --trunk-lit: #5c5274;
+    --stone-lit: #5c5274;
+    --stone-face: #4a4262;
+    --stone-shade: #2f2a42;
+    --arch-dark: #17141f;
+    --door-wall: #3a4560;
+    --long-shadow: rgb(0 0 0 / 0.35);
+    --shadow: rgb(0 0 0 / 0.35);
+  }
+}
+
+/* ---------- The page ---------- */
+
+:root[data-art="surrealism"] h1 {
+  font-size: clamp(2rem, 8vw, 2.8rem);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+/* Long flat shadows, as if the boxes stood in late-afternoon light. */
+:root[data-art="surrealism"] .task {
+  outline: none;
+  border-color: var(--text);
+  box-shadow: 12px 12px 0 var(--shadow);
+}
+
+:root[data-art="surrealism"] .task.grouped {
+  box-shadow: inset 4px 0 0 var(--group-color), 12px 12px 0 var(--shadow);
+}
+
+:root[data-art="surrealism"] .task.running {
+  border-color: var(--timer);
+  box-shadow: 18px 18px 0 var(--shadow);
+}
+
+:root[data-art="surrealism"] .task.running.grouped {
+  box-shadow: inset 4px 0 0 var(--group-color), 18px 18px 0 var(--shadow);
+}
+
+:root[data-art="surrealism"] .task-time {
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- The scenery ---------- */
+
+.sur-scene,
+.sur-scene > * {
+  position: absolute;
+}
+
+.sur-defs {
+  position: absolute;
+}
+
+/*
+ * Golden-hour light: the sky fades from muted blue down to a warm glow at the horizon, and a light sepia grade over
+ * the whole scene ties every object (and the companion, below) into the same light.
+ */
+.sur-scene {
+  inset: 0;
+  background: linear-gradient(var(--sky-top), var(--bg) 45%, var(--sky-horizon) 76%);
+  filter: sepia(0.18) saturate(0.88);
+}
+
+/* A warm glow where the low sun lights the horizon, and a fine paint grain over everything, like canvas. */
+.sur-scene::before,
+.sur-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.sur-scene::before {
+  background: radial-gradient(ellipse 70% 45% at 70% 78%, var(--glow), transparent);
+}
+
+.sur-scene::after {
+  opacity: 0.16;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.3 0 0 0 0 0.2 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+/* A soft glowing sun (a moon at night), without a hard edge. */
+.sur-sun {
+  top: 6vh;
+  right: 7vw;
+  width: clamp(44px, 7vw, 90px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--sun);
+  box-shadow: 0 0 40px 18px color-mix(in srgb, var(--sun) 45%, transparent);
+}
+
+.sur-stars {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 45vh;
+  fill: var(--sun);
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .sur-stars {
+    display: block;
+  }
+}
+
+/* Long streaks of cloud, softened like brushwork, drifting very slowly. */
+.sur-streak {
+  height: 5vh;
+  fill: url(#sur-streak-light);
+  filter: blur(2.5px);
+  opacity: 0.9;
+  animation: sur-drift linear infinite alternate;
+}
+
+@keyframes sur-drift {
+  to {
+    transform: translateX(5vw);
+  }
+}
+
+/* Low hills, then a still strip of sea catching the glow, then sand deepening toward the front. */
+.sur-hills {
+  left: 0;
+  bottom: 24.4vh;
+  width: 100%;
+  height: 7vh;
+}
+
+.sur-hill {
+  fill: var(--hill);
+}
+
+.sur-hill-shade {
+  fill: var(--hill-shade);
+}
+
+.sur-sea {
+  left: 0;
+  right: 0;
+  bottom: 22vh;
+  height: 2.4vh;
+  background: linear-gradient(90deg, var(--sea), var(--sea-glow) 70%, var(--sea));
+}
+
+.sur-sand {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 22vh;
+  background: linear-gradient(var(--sand-far), var(--sand-near));
+  border-top: 1px solid var(--sand-line);
+}
+
+/* Everything on the sand casts a long, soft shadow away from the low sun on the right. */
+.sur-long-shadow {
+  fill: var(--long-shadow);
+  filter: blur(1.5px);
+}
+
+.sur-tree,
+.sur-arcade,
+.sur-door {
+  overflow: visible;
+}
+
+/* High in the open sky on the left, climbing toward the sun on the right. */
+.sur-stairs {
+  left: 5vw;
+  top: 15vh;
+  width: clamp(110px, 14vw, 230px);
+  overflow: visible;
+}
+
+.sur-step-top,
+.sur-step-side {
+  fill: var(--stone-lit);
+}
+
+.sur-step-side {
+  filter: brightness(0.94);
+}
+
+.sur-step-front {
+  fill: url(#sur-front-light);
+}
+
+.sur-step-under {
+  fill: var(--stone-shade);
+}
+
+.sur-stairs-cloud {
+  fill: url(#sur-streak-light);
+  filter: blur(3px);
+  opacity: 0.95;
+}
+
+/* Far off, near the horizon, so it adds depth and stays clear of the companion's corner. */
+.sur-tree {
+  left: 2vw;
+  bottom: 19vh;
+  width: clamp(110px, 15vw, 230px);
+}
+
+.sur-bark path {
+  fill: url(#sur-bark-light);
+}
+
+.sur-stone-top {
+  fill: var(--stone-lit);
+}
+
+.sur-stone-front {
+  fill: url(#sur-front-light);
+}
+
+.sur-stone-side {
+  fill: var(--stone-shade);
+}
+
+.sur-arcade {
+  right: 0;
+  bottom: 13vh;
+  width: clamp(190px, 30vw, 460px);
+}
+
+.sur-arcade-front {
+  fill: url(#sur-front-light);
+}
+
+.sur-arcade-cornice,
+.sur-arcade-end {
+  fill: var(--stone-lit);
+}
+
+.sur-arch {
+  fill: var(--arch-dark);
+}
+
+/* In the gap beside the companion, in front of everything else. */
+.sur-door {
+  left: max(160px, 11vw);
+  bottom: 3vh;
+  width: clamp(56px, 6vw, 96px);
+}
+
+.sur-door-frame {
+  fill: var(--door-wall);
+}
+
+.sur-door-opening {
+  fill: color-mix(in srgb, var(--sky-top), white 35%);
+}
+
+.sur-door-leaf {
+  fill: var(--stone-shade);
+}
+
+.sur-door-knob {
+  fill: var(--stone-lit);
+}
+
+/* On a phone the edges are narrow, so the scenery steps back behind the tasks. */
+@media (max-width: 600px) {
+  .sur-tree,
+  .sur-arcade,
+  .sur-stairs {
+    opacity: 0.6;
+  }
+
+  .sur-door {
+    display: none;
+  }
+
+  /* Below the corner icons, so the sun never sits behind them. */
+  .sur-sun {
+    top: 14vh;
+    right: 4vw;
+  }
+}
+
+/* ---------- The melting clock ---------- */
+
+/* Flush with the screen's edge, so the branch seems to grow in from off-screen; graded like the scenery. */
+#art-companion[data-art="surrealism"] {
+  left: 0;
+  width: 150px;
+  filter: sepia(0.18) saturate(0.88);
+}
+
+.watch-branch {
+  fill: url(#sur-branch);
+}
+
+.watch-twig {
+  fill: none;
+  stroke: #6e4f34;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.watch-crown {
+  fill: #c39a3a;
+  stroke: #8a6a22;
+  stroke-width: 1;
+}
+
+.watch-crown circle {
+  fill: none;
+  stroke: #b08a2e;
+  stroke-width: 2;
+}
+
+.watch-face {
+  fill: url(#sur-watch-face);
+}
+
+/* Light falls from above: the face is lit on top, darkens softly where it turns down over the branch, and again
+   toward the tip. It has the face's outline, so it bends along with it. */
+.watch-shade {
+  fill: url(#sur-watch-shade);
+}
+
+.watch-rim {
+  fill: none;
+  stroke: url(#sur-watch-rim);
+  stroke-width: 4.5;
+  stroke-linejoin: round;
+}
+
+.watch-numerals {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 7px;
+  fill: #4a3c28;
+  text-anchor: middle;
+}
+
+.clock-hand {
+  fill: none;
+  stroke: #2f3e55;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.clock-hand-minute {
+  stroke: #9a4a24;
+  stroke-width: 1.4;
+}
+
+.clock-pin {
+  fill: #2f3e55;
+}
+
+.clock-drop {
+  fill: #f3e6c4;
+  stroke: #c39a3a;
+  stroke-width: 1;
+}
+
+.clock-hands {
+  transform-box: view-box;
+  transform-origin: 63px 49px;
+}
+
+/* The hands sweep round and ease to a stop, as if the soft watch were slow to settle. */
+[data-reaction="spin"] .clock-hands {
+  animation: clock-spin 1.6s cubic-bezier(0.3, 0.1, 0.2, 1);
+}
+
+[data-reaction="rewind"] .clock-hands {
+  animation: clock-rewind 1.8s cubic-bezier(0.3, 0.1, 0.2, 1);
+}
+
+[data-reaction="time"] .clock-hands {
+  animation: clock-tick 0.6s steps(2) 2;
+}
+
+@keyframes clock-spin {
+  to {
+    transform: rotate(720deg);
+  }
+}
+
+@keyframes clock-rewind {
+  to {
+    transform: rotate(-540deg);
+  }
+}
+
+@keyframes clock-tick {
+  to {
+    transform: rotate(30deg);
+  }
+}

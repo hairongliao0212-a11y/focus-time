@@ -1674,8 +1674,75 @@ button.task-name {
 }
 
 /* Room at the end of the page so she never sits on top of the last task. */
-body:has(.companion:not([hidden])) main {
+body:has(.companion:not([hidden])) main,
+body:has(.art-companion:not([hidden])) main {
   padding-bottom: 150px;
+}
+
+/* An art style's companion: it sits in the same corner, but it can be tapped. */
+.art-companion {
+  position: fixed;
+  left: 6px;
+  bottom: 4px;
+  z-index: 3;
+  width: 132px;
+  min-height: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.art-companion[hidden] {
+  display: none;
+}
+
+.art-companion:active {
+  transform: none;
+}
+
+.art-companion svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Today's focus time, shown above the companion for one of its reactions. */
+.art-bubble {
+  position: absolute;
+  bottom: 100%;
+  left: 12px;
+  padding: 6px 12px;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  white-space: nowrap;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--text);
+  animation: art-bubble 2.4s ease both;
+}
+
+@keyframes art-bubble {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  12%,
+  85% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .art-companion {
+    width: 104px;
+  }
 }
 
 @media (max-width: 480px) {

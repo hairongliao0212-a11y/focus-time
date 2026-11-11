@@ -7,8 +7,9 @@ import { celebrationEmoji, milestonePhrase, randomEncouragement } from "./encour
 import { MilestoneTracker, formatFocusLength } from "./milestones";
 
 describe("appearance settings", () => {
-  it("starts with Blush and no decoration, calm only if the device asks for less motion", () => {
+  it("starts with the Classic style in Blush and no decoration, calm only if the device asks for less motion", () => {
     expect(defaultAppearance(false)).toEqual({
+      artStyle: "classic",
       theme: "blush",
       decoration: "none",
       calm: false,
@@ -21,6 +22,7 @@ describe("appearance settings", () => {
 
   it("remembers the chosen theme, decoration, calm setting, and companion after a refresh", () => {
     const chosen = {
+      artStyle: "surrealism",
       theme: "ocean",
       decoration: "ripples",
       calm: true,
@@ -35,7 +37,10 @@ describe("appearance settings", () => {
   it("falls back to defaults for missing or unknown saved values", () => {
     const fallback = defaultAppearance(false);
     expect(parseAppearance(undefined, fallback)).toEqual(fallback);
-    expect(parseAppearance({ theme: "neon", decoration: "snow", calm: "yes", milestones: 3 }, fallback)).toEqual({
+    expect(
+      parseAppearance({ artStyle: "graffiti", theme: "neon", decoration: "snow", calm: "yes", milestones: 3 }, fallback),
+    ).toEqual({
+      artStyle: "classic",
       theme: "blush",
       decoration: "snow",
       calm: false,

@@ -3,6 +3,20 @@ import { loadJson } from "./storage";
 
 const STORAGE_KEY = "focus-timer.appearance";
 
+/**
+ * Whole-page looks. Classic uses the color themes and edge designs below; every other style brings its own colors,
+ * scenery, fonts and companion. `font` is the Google Fonts family the style needs, loaded when it's first chosen.
+ */
+export const ART_STYLES = [
+  { id: "classic", name: "Classic", swatch: ["#a8577f", "#b89b5e", "#fcf8f7"] },
+  {
+    id: "surrealism",
+    name: "Surrealism",
+    swatch: ["#2f3e55", "#b8592c", "#cfe0ea"],
+    font: "Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500",
+  },
+] as const;
+
 /** Swatch colors are the theme's accent, timer, and soft colors in light mode. */
 export const THEMES = [
   { id: "blush", name: "Blush", swatch: ["#a8577f", "#b76e8f", "#f6e6ec"] },
@@ -23,10 +37,12 @@ export const DECORATIONS = [
   { id: "snow", name: "Snow" },
 ] as const;
 
+export type ArtStyleId = (typeof ART_STYLES)[number]["id"];
 export type ThemeId = (typeof THEMES)[number]["id"];
 export type DecorationId = (typeof DECORATIONS)[number]["id"];
 
 export interface Appearance {
+  artStyle: ArtStyleId;
   theme: ThemeId;
   decoration: DecorationId;
   /** True turns off decoration motion. */
@@ -40,6 +56,7 @@ export interface Appearance {
 
 export function defaultAppearance(prefersReducedMotion: boolean): Appearance {
   return {
+    artStyle: "classic",
     theme: "blush",
     decoration: "none",
     calm: prefersReducedMotion,
@@ -53,6 +70,10 @@ export function isThemeId(value: unknown): value is ThemeId {
   return THEMES.some((theme) => theme.id === value);
 }
 
+function isArtStyleId(value: unknown): value is ArtStyleId {
+  return ART_STYLES.some((style) => style.id === value);
+}
+
 function isDecorationId(value: unknown): value is DecorationId {
   return DECORATIONS.some((decoration) => decoration.id === value);
 }
@@ -60,8 +81,9 @@ function isDecorationId(value: unknown): value is DecorationId {
 /** Keeps each saved setting that is valid and uses the default for the rest. */
 export function parseAppearance(saved: unknown, fallback: Appearance): Appearance {
   if (typeof saved !== "object" || saved === null) return fallback;
-  const { theme, decoration, calm, milestones, companion, look } = saved as Record<string, unknown>;
+  const { artStyle, theme, decoration, calm, milestones, companion, look } = saved as Record<string, unknown>;
   return {
+    artStyle: isArtStyleId(artStyle) ? artStyle : fallback.artStyle,
     theme: isThemeId(theme) ? theme : fallback.theme,
     decoration: isDecorationId(decoration) ? decoration : fallback.decoration,
     calm: typeof calm === "boolean" ? calm : fallback.calm,

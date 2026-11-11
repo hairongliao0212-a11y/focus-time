@@ -1,11 +1,15 @@
 import {
+  ART_STYLES,
   type Appearance,
+  type ArtStyleId,
   DECORATIONS,
   THEMES,
   defaultAppearance,
   loadAppearance,
   saveAppearance,
 } from "./appearance";
+import { artScene } from "./art/scenes";
+import { renderArtCompanion } from "./artCompanion";
 import { renderCompanion } from "./companion";
 import {
   type CompanionLook,
@@ -24,6 +28,10 @@ const openButton = document.querySelector<HTMLButtonElement>("#appearance-toggle
 const closeButton = document.querySelector<HTMLButtonElement>("#appearance-close")!;
 const decorationChoices = document.querySelector<HTMLDivElement>("#decoration-choices")!;
 const themeChoices = document.querySelector<HTMLDivElement>("#theme-choices")!;
+const artStyleChoices = document.querySelector<HTMLDivElement>("#art-style-choices")!;
+const artStyleNote = document.querySelector<HTMLParagraphElement>("#art-style-note")!;
+const themeFieldset = document.querySelector<HTMLFieldSetElement>("#theme-fieldset")!;
+const decorationFieldset = document.querySelector<HTMLFieldSetElement>("#decoration-fieldset")!;
 const calmToggle = document.querySelector<HTMLInputElement>("#calm-toggle")!;
 const milestoneToggle = document.querySelector<HTMLInputElement>("#milestone-toggle")!;
 const companionToggle = document.querySelector<HTMLInputElement>("#companion-toggle")!;
@@ -32,16 +40,41 @@ const decorationLayer = document.querySelector<HTMLDivElement>("#decoration")!;
 
 let appearance: Appearance;
 
+/** Loads an art style's Google Font the first time the style is chosen, so Classic never waits for it. */
+function loadFont(style: ArtStyleId): void {
+  const font = ART_STYLES.find(({ id }) => id === style);
+  if (font === undefined || !("font" in font) || document.querySelector(`link[data-art-font="${style}"]`)) return;
+  const link = document.createElement("link");
+  link.rel = "stylesheet";
+  link.href = `https://fonts.googleapis.com/css2?family=${font.font}&display=swap`;
+  link.dataset.artFont = style;
+  document.head.append(link);
+}
+
 function apply(): void {
   const root = document.documentElement;
+  const classic = appearance.artStyle === "classic";
   root.dataset.theme = appearance.theme;
+  if (classic) delete root.dataset.art;
+  else root.dataset.art = appearance.artStyle;
+  loadFont(appearance.artStyle);
   root.toggleAttribute("data-calm", appearance.calm);
-  if (decorationLayer.dataset.decoration !== appearance.decoration) {
-    decorationLayer.dataset.decoration = appearance.decoration;
-    decorationLayer.innerHTML = decorationMarkup(appearance.decoration);
+
+  // Classic shows the chosen edge design; an art style shows its own scenery instead.
+  const scenery = classic ? appearance.decoration : `art-${appearance.artStyle}`;
+  if (decorationLayer.dataset.decoration !== scenery) {
+    decorationLayer.dataset.decoration = scenery;
+    decorationLayer.innerHTML =
+      appearance.artStyle === "classic" ? decorationMarkup(appearance.decoration) : artScene(appearance.artStyle);
   }
-  renderCompanion(appearance.companion, appearance.look);
-  companionOptions.hidden = !appearance.companion;
+  themeFieldset.hidden = !classic;
+  decorationFieldset.hidden = !classic;
+  artStyleNote.hidden = classic;
+
+  // The little girl keeps Classic company; each art style has its own companion.
+  renderCompanion(appearance.companion && classic, appearance.look);
+  renderArtCompanion(appearance.artStyle, appearance.companion);
+  companionOptions.hidden = !appearance.companion || !classic;
 }
 
 function change(update: Partial<Appearance>): void {
@@ -102,6 +135,13 @@ function lookRow<K extends keyof CompanionLook>(
 }
 
 function buildChoices(): void {
+  artStyleChoices.replaceChildren(
+    ...ART_STYLES.map(({ id, name, swatch: colors }) =>
+      choice("art-style", id, id === appearance.artStyle, [swatch(colors), document.createTextNode(name)], () =>
+        change({ artStyle: id }),
+      ),
+    ),
+  );
   decorationChoices.replaceChildren(
     ...DECORATIONS.map(({ id, name }) =>
       choice("decoration", id, id === appearance.decoration, [document.createTextNode(name)], () =>
