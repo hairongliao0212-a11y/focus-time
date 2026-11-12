@@ -6,19 +6,21 @@ const { ART_COMPANIONS, initArtCompanion, nextReaction, renderArtCompanion } = a
 const button = document.querySelector<HTMLButtonElement>("#art-companion")!;
 
 describe("art style companions", () => {
-  it("never reacts the same way twice in a row, and every reaction comes up", () => {
-    const { reactions } = ART_COMPANIONS.surrealism;
-    let last: string | null = null;
-    const seen = new Set<string>();
-    for (let step = 0; step < 200; step++) {
-      const random = () => (step * 0.37) % 1;
-      const reaction = nextReaction(reactions, last, random);
-      expect(reaction).not.toBe(last);
-      seen.add(reaction);
-      last = reaction;
-    }
-    expect(seen.size).toBe(reactions.length);
-  });
+  it.each(Object.entries(ART_COMPANIONS))(
+    "%s never reacts the same way twice in a row, and every reaction comes up",
+    (_, { reactions }) => {
+      let last: string | null = null;
+      const seen = new Set<string>();
+      for (let step = 0; step < 200; step++) {
+        const random = () => (step * 0.37) % 1;
+        const reaction = nextReaction(reactions, last, random);
+        expect(reaction).not.toBe(last);
+        seen.add(reaction);
+        last = reaction;
+      }
+      expect(seen.size).toBe(reactions.length);
+    },
+  );
 
   it("shows only for an art style, and only when companions are on", () => {
     renderArtCompanion("surrealism", true);
@@ -26,6 +28,8 @@ describe("art style companions", () => {
     expect(button.getAttribute("aria-label")).toContain("clock");
     renderArtCompanion("surrealism", false);
     expect(button.hidden).toBe(true);
+    renderArtCompanion("artNouveau", true);
+    expect(button.getAttribute("aria-label")).toContain("dragonfly");
     renderArtCompanion("classic", true);
     expect(button.hidden).toBe(true);
   });

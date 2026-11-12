@@ -1,0 +1,554 @@
+/*
+ * Art Nouveau: warm printed paper, sage and olive, soft rose petals and fine gold lines by day; deep green with
+ * brighter gold by night. These colors replace the theme's while the style is on; the --an-* colors paint the
+ * scenery, and one light color grade with a paper grain makes everything look printed on the same page.
+ */
+
+:root[data-art="artNouveau"] {
+  --font-sans: "Cormorant SC", "Cormorant Garamond", Georgia, serif;
+  --bg: #f1e6cf;
+  --card: #fbf5e6;
+  --text: #3b3626;
+  --muted: #6b6046;
+  --border: #d6c59d;
+  --running-bg: #fdf8ec;
+  --running-border: #8a9a6a;
+  --accent: #4f6440;
+  --accent-text: #fbf5e6;
+  --timer: #556c42;
+  --done: #4f6440;
+  --soft: #ece4cc;
+  --soft-text: #4f6440;
+  --deco: #b08d4a;
+  --gold: #b08d4a;
+  --group-0: #6f8a5c;
+  --group-1: #a0584e;
+  --group-2: #b08d4a;
+  --group-3: #6a5a8e;
+  --group-4: #4f7a7a;
+  --group-5: #b5707a;
+  --word-1: #4f6440;
+  --word-2: #9a4f46;
+  --word-3: #7a5a24;
+  --word-4: #4a6670;
+  --an-paper-top: #f4ead3;
+  --an-paper-bottom: #e6d4ae;
+  --an-leaf-lit: #a9bb8a;
+  --an-leaf: #6f8a5c;
+  --an-leaf-dark: #4f6440;
+  --an-stem: #6f8a5c;
+  --an-petal-lit: #f1dbe0;
+  --an-petal: #c99aab;
+  --an-petal-dark: #9a6a82;
+  --an-heart: #d9a64a;
+  --an-halo-fill: #f8ecd0;
+  --shadow: rgb(79 100 64 / 0.14);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-art="artNouveau"] {
+    --bg: #172019;
+    --card: #212b23;
+    --text: #ece4cf;
+    --muted: #b4aa8c;
+    --border: #3c4a3c;
+    --running-bg: #263126;
+    --running-border: #a8b884;
+    --accent: #d4b46a;
+    --accent-text: #172019;
+    --timer: #c9d4a4;
+    --done: #d4b46a;
+    --soft: #2b362c;
+    --soft-text: #d4b46a;
+    --deco: #c9a961;
+    --gold: #c9a961;
+    --group-0: #a8bc8c;
+    --group-1: #e0a09a;
+    --group-2: #d4b46a;
+    --group-3: #b8a8e0;
+    --group-4: #9cc8c8;
+    --group-5: #e6a8b4;
+    --word-1: #d4b46a;
+    --word-2: #e0a09a;
+    --word-3: #b8cc94;
+    --word-4: #a8c4c8;
+    --an-paper-top: #1b251e;
+    --an-paper-bottom: #111915;
+    --an-leaf-lit: #7d9668;
+    --an-leaf: #4f6644;
+    --an-leaf-dark: #2f3d2a;
+    --an-stem: #5a7048;
+    --an-petal-lit: #a8889a;
+    --an-petal: #745668;
+    --an-petal-dark: #503a4c;
+    --an-heart: #c9a961;
+    --an-halo-fill: #26322a;
+    --shadow: rgb(0 0 0 / 0.3);
+  }
+}
+
+/* ---------- The page ---------- */
+
+/* A small-caps title over a gold flourish instead of a straight line. */
+:root[data-art="artNouveau"] h1 {
+  font-family: "Cormorant SC", "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2rem, 8vw, 2.7rem);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: none;
+}
+
+:root[data-art="artNouveau"] .app-header {
+  border-bottom: none;
+  padding-bottom: 26px;
+  background: no-repeat center bottom / 220px 22px
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 22'%3E%3Cpath d='M4 12C40 2 70 20 100 10C104 8 106 6 110 6C114 6 116 8 120 10C150 20 180 2 216 12' fill='none' stroke='%23b08d4a' stroke-width='1.4'/%3E%3Ccircle cx='110' cy='13' r='3' fill='%23b08d4a'/%3E%3Cpath d='M98 14C102 18 106 19 110 19C114 19 118 18 122 14' fill='none' stroke='%23b08d4a'/%3E%3C/svg%3E");
+}
+
+/* Arched task boxes with a fine double sage and gold line, like a window in a poster. */
+:root[data-art="artNouveau"] .task {
+  padding-top: 28px;
+  border: 1px solid color-mix(in srgb, var(--an-leaf) 75%, transparent);
+  border-radius: 56px 56px 10px 10px / 34px 34px 10px 10px;
+  outline: 1px solid color-mix(in srgb, var(--gold) 60%, transparent);
+  outline-offset: 3px;
+}
+
+/* A small gold sprig at the top of each arch, like jewelry detail. */
+:root[data-art="artNouveau"] .task::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  width: 54px;
+  height: 14px;
+  transform: translateX(-50%);
+  background: no-repeat center / contain
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 14'%3E%3Cg fill='none' stroke='%23b08d4a' stroke-width='0.7'%3E%3Cpath d='M27 12C22 6 14 4 4 8M27 12C32 6 40 4 50 8'/%3E%3Cpath d='M12 6C10 3 12 1 15 2M42 6C44 3 42 1 39 2'/%3E%3C/g%3E%3Cpath d='M27 2C25 5 25 8 27 11C29 8 29 5 27 2Z' fill='%23b08d4a'/%3E%3C/svg%3E");
+}
+
+:root[data-art="artNouveau"] .task.running {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 6px var(--shadow);
+}
+
+:root[data-art="artNouveau"] .delete {
+  top: 14px;
+  right: 18px;
+}
+
+/* Rounded buttons and fields, lettered in small capitals; the main button is sage with a fine gold ring. */
+:root[data-art="artNouveau"] button {
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+  border-radius: 999px;
+}
+
+:root[data-art="artNouveau"] .primary {
+  background: var(--an-leaf);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 70%, white);
+}
+
+:root[data-art="artNouveau"] .done,
+:root[data-art="artNouveau"] .secondary {
+  border-width: 1px;
+  border-color: color-mix(in srgb, var(--an-leaf) 70%, transparent);
+}
+
+:root[data-art="artNouveau"] button.task-name,
+:root[data-art="artNouveau"] .delete,
+:root[data-art="artNouveau"] .icon-button {
+  text-transform: none;
+}
+
+:root[data-art="artNouveau"] #new-task-form input,
+:root[data-art="artNouveau"] .group-picker select,
+:root[data-art="artNouveau"] .task-group select {
+  border-radius: 999px;
+}
+
+:root[data-art="artNouveau"] .task-time {
+  font-weight: 500;
+}
+
+/* ---------- The scenery ---------- */
+
+.an-scene,
+.an-scene > * {
+  position: absolute;
+}
+
+.an-scene {
+  inset: 0;
+  background: linear-gradient(var(--an-paper-top), var(--an-paper-bottom));
+  filter: sepia(0.1) saturate(0.92);
+}
+
+/* A paper grain over everything, as if the page were printed. */
+.an-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.14;
+  mix-blend-mode: multiply;
+  background-image: var(--paper-grain);
+}
+
+/* The great halo, centered behind the title; its lower rim stays above the task boxes. */
+.an-halo {
+  top: clamp(-330px, -30vw, -150px);
+  left: 50%;
+  width: min(90vw, 600px);
+  transform: translateX(-50%);
+}
+
+.an-halo-glow {
+  fill: url(#an-halo-light);
+}
+
+.an-halo-line {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1;
+}
+
+.an-halo-fine {
+  stroke-width: 0.5;
+}
+
+.an-halo-dots {
+  fill: var(--gold);
+  opacity: 0.35;
+}
+
+.an-halo-rays {
+  stroke: var(--gold);
+  stroke-width: 0.6;
+  opacity: 0.35;
+}
+
+/* Vines climb the full height of both edges; the right one is the left one mirrored. */
+.an-vine {
+  bottom: 0;
+  height: 100vh;
+  width: clamp(110px, 17vw, 240px);
+}
+
+/* The left vine fades out at the bottom, behind the companion's corner. */
+.an-vine-left {
+  left: 0;
+  mask-image: linear-gradient(to top, transparent 0, transparent 170px, black 290px);
+}
+
+.an-vine-right {
+  right: 0;
+  transform: scaleX(-1);
+}
+
+.an-stem,
+.an-frieze-stem {
+  fill: none;
+  stroke: var(--an-stem);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.an-frieze-stem {
+  stroke-width: 1.3;
+}
+
+.an-tendril {
+  fill: none;
+  stroke: var(--an-stem);
+  stroke-width: 1;
+  stroke-linecap: round;
+}
+
+/* Hair-thin gold contour lines around soft painted fills: the style's signature. */
+.an-leaf {
+  fill: url(#an-leaf-light);
+  stroke: var(--gold);
+  stroke-width: 0.45;
+}
+
+.an-petal,
+.an-bell {
+  fill: url(#an-petal-light);
+  stroke: var(--gold);
+  stroke-width: 0.4;
+}
+
+.an-petal-lit {
+  fill: var(--an-petal-lit);
+}
+
+.an-petal-dark {
+  fill: var(--an-petal-dark);
+}
+
+.an-heart,
+.an-bud {
+  fill: var(--an-heart);
+}
+
+.an-bud {
+  stroke: var(--gold);
+  stroke-width: 0.4;
+}
+
+/*
+ * The lily frieze along the bottom, behind the tasks; it fades out in the companion's corner. Its height follows
+ * its width, so the lilies are never cropped however wide the window is.
+ */
+.an-frieze {
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1000 / 120;
+  mask-image: linear-gradient(90deg, transparent 0, transparent 150px, black 260px);
+}
+
+.an-frieze-band {
+  fill: var(--an-leaf-dark);
+  opacity: 0.28;
+}
+
+/* On a phone the edges are narrow, so the scenery steps back behind the tasks. */
+@media (max-width: 600px) {
+  .an-vine,
+  .an-frieze {
+    opacity: 0.55;
+  }
+}
+
+/* ---------- The dragonfly ---------- */
+
+#art-companion[data-art="artNouveau"] {
+  width: 170px;
+}
+
+/* Larger on a big screen, so the lily pad keeps its place in the wider scene. */
+@media (min-width: 1200px) {
+  #art-companion[data-art="artNouveau"] {
+    width: 220px;
+  }
+}
+
+/* Still water around the pad: two faint rings. */
+.df-water {
+  fill: none;
+  stroke: #8fa8a0;
+  stroke-width: 0.6;
+  opacity: 0.6;
+}
+
+.df-pad {
+  fill: url(#an-pad);
+  stroke: #b08d4a;
+  stroke-width: 0.5;
+}
+
+.df-pad-veins {
+  fill: none;
+  stroke: #c9d6b0;
+  stroke-width: 0.5;
+  opacity: 0.7;
+}
+
+/* Its soft shadow on the pad shows the dragonfly lies on it. */
+.df-shadow * {
+  fill: #2f3d2a;
+  stroke: none;
+}
+
+.df-shadow {
+  opacity: 0.22;
+  filter: blur(1px);
+}
+
+.df-petal {
+  fill: url(#an-lily);
+  stroke: #b08d4a;
+  stroke-width: 0.5;
+  transform-box: view-box;
+  transform-origin: 122px 97px;
+}
+
+.df-petal-back {
+  filter: brightness(0.94);
+}
+
+.df-stamens {
+  fill: #d9a64a;
+}
+
+/* Wings like enamel set in gold: a pale shimmering membrane, gold veins, and a dark spot near each tip. */
+.df-membrane {
+  fill: url(#an-wing);
+  fill-opacity: 0.85;
+  stroke: #b08d4a;
+  stroke-width: 0.8;
+}
+
+.df-vein {
+  fill: none;
+  stroke: #b08d4a;
+  stroke-width: 0.5;
+}
+
+.df-spot {
+  fill: #4a5a3a;
+}
+
+.df-abdomen {
+  fill: url(#an-body);
+  stroke: #b08d4a;
+  stroke-width: 0.5;
+}
+
+.df-rings {
+  stroke: #e6d29a;
+  stroke-width: 0.7;
+}
+
+.df-thorax {
+  fill: #2f6a62;
+  stroke: #b08d4a;
+  stroke-width: 0.6;
+}
+
+.df-eye {
+  fill: #1f4a52;
+  stroke: #b08d4a;
+  stroke-width: 0.6;
+}
+
+.df-body,
+.df-shadow {
+  transform-box: view-box;
+  transform-origin: 70px 96px;
+}
+
+/* Flutter: the wings beat fast in place, then settle. */
+[data-reaction="flutter"] .df-membrane,
+[data-reaction="flutter"] .df-vein,
+[data-reaction="flutter"] .df-spot {
+  animation: df-beat 0.09s ease-in-out 14 alternate;
+}
+
+/* Loop: it lifts off the pad, circles once and settles back, wings beating all the way; its shadow fades meanwhile. */
+[data-reaction="loop"] .df-body {
+  animation: df-loop 2.4s cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+[data-reaction="loop"] .df-shadow {
+  animation: df-shadow-lift 2.4s ease-in-out;
+}
+
+[data-reaction="loop"] .df-membrane,
+[data-reaction="loop"] .df-vein,
+[data-reaction="loop"] .df-spot {
+  animation: df-beat 0.08s ease-in-out 30 alternate;
+}
+
+/* Shimmer: light runs over the wings like on an enamel jewel. */
+[data-reaction="shimmer"] .df-membrane {
+  animation: df-shimmer 1.8s ease-in-out;
+}
+
+/* Bloom: the water lily opens wider beside it and slowly closes again. */
+[data-reaction="bloom"] .df-petal-left {
+  animation: df-open-left 2.2s ease-in-out;
+}
+
+[data-reaction="bloom"] .df-petal-right {
+  animation: df-open-right 2.2s ease-in-out;
+}
+
+[data-reaction="bloom"] .df-petal-middle {
+  animation: df-open-middle 2.2s ease-in-out;
+}
+
+/* Time: a small double flick of the wings while the bubble shows today's focus. */
+[data-reaction="time"] .df-membrane,
+[data-reaction="time"] .df-vein,
+[data-reaction="time"] .df-spot {
+  animation: df-beat 0.12s ease-in-out 4 alternate;
+}
+
+/* Wings are drawn from their root at the origin, so narrowing them toward 0 folds them toward the body. */
+.df-membrane,
+.df-vein,
+.df-spot {
+  transform-box: view-box;
+  transform-origin: 0 0;
+}
+
+@keyframes df-beat {
+  to {
+    transform: scale(0.55, 0.8);
+  }
+}
+
+@keyframes df-loop {
+  18% {
+    transform: translate(4px, -26px) scale(1.08);
+  }
+  42% {
+    transform: translate(34px, -58px) rotate(40deg) scale(1.12);
+  }
+  66% {
+    transform: translate(-10px, -66px) rotate(160deg) scale(1.12);
+  }
+  86% {
+    transform: translate(-6px, -18px) rotate(340deg) scale(1.05);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes df-shadow-lift {
+  15%,
+  85% {
+    opacity: 0;
+  }
+}
+
+@keyframes df-shimmer {
+  50% {
+    filter: hue-rotate(120deg) brightness(1.12) saturate(1.5);
+  }
+}
+
+@keyframes df-open-left {
+  40%,
+  70% {
+    transform: rotate(-16deg);
+  }
+}
+
+@keyframes df-open-right {
+  40%,
+  70% {
+    transform: rotate(16deg);
+  }
+}
+
+@keyframes df-open-middle {
+  40%,
+  70% {
+    transform: scale(1.08);
+  }
+}
+
+/* Smaller on a phone, so the dragonfly covers less of the tasks it floats over. */
+@media (max-width: 600px) {
+  #art-companion[data-art="artNouveau"] {
+    width: 116px;
+  }
+}

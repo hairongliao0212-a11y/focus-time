@@ -22,7 +22,7 @@ describe("appearance settings", () => {
 
   it("remembers the chosen theme, decoration, calm setting, and companion after a refresh", () => {
     const chosen = {
-      artStyle: "surrealism",
+      artStyle: "artNouveau",
       theme: "ocean",
       decoration: "ripples",
       calm: true,

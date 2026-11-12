@@ -15,6 +15,7 @@ export const ART_STYLES = [
     swatch: ["#2f3e55", "#b8592c", "#cfe0ea"],
     font: "Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500",
   },
+  { id: "artNouveau", name: "Art Nouveau", swatch: ["#4f6440", "#c99aab", "#f1e6cf"], font: "Cormorant+SC:wght@500;600" },
 ] as const;
 
 /** Swatch colors are the theme's accent, timer, and soft colors in light mode. */

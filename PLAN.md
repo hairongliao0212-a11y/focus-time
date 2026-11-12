@@ -41,7 +41,7 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
 
 ## Next
 
-1. **Art styles** (asked 2026-11-11): 11 in all, each with its own colors, scenery and an interactive companion from the style's most representative motif. Done: Surrealism. Next: Art Nouveau (dragonfly companion), then pop art, cubism, Art Deco, impressionism, Chinese ink wash, ukiyo-e, Bauhaus, Memphis, pointillism. If the art companions work well, Hairong plans to remove the little girl.
+1. **Art styles** (asked 2026-11-11): 11 in all, each with its own colors, scenery and an interactive companion from the style's most representative motif. Done: Surrealism. In progress: Art Nouveau, built and waiting for Hairong's check (2026-11-11): printed-paper page, gold halo behind the title, slender whiplash vines with irises and bell flowers, a lily frieze, arched task boxes with gold sprigs, and a dragonfly resting flat on a lily pad by a water lily (flutter, loop, shimmer, bloom, time). Hairong's earlier notes, now addressed: the dragonfly looked like it was standing on the flower, flowers were cut off at full screen, and the page should be more delicate. Then pop art, cubism, Art Deco, impressionism, Chinese ink wash, ukiyo-e, Bauhaus, Memphis, pointillism. If the art companions work well, Hairong plans to remove the little girl.
 2. Carry the couture style over to the focus view, calendar and panels.
 
 ## Decisions

@@ -1,4 +1,5 @@
 import type { ArtStyleId } from "./appearance";
+import { DRAGONFLY } from "./art/artNouveau";
 import { MELTING_CLOCK } from "./art/surrealism";
 import { formatShortDuration } from "./calendar";
 
@@ -12,6 +13,7 @@ export interface ArtCompanion {
 
 export const ART_COMPANIONS: Record<Exclude<ArtStyleId, "classic">, ArtCompanion> = {
   surrealism: MELTING_CLOCK,
+  artNouveau: DRAGONFLY,
 };
 
 /** Long enough for the slowest reaction to finish before the companion settles again. */

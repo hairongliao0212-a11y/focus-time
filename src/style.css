@@ -2,6 +2,8 @@
   --font-serif: "Cormorant Garamond", Georgia, serif;
   /* Couture style: small labels and buttons in a clean sans, spaced capitals. */
   --font-sans: "Jost", "Helvetica Neue", Arial, sans-serif;
+  /* A fine paint or paper grain, laid over an art style's scenery so it feels like canvas or printed paper. */
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.3 0 0 0 0 0.2 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
   font-family: var(--font-serif);
   font-weight: 500;
   color: var(--text);
@@ -1707,6 +1709,15 @@ body:has(.art-companion:not([hidden])) main {
   width: 100%;
   height: auto;
   overflow: visible;
+}
+
+/* Only the drawing itself takes taps; the empty space around it lets taps through to the task underneath. */
+.art-companion {
+  pointer-events: none;
+}
+
+.art-companion svg * {
+  pointer-events: visiblePainted;
 }
 
 /* Today's focus time, shown above the companion for one of its reactions. */
