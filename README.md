@@ -31,3 +31,7 @@ npm run build
 ```
 
 The finished site is written to `dist/`. (Hosting on GitHub Pages is planned.)
+
+## Image credits
+
+- `public/art/mucha-reverie.jpg`: Alphonse Mucha, *Rêverie* (1897), public domain. From [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Reverie_1897.jpg), at full resolution, for the Art Nouveau style.
