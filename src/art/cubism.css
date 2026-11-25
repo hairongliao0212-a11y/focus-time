@@ -1,0 +1,521 @@
+/*
+ * Cubism: a still life broken into flat planes, in ochre, umber, slate, cream and a little blue, with charcoal lines.
+ * By night the planes turn to deep browns and slate and the same lines and colors glow softly. These colors replace
+ * the theme's while the style is on; --cub-* colors paint the scenery.
+ */
+
+:root[data-art="cubism"] {
+  --font-serif: "Jost", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Jost", "Helvetica Neue", Arial, sans-serif;
+  --bg: #d9c9a8;
+  --card: #f3ead6;
+  --card-facet: #e8dbbf;
+  --text: #2b2622;
+  --muted: #5a4f44;
+  --border: #2b2622;
+  --running-bg: #f7efdc;
+  --running-border: #2b2622;
+  --accent: #2f4f6b;
+  --accent-text: #f3ead6;
+  --timer: #8a3b1f;
+  --done: #2b2622;
+  --soft: #f3ead6;
+  --soft-text: #2b2622;
+  --deco: #2b2622;
+  --gold: #8a6a45;
+  --group-0: #8a3b1f;
+  --group-1: #2f4f6b;
+  --group-2: #c8893f;
+  --group-3: #5e7f8f;
+  --group-4: #5d6b34;
+  --group-5: #6b4a2f;
+  --word-1: #8a3b1f;
+  --word-2: #2f4f6b;
+  --word-3: #6b4a2f;
+  --word-4: #4f5d2f;
+  --cub-ink: #2b2622;
+  --cub-ochre: #c8893f;
+  --cub-umber: #8a5a30;
+  --cub-slate: #7d8a96;
+  --cub-blue: #2f4f6b;
+  --cub-cream: #e9dcc2;
+  --cub-f0: #d9c9a8;
+  --cub-f1: #cdb48a;
+  --cub-f2: #c2ab82;
+  --cub-f3: #bcb8a6;
+  --cub-f4: #aeb0a2;
+  --cub-f5: #e2d4b6;
+  --cub-f6: #c9bb9f;
+  --cub-shade: rgb(43 38 34 / 0.28);
+  --cub-edge: rgb(43 38 34 / 0.35);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-art="cubism"] {
+    --bg: #1f1c19;
+    --card: #2c2824;
+    --card-facet: #352f29;
+    --text: #efe5d0;
+    --muted: #c2b59c;
+    --border: #0f0d0b;
+    --running-bg: #332d27;
+    --running-border: #0f0d0b;
+    --accent: #c89b5a;
+    --accent-text: #1f1c19;
+    --timer: #e0a25e;
+    --done: #e0a25e;
+    --soft: #2c2824;
+    --soft-text: #efe5d0;
+    --deco: #e0a25e;
+    --gold: #e0a25e;
+    --group-0: #e08a6a;
+    --group-1: #9fb7cc;
+    --group-2: #e0a25e;
+    --group-3: #8fb5c2;
+    --group-4: #b8c27a;
+    --group-5: #c9a27a;
+    --word-1: #e0a25e;
+    --word-2: #9fb7cc;
+    --word-3: #d4c08a;
+    --word-4: #c98f7a;
+    --cub-ink: #0f0d0b;
+    --cub-ochre: #a8743a;
+    --cub-umber: #6b4a2f;
+    --cub-slate: #4f5a64;
+    --cub-blue: #9fb7cc;
+    --cub-cream: #8f8068;
+    --cub-f0: #2c2824;
+    --cub-f1: #38322b;
+    --cub-f2: #433a2f;
+    --cub-f3: #2f3338;
+    --cub-f4: #3a3f45;
+    --cub-f5: #4a3d2c;
+    --cub-f6: #25221f;
+    --cub-shade: rgb(0 0 0 / 0.4);
+    --cub-edge: rgb(0 0 0 / 0.3);
+  }
+}
+
+/* ---------- The page ---------- */
+
+/* The title in stencil letters, as Braque stenciled words into his paintings, set off by an ochre plane. */
+:root[data-art="cubism"] h1 {
+  font-family: "Stardos Stencil", "Jost", sans-serif;
+  font-size: clamp(2.4rem, 10vw, 3.6rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text);
+  text-shadow: 3px 3px 0 var(--cub-ochre);
+}
+
+:root[data-art="cubism"] .app-header {
+  border-bottom: 2px solid var(--cub-ink);
+}
+
+:root[data-art="cubism"] .subtitle,
+:root[data-art="cubism"] .keyboard-hint {
+  font-style: normal;
+  font-weight: 500;
+  color: var(--text);
+}
+
+/* Task boxes split into two planes by a slanted edge, with square corners and charcoal outlines. */
+:root[data-art="cubism"] .task {
+  border: 2px solid var(--cub-ink);
+  border-radius: 0;
+  outline: none;
+  background: linear-gradient(112deg, var(--card) 0 64%, var(--card-facet) 64% 100%);
+  box-shadow: 5px 5px 0 var(--cub-umber);
+}
+
+:root[data-art="cubism"] .task.running {
+  background: linear-gradient(112deg, var(--running-bg) 0 64%, var(--card-facet) 64% 100%);
+  box-shadow: 5px 5px 0 var(--cub-blue);
+}
+
+:root[data-art="cubism"] .task.grouped {
+  box-shadow:
+    inset 7px 0 0 var(--group-color),
+    5px 5px 0 var(--cub-umber);
+}
+
+:root[data-art="cubism"] .task-time {
+  font-family: "Stardos Stencil", "Jost", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+:root[data-art="cubism"] h2 {
+  border-bottom: 2px solid var(--cub-ink);
+}
+
+:root[data-art="cubism"] button {
+  border-radius: 0;
+  border-width: 2px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+:root[data-art="cubism"] .primary {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--cub-ink);
+}
+
+:root[data-art="cubism"] .done,
+:root[data-art="cubism"] .secondary {
+  background: var(--card);
+  color: var(--text);
+  border-color: var(--cub-ink);
+}
+
+:root[data-art="cubism"] #new-task-form input,
+:root[data-art="cubism"] .group-picker select,
+:root[data-art="cubism"] .task-group select {
+  border: 2px solid var(--cub-ink);
+  border-radius: 0;
+}
+
+/* Back links and the focus view's controls can sit on the collage, so each gets a card to stay readable over it. */
+:root[data-art="cubism"] .back-link,
+:root[data-art="cubism"] .focus-top .icon-button {
+  padding: 4px 12px;
+  color: var(--text);
+  background: var(--card);
+  border: 2px solid var(--cub-ink);
+  border-radius: 0;
+  box-shadow: 3px 3px 0 var(--cub-umber);
+}
+
+/* ---------- The scenery ---------- */
+
+.cub-scene,
+.cub-scene > * {
+  position: absolute;
+}
+
+.cub-scene {
+  inset: 0;
+  background: var(--bg);
+}
+
+.cub-facets {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.cub-f0 {
+  fill: var(--cub-f0);
+}
+.cub-f1 {
+  fill: var(--cub-f1);
+}
+.cub-f2 {
+  fill: var(--cub-f2);
+}
+.cub-f3 {
+  fill: var(--cub-f3);
+}
+.cub-f4 {
+  fill: var(--cub-f4);
+}
+.cub-f5 {
+  fill: var(--cub-f5);
+}
+.cub-f6 {
+  fill: var(--cub-f6);
+}
+
+.cub-facets path {
+  stroke: var(--cub-edge);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.cub-shade-dark {
+  stop-color: var(--cub-shade);
+}
+
+.cub-shade-clear {
+  stop-color: transparent;
+}
+
+.cub-dot-fill {
+  fill: var(--cub-ink);
+}
+
+/* Brush marks laid over some planes, darker than the plane beneath. */
+.cub-hatch-stroke {
+  fill: none;
+  stroke: var(--cub-shade);
+  stroke-width: 0.45;
+  stroke-linecap: round;
+}
+
+.cub-defs {
+  position: absolute;
+}
+
+/*
+ * Oil paint on canvas: streaks and grain laid over the whole scene, tilted so the strokes run on a slant. Soft light
+ * only lightens and darkens what is beneath, so the colors stay the same.
+ */
+.cub-canvas {
+  top: -40%;
+  left: -40%;
+  width: 180%;
+  height: 180%;
+  transform: rotate(-24deg);
+  mix-blend-mode: soft-light;
+  opacity: 0.75;
+}
+
+/*
+ * A collage of three Juan Gris still lifes around the tasks, each cut with slanted edges like pasted paper and casting
+ * a thin shadow: "Guitar and Glass" down the left, "Guitar, Book and Newspaper" down the right, and a scrap of
+ * "Guitar and Pipe" beside the title. Each strip reaches to the tasks' edge and no further, and on a phone only a
+ * sliver of each shows at the sides.
+ */
+.cub-painting {
+  top: 0;
+  bottom: 0;
+  width: max(8vw, calc(50vw - 330px));
+  margin: 0;
+  filter: drop-shadow(3px 3px 0 rgb(43 38 34 / 0.55));
+  /* The scenery ignores the mouse, but the paintings take it so their credits can appear on hover. */
+  pointer-events: auto;
+}
+
+.cub-painting img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cub-painting-left {
+  left: 0;
+}
+
+.cub-painting-left img {
+  object-position: center top;
+  clip-path: polygon(0 0, 100% 0, 88% 34%, 100% 58%, 90% 100%, 0 100%);
+}
+
+.cub-painting-right {
+  right: 0;
+}
+
+.cub-painting-right img {
+  object-position: 40% center;
+  clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%, 12% 66%, 0 36%);
+}
+
+.cub-painting-scrap {
+  display: none;
+  top: 2vh;
+  bottom: auto;
+  left: calc(50vw - 440px);
+  width: 200px;
+  height: 140px;
+  transform: rotate(-5deg);
+}
+
+.cub-painting-scrap img {
+  object-position: 50% 30%;
+  clip-path: polygon(6% 0, 100% 10%, 92% 100%, 0 86%);
+}
+
+.cub-painting figcaption {
+  display: none;
+  position: absolute;
+  bottom: 12px;
+  padding: 2px 8px;
+  font-size: 0.72rem;
+  color: var(--muted);
+  background: var(--card);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* A painting's credit shows quietly only while the mouse rests on it, like a label you lean in to read. */
+.cub-painting:hover figcaption {
+  opacity: 1;
+}
+
+/* At the top on the left, clear of the guitar in the lower corner. */
+.cub-painting-left figcaption {
+  top: 12px;
+  bottom: auto;
+  left: 12px;
+}
+
+.cub-painting-right figcaption {
+  right: 12px;
+}
+
+/* Where there is room beside the title, the scrap and the credits appear. */
+@media (min-width: 1100px) {
+  .cub-painting-scrap,
+  .cub-painting figcaption {
+    display: block;
+  }
+}
+
+/* By night the paintings dim a little, so they sit back like the rest of the page. */
+@media (prefers-color-scheme: dark) {
+  .cub-painting img {
+    filter: brightness(0.8);
+  }
+}
+
+.cub-plane-slate,
+.cub-plane-ochre,
+.cub-plane-umber,
+.cub-plane-cream,
+.cub-hole,
+.cub-neck,
+.cub-bridge {
+  stroke: var(--cub-ink);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.cub-plane-slate {
+  fill: var(--cub-slate);
+}
+.cub-plane-ochre {
+  fill: var(--cub-ochre);
+}
+.cub-plane-umber {
+  fill: var(--cub-umber);
+}
+.cub-plane-cream {
+  fill: var(--cub-cream);
+}
+
+.cub-dots {
+  fill: url(#cub-dot);
+  stroke: var(--cub-ink);
+  stroke-width: 2;
+}
+
+/* ---------- The guitar ---------- */
+
+#art-companion[data-art="cubism"] {
+  width: 140px;
+}
+
+.cub-neck {
+  fill: var(--cub-umber);
+  filter: brightness(0.75);
+}
+
+.cub-hole,
+.cub-bridge {
+  fill: var(--cub-ink);
+}
+
+.cub-strings {
+  fill: none;
+  stroke: var(--cub-cream);
+  stroke-width: 1.2;
+}
+
+.cub-frets {
+  fill: none;
+  stroke: var(--cub-cream);
+  stroke-width: 1;
+  opacity: 0.7;
+}
+
+.cub-notes {
+  fill: var(--cub-ink);
+  stroke: var(--cub-ink);
+  stroke-width: 2.5;
+  opacity: 0;
+}
+
+.cub-notes path {
+  fill: none;
+}
+
+.cub-piece,
+.cub-guitar,
+.cub-strings,
+.cub-notes {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Every plane flies its own way and snaps back. */
+[data-reaction="scatter"] .cub-piece {
+  animation: cub-scatter 1.1s cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+[data-reaction="strum"] .cub-strings {
+  animation: cub-strum 0.12s linear 6;
+}
+
+[data-reaction="strum"] .cub-notes {
+  animation: cub-notes 1.6s ease-out;
+}
+
+/* The guitar turns to show its other side, as if the painter walked around it. */
+[data-reaction="turn"] .cub-guitar {
+  animation: cub-turn 1.1s ease-in-out;
+}
+
+/* The planes slide out of line, like a still life seen from two places at once, then settle. */
+[data-reaction="shift"] .cub-piece:nth-child(odd) {
+  animation: cub-shift 1.2s ease-in-out;
+}
+
+[data-reaction="shift"] .cub-piece:nth-child(even) {
+  animation: cub-shift 1.2s ease-in-out reverse;
+}
+
+@keyframes cub-scatter {
+  35%,
+  55% {
+    transform: translate(var(--dx), var(--dy)) rotate(var(--turn));
+  }
+}
+
+@keyframes cub-strum {
+  50% {
+    transform: translateX(1px);
+  }
+}
+
+@keyframes cub-notes {
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+}
+
+@keyframes cub-turn {
+  50% {
+    transform: scaleX(-1);
+  }
+}
+
+@keyframes cub-shift {
+  40%,
+  60% {
+    transform: translate(5px, -4px);
+  }
+}
+
+/* Smaller on a phone, so the guitar covers less of the tasks it floats over. */
+@media (max-width: 600px) {
+  #art-companion[data-art="cubism"] {
+    width: 104px;
+  }
+}

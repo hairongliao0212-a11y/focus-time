@@ -35,3 +35,6 @@ The finished site is written to `dist/`. (Hosting on GitHub Pages is planned.)
 ## Image credits
 
 - `public/art/mucha-reverie.jpg`: Alphonse Mucha, *Rêverie* (1897), public domain. From [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Reverie_1897.jpg), at full resolution, for the Art Nouveau style.
+- `public/art/gris-guitar-and-glass.jpg`: Juan Gris, *Abstraction (Guitar and Glass)* (1913), public domain. From [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Juan_Gris_-_Abstraction_(Guitar_and_Glass)_(1913).jpg), resized to 2000 px tall, for the Cubism style.
+- `public/art/gris-guitar-book-newspaper.jpg`: Juan Gris, *Guitare, livre et journal* (1920), public domain. From [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Juan_Gris_-_Guitare,_livre_et_journal_(Guitar,_Book_and_Newspaper)_(1920).jpg), resized to 2000 px tall, for the Cubism style.
+- `public/art/gris-guitar-and-pipe.jpg`: Juan Gris, *Guitar and Pipe* (1913), public domain. From [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Juan_Gris_-_Guitar_and_Pipe.jpg), resized to 1400 px tall, for the Cubism style.

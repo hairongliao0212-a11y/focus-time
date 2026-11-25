@@ -1,5 +1,6 @@
 import type { ArtStyleId } from "./appearance";
 import { DRAGONFLY } from "./art/artNouveau";
+import { CUBIST_GUITAR } from "./art/cubism";
 import { SPEECH_BUBBLE } from "./art/popArt";
 import { MELTING_CLOCK } from "./art/surrealism";
 import { formatShortDuration } from "./calendar";
@@ -18,6 +19,7 @@ export const ART_COMPANIONS: Record<Exclude<ArtStyleId, "classic">, ArtCompanion
   surrealism: MELTING_CLOCK,
   artNouveau: DRAGONFLY,
   popArt: SPEECH_BUBBLE,
+  cubism: CUBIST_GUITAR,
 };
 
 /** Long enough for the slowest reaction to finish before the companion settles again. */

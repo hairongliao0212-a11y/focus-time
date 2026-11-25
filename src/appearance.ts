@@ -22,6 +22,7 @@ export const ART_STYLES = [
     font: "Cormorant+SC:wght@500;600",
   },
   { id: "popArt", name: "Pop art", swatch: ["#ff5fa2", "#2dc5e8", "#ffd23f"], font: "Bangers&family=Archivo+Black" },
+  { id: "cubism", name: "Cubism", swatch: ["#c8893f", "#2f4f6b", "#e9dcc2"], font: "Stardos+Stencil:wght@400;700" },
 ] as const;
 
 /** Swatch colors are the theme's accent, timer, and soft colors in light mode. */

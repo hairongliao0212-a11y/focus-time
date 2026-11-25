@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import artNouveauCss from "./art/artNouveau.css?raw";
+import cubismCss from "./art/cubism.css?raw";
 import popArtCss from "./art/popArt.css?raw";
 import surrealismCss from "./art/surrealism.css?raw";
 import themesCss from "./themes.css?raw";
@@ -41,6 +42,7 @@ describe("theme colors", () => {
     ["Surrealism", surrealismCss],
     ["Art Nouveau", artNouveauCss],
     ["Pop art", popArtCss],
+    ["Cubism", cubismCss],
   ])("gives %s readable text, timer and message colors by day and by night", (_, css) => {
     const palettes = themeBlocks(css).filter((block) => block["--card"] !== undefined);
     expect(palettes).toHaveLength(2);
