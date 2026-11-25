@@ -1,5 +1,6 @@
 import type { ArtStyleId } from "./appearance";
 import { DRAGONFLY } from "./art/artNouveau";
+import { SPEECH_BUBBLE } from "./art/popArt";
 import { MELTING_CLOCK } from "./art/surrealism";
 import { formatShortDuration } from "./calendar";
 
@@ -9,11 +10,14 @@ export interface ArtCompanion {
   markup: string;
   /** Each reaction is a CSS animation in the style's stylesheet; "time" also shows today's focus time. */
   reactions: readonly string[];
+  /** Words the companion says, if any: each tap puts a different one in its `.art-word` element. */
+  words?: readonly string[];
 }
 
 export const ART_COMPANIONS: Record<Exclude<ArtStyleId, "classic">, ArtCompanion> = {
   surrealism: MELTING_CLOCK,
   artNouveau: DRAGONFLY,
+  popArt: SPEECH_BUBBLE,
 };
 
 /** Long enough for the slowest reaction to finish before the companion settles again. */
@@ -51,7 +55,12 @@ export function renderArtCompanion(style: ArtStyleId, show: boolean): void {
 
 function react(): void {
   if (shownStyle === null || shownStyle === "classic") return;
-  const reaction = nextReaction(ART_COMPANIONS[shownStyle].reactions, lastReaction, random);
+  const companion = ART_COMPANIONS[shownStyle];
+  const reaction = nextReaction(companion.reactions, lastReaction, random);
+  const word = button.querySelector(".art-word");
+  if (companion.words !== undefined && word !== null) {
+    word.textContent = nextReaction(companion.words, word.textContent, random);
+  }
   lastReaction = reaction;
   button.querySelector(".art-bubble")?.remove();
   // Removing and re-adding the reaction restarts its animation, even when the same element reacts again.

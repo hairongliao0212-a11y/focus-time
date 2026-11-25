@@ -1,0 +1,583 @@
+/*
+ * Pop art: a printed comic page in sunny yellow, hot pink, cyan, lime and comic red, with thick black outlines and
+ * hard black shadows. By night the page turns ink blue and the same bright colors glow on it. These colors replace the
+ * theme's while the style is on; --pop-* colors paint the scenery.
+ */
+
+:root[data-art="popArt"] {
+  --font-serif: "Archivo Black", "Arial Black", sans-serif;
+  --font-sans: "Bangers", "Impact", sans-serif;
+  --bg: #ffd23f;
+  --card: #ffffff;
+  --text: #111111;
+  --muted: #3a3a3a;
+  --border: #111111;
+  --running-bg: #fffbe8;
+  --running-border: #111111;
+  --accent: #111111;
+  --accent-text: #ffffff;
+  --timer: #c2185b;
+  --done: #111111;
+  --soft: #ffffff;
+  --soft-text: #111111;
+  --deco: #111111;
+  --gold: #111111;
+  --group-0: #e8343a;
+  --group-1: #1d6fd1;
+  --group-2: #ff5fa2;
+  --group-3: #2dc5e8;
+  --group-4: #4caf2a;
+  --group-5: #ff8a00;
+  --word-1: #c2185b;
+  --word-2: #1d5fc1;
+  --word-3: #d32f2f;
+  --word-4: #2e7d32;
+  --pop-pink: #ff5fa2;
+  --pop-cyan: #2dc5e8;
+  --pop-lime: #7ed957;
+  --pop-red: #e8343a;
+  --pop-yellow: #ffd23f;
+  --pop-ink: #111111;
+  --pop-dot: rgb(17 17 17 / 0.2);
+  --shadow: #111111;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-art="popArt"] {
+    --bg: #1b1f3a;
+    --card: #262b4f;
+    --text: #ffffff;
+    --muted: #c9cde6;
+    --border: #000000;
+    --running-bg: #2c325c;
+    --running-border: #000000;
+    --accent: #ffd23f;
+    --accent-text: #111111;
+    --timer: #ff7ab8;
+    --done: #ffd23f;
+    --soft: #262b4f;
+    --soft-text: #ffd23f;
+    --deco: #ffd23f;
+    --gold: #ffd23f;
+    --group-0: #ff6b6b;
+    --group-1: #6fb3ff;
+    --group-2: #ff7ab8;
+    --group-3: #5fd8f5;
+    --group-4: #8fe36b;
+    --group-5: #ffad4d;
+    --word-1: #ff7ab8;
+    --word-2: #5fd8f5;
+    --word-3: #ffd23f;
+    --word-4: #8fe36b;
+    --pop-dot: rgb(95 216 245 / 0.18);
+    --shadow: #000000;
+  }
+}
+
+/* ---------- The page ---------- */
+
+:root[data-art="popArt"] h1 {
+  font-family: "Bangers", "Impact", sans-serif;
+  font-size: clamp(2.6rem, 11vw, 3.8rem);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--text);
+  text-shadow: 4px 4px 0 var(--pop-pink);
+}
+
+:root[data-art="popArt"] .app-header {
+  border-bottom: 4px solid var(--pop-ink);
+}
+
+:root[data-art="popArt"] .subtitle,
+:root[data-art="popArt"] .keyboard-hint {
+  font-family: "Archivo Black", "Arial Black", sans-serif;
+  font-style: normal;
+  color: var(--text);
+}
+
+/* Task boxes like comic frames: thick black outlines and a hard shadow, the running one in pink. */
+:root[data-art="popArt"] .task {
+  border: 3px solid var(--pop-ink);
+  border-radius: 0;
+  outline: none;
+  box-shadow: 7px 7px 0 var(--shadow);
+}
+
+:root[data-art="popArt"] .task.running {
+  background: var(--running-bg);
+  box-shadow: 7px 7px 0 var(--pop-pink);
+}
+
+:root[data-art="popArt"] .task.grouped {
+  box-shadow:
+    inset 8px 0 0 var(--group-color),
+    7px 7px 0 var(--shadow);
+}
+
+:root[data-art="popArt"] .task-name {
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+:root[data-art="popArt"] .task-time {
+  font-family: "Bangers", "Impact", sans-serif;
+  font-size: 3.2rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+}
+
+/* Comic lettering on every button, boxed in black. */
+:root[data-art="popArt"] button {
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+  border-width: 3px;
+}
+
+:root[data-art="popArt"] .primary {
+  background: var(--pop-cyan);
+  color: var(--pop-ink);
+  border-color: var(--pop-ink);
+  box-shadow: 3px 3px 0 var(--pop-ink);
+}
+
+:root[data-art="popArt"] .done,
+:root[data-art="popArt"] .secondary {
+  background: var(--card);
+  color: var(--text);
+  border-color: var(--pop-ink);
+  box-shadow: 3px 3px 0 var(--pop-ink);
+}
+
+:root[data-art="popArt"] #new-task-form input,
+:root[data-art="popArt"] .group-picker select,
+:root[data-art="popArt"] .task-group select {
+  border: 3px solid var(--pop-ink);
+  border-radius: 0;
+}
+
+:root[data-art="popArt"] h2 {
+  border-bottom: 3px solid var(--pop-ink);
+}
+
+/* ---------- The scenery ---------- */
+
+.pop-scene,
+.pop-scene > * {
+  position: absolute;
+}
+
+/* Ben-Day dots, as on printed comics. */
+.pop-scene {
+  inset: 0;
+  background-color: var(--bg);
+  background-image: radial-gradient(circle, var(--pop-dot) 2px, transparent 2.4px);
+  background-size: 12px 12px;
+}
+
+/* A tall tilted comic panel on the left, in cyan with diagonal stripes. */
+.pop-panel {
+  top: 4vh;
+  bottom: 5vh;
+  left: 2vw;
+  width: 20vw;
+  border: 4px solid var(--pop-ink);
+  box-shadow: 8px 8px 0 var(--pop-ink);
+  background: repeating-linear-gradient(
+    45deg,
+    var(--pop-cyan) 0 12px,
+    color-mix(in srgb, var(--pop-cyan), black 12%) 12px 24px
+  );
+  transform: rotate(-1.2deg);
+}
+
+/* A target roundel at the top right, with the alarm clock at its center. */
+.pop-target {
+  top: 3vh;
+  right: 2vw;
+  width: clamp(190px, 22vw, 340px);
+}
+
+.pop-target-shadow {
+  fill: var(--pop-ink);
+}
+
+.pop-ring {
+  stroke: var(--pop-ink);
+  stroke-width: 3.5;
+}
+
+.pop-ring-pink {
+  fill: var(--pop-pink);
+}
+
+.pop-ring-yellow {
+  fill: var(--pop-yellow);
+}
+
+.pop-ring-cyan {
+  fill: var(--pop-cyan);
+}
+
+.pop-ring-white {
+  fill: #ffffff;
+}
+
+/* A slanted lime panel at the bottom right, its dots growing toward the lower corner. */
+.pop-slant {
+  right: 2vw;
+  bottom: 5vh;
+  width: 22vw;
+  height: 32vh;
+}
+
+.pop-slant-fill {
+  fill: var(--pop-lime);
+}
+
+.pop-slant-dots {
+  fill: var(--pop-ink);
+  opacity: 0.28;
+}
+
+.pop-slant-edge {
+  fill: none;
+  stroke: var(--pop-ink);
+  stroke-width: 4;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Everyday study objects inside the panels, drawn in thick black outlines with dot shading. */
+.pop-panel {
+  overflow: hidden;
+}
+
+.pop-panel-art {
+  position: absolute;
+  inset: 8%;
+  width: 84%;
+  height: 84%;
+}
+
+.pop-defs {
+  position: absolute;
+}
+
+.pop-action-lines {
+  fill: var(--pop-ink);
+  opacity: 0.22;
+}
+
+.pop-bolt {
+  fill: var(--pop-yellow);
+  stroke: var(--pop-ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.pop-bolt-shadow,
+.pop-ink-fill {
+  fill: var(--pop-ink);
+  stroke: var(--pop-ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.pop-object {
+  fill: #ffffff;
+  stroke: var(--pop-ink);
+  stroke-width: 3.5;
+  stroke-linejoin: round;
+}
+
+.pop-shading {
+  fill: url(#pop-dots);
+  opacity: 0.55;
+}
+
+.pop-face {
+  fill: var(--pop-yellow);
+  stroke: var(--pop-ink);
+  stroke-width: 2.5;
+}
+
+.pop-hand {
+  fill: none;
+  stroke: var(--pop-ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.pop-motion,
+.pop-steam {
+  fill: none;
+  stroke: var(--pop-ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.pop-steam {
+  stroke: #ffffff;
+  stroke-width: 4;
+}
+
+.pop-cup {
+  fill: var(--pop-red);
+  stroke: var(--pop-ink);
+  stroke-width: 3.5;
+  stroke-linejoin: round;
+}
+
+.pop-handle-outline,
+.pop-steam-outline {
+  fill: none;
+  stroke: var(--pop-ink);
+  stroke-width: 13;
+  stroke-linecap: round;
+}
+
+.pop-steam-outline {
+  stroke-width: 9;
+}
+
+.pop-handle {
+  fill: none;
+  stroke: var(--pop-red);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.pop-highlight {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 5.5;
+  stroke-linecap: round;
+}
+
+.pop-highlight-thin {
+  stroke-width: 2;
+}
+
+.pop-saucer-ring {
+  fill: none;
+  stroke: var(--pop-ink);
+  stroke-width: 2;
+}
+
+.pop-coffee {
+  fill: #6b3e26;
+  stroke: var(--pop-ink);
+  stroke-width: 2.5;
+}
+
+.pop-label {
+  font-family: "Bangers", "Impact", sans-serif;
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-anchor: middle;
+  fill: #ffffff;
+  stroke: var(--pop-ink);
+  stroke-width: 0.8;
+}
+
+/* One starburst and one cloud explosion, each shouting a comic word. */
+.pop-burst-outer {
+  fill: var(--pop-red);
+  stroke: var(--pop-ink);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+}
+
+.pop-burst-inner {
+  fill: var(--pop-yellow);
+  stroke: var(--pop-ink);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.pop-burst-word {
+  font-family: "Bangers", "Impact", sans-serif;
+  font-size: 22px;
+  letter-spacing: 1px;
+  text-anchor: middle;
+  fill: var(--pop-red);
+  stroke: var(--pop-ink);
+  stroke-width: 0.8;
+}
+
+/* Between the pink and lime panels, overlapping their corners as comic bursts do. */
+.pop-burst-big {
+  top: 46vh;
+  right: 15vw;
+  width: clamp(110px, 16vw, 240px);
+  transform: rotate(8deg);
+}
+
+.pop-cloud-body {
+  fill: #ffffff;
+  stroke: var(--pop-ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.pop-cloud-shadow {
+  fill: var(--pop-ink);
+}
+
+.pop-cloud-small {
+  top: 52vh;
+  left: 9vw;
+  width: clamp(90px, 11vw, 160px);
+  transform: rotate(-8deg);
+}
+
+/* On a phone the panels become colored strips at the edges, and the bursts shrink, so the tasks stay readable. */
+@media (max-width: 700px) {
+  .pop-panel {
+    width: 12vw;
+    left: -4vw;
+  }
+
+  /* The target peeks in from the right edge, and the slanted panel becomes a strip. */
+  .pop-target {
+    right: -16vw;
+    width: 36vw;
+  }
+
+  .pop-slant {
+    width: 14vw;
+    right: -4vw;
+  }
+
+  .pop-burst-big {
+    top: auto;
+    bottom: 22vh;
+    right: -4vw;
+  }
+
+  /* In the top corner beside the title, clear of the input and group picker. */
+  .pop-cloud-small {
+    top: 2vh;
+    left: -5vw;
+    width: 72px;
+  }
+}
+
+/* ---------- The speech bubble ---------- */
+
+#art-companion[data-art="popArt"] {
+  width: 150px;
+}
+
+.pop-bubble-shadow {
+  fill: var(--pop-ink);
+}
+
+.pop-bubble-body {
+  fill: #ffffff;
+  stroke: var(--pop-ink);
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+
+#art-companion[data-art="popArt"] .art-word {
+  font-family: "Bangers", "Impact", sans-serif;
+  font-size: 38px;
+  letter-spacing: 2px;
+  text-anchor: middle;
+  fill: var(--pop-red);
+  stroke: var(--pop-ink);
+  stroke-width: 1.4;
+}
+
+.pop-motion-lines {
+  fill: none;
+  stroke: var(--pop-ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.pop-bubble,
+.pop-motion-lines {
+  transform-box: fill-box;
+}
+
+/* The bubble pivots on its tail, the way a speech bubble springs from a speaker. */
+.pop-bubble {
+  transform-origin: 20% 100%;
+}
+
+.pop-motion-lines {
+  transform-origin: right center;
+}
+
+[data-reaction="pop"] .pop-bubble {
+  animation: pop-in 0.6s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+[data-reaction="shake"] .pop-bubble {
+  animation: pop-shake 0.5s linear;
+}
+
+[data-reaction="spin"] .pop-bubble {
+  animation: pop-spin 0.8s cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+[data-reaction="zoom"] .pop-bubble {
+  animation: pop-zoom 0.9s cubic-bezier(0.3, 1.4, 0.4, 1);
+}
+
+/* The motion lines flicker out and back, as if the bubble had just popped up. */
+[data-reaction="time"] .pop-motion-lines,
+[data-reaction="pop"] .pop-motion-lines {
+  animation: pop-lines 0.5s ease-out;
+}
+
+@keyframes pop-in {
+  0% {
+    transform: scale(0.3) rotate(-18deg);
+  }
+}
+
+@keyframes pop-shake {
+  20% {
+    transform: translate(-6px, 2px) rotate(-4deg);
+  }
+  40% {
+    transform: translate(6px, -2px) rotate(4deg);
+  }
+  60% {
+    transform: translate(-4px, 1px) rotate(-2deg);
+  }
+  80% {
+    transform: translate(3px, 0) rotate(1deg);
+  }
+}
+
+@keyframes pop-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pop-lines {
+  0% {
+    transform: scaleX(0.2);
+    opacity: 0;
+  }
+}
+
+@keyframes pop-zoom {
+  45% {
+    transform: scale(1.4);
+  }
+}
+
+/* Smaller on a phone, so the bubble covers less of the tasks it floats over. */
+@media (max-width: 600px) {
+  #art-companion[data-art="popArt"] {
+    width: 112px;
+  }
+}

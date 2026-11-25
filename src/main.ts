@@ -62,6 +62,7 @@ import "./style.css";
 // Art styles come after the base styles so their colors and shapes win while they're on.
 import "./art/surrealism.css";
 import "./art/artNouveau.css";
+import "./art/popArt.css";
 
 let tasks: Task[] = loadTasks();
 let sessions: FocusSession[] = loadSessions();

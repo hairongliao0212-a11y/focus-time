@@ -30,6 +30,8 @@ describe("art style companions", () => {
     expect(button.hidden).toBe(true);
     renderArtCompanion("artNouveau", true);
     expect(button.getAttribute("aria-label")).toContain("dragonfly");
+    renderArtCompanion("popArt", true);
+    expect(button.getAttribute("aria-label")).toContain("bubble");
     renderArtCompanion("classic", true);
     expect(button.hidden).toBe(true);
   });
@@ -74,5 +76,19 @@ describe("art style companions", () => {
     for (let tap = 0; tap < 30 && !(started.includes("drip") && started.includes("wobble")); tap++) button.click();
     expect(started).toContain("drip");
     expect(started).toContain("wobble");
+  });
+
+  it("gives the speech bubble a new comic word on every tap", () => {
+    renderArtCompanion("popArt", true);
+    const { words } = ART_COMPANIONS.popArt;
+    const word = () => button.querySelector(".art-word")?.textContent ?? "";
+    expect(words).toContain(word());
+    let previous = word();
+    for (let tap = 0; tap < 12; tap++) {
+      button.click();
+      expect(words).toContain(word());
+      expect(word()).not.toBe(previous);
+      previous = word();
+    }
   });
 });
