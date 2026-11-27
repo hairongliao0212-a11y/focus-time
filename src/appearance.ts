@@ -29,6 +29,12 @@ export const ART_STYLES = [
     swatch: ["#1d4d4f", "#c9a54c", "#f2ead8"],
     font: "Poiret+One&family=Josefin+Sans:wght@300;400;600",
   },
+  {
+    id: "impressionism",
+    name: "Impressionism",
+    swatch: ["#3d5a8a", "#e48fa8", "#f5d68c"],
+    font: "Parisienne",
+  },
 ] as const;
 
 /** Swatch colors are the theme's accent, timer, and soft colors in light mode. */

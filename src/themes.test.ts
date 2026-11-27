@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import artDecoCss from "./art/artDeco.css?raw";
 import artNouveauCss from "./art/artNouveau.css?raw";
 import cubismCss from "./art/cubism.css?raw";
+import impressionismCss from "./art/impressionism.css?raw";
 import popArtCss from "./art/popArt.css?raw";
 import surrealismCss from "./art/surrealism.css?raw";
 import themesCss from "./themes.css?raw";
@@ -45,6 +46,7 @@ describe("theme colors", () => {
     ["Pop art", popArtCss],
     ["Cubism", cubismCss],
     ["Art Deco", artDecoCss],
+    ["Impressionism", impressionismCss],
   ])("gives %s readable text, timer and message colors by day and by night", (_, css) => {
     const palettes = themeBlocks(css).filter((block) => block["--card"] !== undefined);
     expect(palettes).toHaveLength(2);
@@ -62,6 +64,7 @@ describe("theme colors", () => {
     ["popArt", popArtCss],
     ["cubism", cubismCss],
     ["artDeco", artDecoCss],
+    ["impressionism", impressionismCss],
   ])("gives %s its own symbol in the subtitle instead of the default heart", (style, css) => {
     const rule = css.match(new RegExp(`data-art="${style}"\\] \\.subtitle-mark::before \\{\\s*content: "(.+?)"`));
     expect(rule?.[1]).toBeDefined();
