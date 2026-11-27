@@ -1,4 +1,5 @@
 import type { ArtStyleId } from "./appearance";
+import { DECO_LAMP } from "./art/artDeco";
 import { DRAGONFLY } from "./art/artNouveau";
 import { CUBIST_GUITAR } from "./art/cubism";
 import { SPEECH_BUBBLE } from "./art/popArt";
@@ -20,6 +21,7 @@ export const ART_COMPANIONS: Record<Exclude<ArtStyleId, "classic">, ArtCompanion
   artNouveau: DRAGONFLY,
   popArt: SPEECH_BUBBLE,
   cubism: CUBIST_GUITAR,
+  artDeco: DECO_LAMP,
 };
 
 /** Long enough for the slowest reaction to finish before the companion settles again. */

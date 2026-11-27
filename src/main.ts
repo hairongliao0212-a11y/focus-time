@@ -64,6 +64,7 @@ import "./art/surrealism.css";
 import "./art/artNouveau.css";
 import "./art/popArt.css";
 import "./art/cubism.css";
+import "./art/artDeco.css";
 
 let tasks: Task[] = loadTasks();
 let sessions: FocusSession[] = loadSessions();

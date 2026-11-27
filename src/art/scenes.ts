@@ -1,4 +1,5 @@
 import type { ArtStyleId } from "../appearance";
+import { artDecoScene } from "./artDeco";
 import { artNouveauScene } from "./artNouveau";
 import { cubismScene } from "./cubism";
 import { popArtScene } from "./popArt";
@@ -9,6 +10,7 @@ const SCENES: Record<Exclude<ArtStyleId, "classic">, () => string> = {
   artNouveau: artNouveauScene,
   popArt: popArtScene,
   cubism: cubismScene,
+  artDeco: artDecoScene,
 };
 
 /** The scenery for an art style, drawn behind the page; built from fixed shapes only, never from user input. */

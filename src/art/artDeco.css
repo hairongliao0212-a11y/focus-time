@@ -1,0 +1,620 @@
+/*
+ * Art Deco: a 1920s poster in ivory, black, deep teal and polished gold. By night the ivory turns to midnight and the
+ * gold and lit windows glow against it. These colors replace the theme's while the style is on; --deco-* colors paint
+ * the scenery.
+ */
+
+:root[data-art="artDeco"] {
+  --font-serif: "Josefin Sans", "Jost", "Helvetica Neue", sans-serif;
+  --font-sans: "Josefin Sans", "Jost", "Helvetica Neue", sans-serif;
+  --bg: #f2ead8;
+  --card: #fffaf0;
+  --text: #1a1a1a;
+  --muted: #4d4a42;
+  --border: #9a7a2c;
+  --running-bg: #eef3ef;
+  --running-border: #9a7a2c;
+  --accent: #1d4d4f;
+  --accent-text: #fffaf0;
+  --timer: #1d4d4f;
+  --done: #1a1a1a;
+  --soft: #fffaf0;
+  --soft-text: #1a1a1a;
+  --deco: #9a7a2c;
+  --gold: #9a7a2c;
+  --group-0: #8c2f39;
+  --group-1: #1d4d4f;
+  --group-2: #9a7a2c;
+  --group-3: #2f5d8a;
+  --group-4: #4f6b3a;
+  --group-5: #1a1a1a;
+  --word-1: #1d4d4f;
+  --word-2: #8a6a1f;
+  --word-3: #8c2f39;
+  --word-4: #2f5d8a;
+  --deco-gold-flat: #b08a35;
+  --deco-tower: #17262b;
+  --deco-tower-back: #2c4045;
+  --deco-window: #2f454b;
+  --deco-window-lit: #f3d98a;
+  --deco-fan-outer: #1d4d4f;
+  --deco-fan-inner: #2a6b67;
+  --deco-fan-heart: #17262b;
+  --deco-fan-line: rgb(154 122 44 / 0.22);
+  --deco-beam: rgb(201 165 76 / 0.32);
+  --deco-grain-opacity: 0.35;
+  --deco-tower-far: #6f8286;
+  --deco-sky: rgb(23 38 43 / 0.6);
+  --deco-edge-shadow: rgb(10 16 20 / 0.45);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-art="artDeco"] {
+    --bg: #12151b;
+    --card: #1c2129;
+    --text: #f3ead6;
+    --muted: #c9bfa6;
+    --border: #d9b45a;
+    --running-bg: #1d2a2c;
+    --running-border: #d9b45a;
+    --accent: #d9b45a;
+    --accent-text: #12151b;
+    --timer: #d9b45a;
+    --done: #d9b45a;
+    --soft: #1c2129;
+    --soft-text: #f3ead6;
+    --deco: #d9b45a;
+    --gold: #d9b45a;
+    --group-0: #e08a8f;
+    --group-1: #7fc4bd;
+    --group-2: #d9b45a;
+    --group-3: #8fb5e0;
+    --group-4: #a8c48a;
+    --group-5: #f3ead6;
+    --word-1: #d9b45a;
+    --word-2: #7fc4bd;
+    --word-3: #e8a0a4;
+    --word-4: #9fc0e8;
+    --deco-tower: #090b0f;
+    --deco-tower-back: #1a2029;
+    --deco-window: #1e252e;
+    --deco-window-lit: #f3d98a;
+    --deco-fan-outer: #163a3c;
+    --deco-fan-inner: #1f5552;
+    --deco-fan-heart: #0b0e13;
+    --deco-fan-line: rgb(217 180 90 / 0.14);
+    --deco-beam: rgb(243 217 138 / 0.22);
+    --deco-grain-opacity: 0.25;
+    --deco-tower-far: #262e38;
+    --deco-sky: rgb(0 0 0 / 0.55);
+    --deco-edge-shadow: rgb(0 0 0 / 0.55);
+  }
+}
+
+/* ---------- The page ---------- */
+
+/* The subtitle's symbol for this style. */
+:root[data-art="artDeco"] .subtitle-mark::before {
+  content: "◆";
+}
+
+/* The title on an ivory plaque ruled twice in gold, in the slender capitals of a 1920s poster. */
+:root[data-art="artDeco"] h1 {
+  display: inline-block;
+  padding: 6px 26px 2px;
+  font-family: "Poiret One", "Josefin Sans", sans-serif;
+  font-size: clamp(2.2rem, 9vw, 3.4rem);
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text);
+  background: var(--card);
+  border: 2px solid var(--gold);
+  box-shadow:
+    0 0 0 4px var(--card),
+    0 0 0 5px var(--gold);
+}
+
+:root[data-art="artDeco"] .app-header {
+  border-bottom: 1px solid var(--gold);
+}
+
+/* The corner icons get a row of their own above the plaque instead of overlapping it. */
+:root[data-art="artDeco"] .app-header .header-actions {
+  margin: 0 0 10px;
+}
+
+:root[data-art="artDeco"] .subtitle,
+:root[data-art="artDeco"] .keyboard-hint {
+  font-style: normal;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+
+/* Task boxes ruled twice in gold, with square corners. */
+:root[data-art="artDeco"] .task {
+  border: 1px solid var(--gold);
+  border-radius: 0;
+  outline: none;
+  box-shadow:
+    inset 0 0 0 4px var(--card),
+    inset 0 0 0 5px var(--gold);
+}
+
+:root[data-art="artDeco"] .task.running {
+  box-shadow:
+    inset 0 0 0 4px var(--running-bg),
+    inset 0 0 0 5px var(--gold);
+}
+
+:root[data-art="artDeco"] .task.grouped {
+  box-shadow:
+    inset 6px 0 0 var(--group-color),
+    inset 0 0 0 4px transparent,
+    inset 0 0 0 5px var(--gold);
+}
+
+:root[data-art="artDeco"] .task-name {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+:root[data-art="artDeco"] .task-time {
+  font-weight: 300;
+  letter-spacing: 0.06em;
+}
+
+:root[data-art="artDeco"] h2 {
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--gold);
+}
+
+:root[data-art="artDeco"] button {
+  border-radius: 0;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+:root[data-art="artDeco"] .primary {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--gold);
+}
+
+:root[data-art="artDeco"] .done,
+:root[data-art="artDeco"] .secondary {
+  background: var(--card);
+  color: var(--text);
+  border-color: var(--gold);
+}
+
+:root[data-art="artDeco"] #new-task-form input,
+:root[data-art="artDeco"] .group-picker select,
+:root[data-art="artDeco"] .task-group select {
+  border: 1px solid var(--gold);
+  border-radius: 0;
+}
+
+/* Back links and the corner icons can sit on the skyline or the fan, so each gets a plaque to stay readable. */
+:root[data-art="artDeco"] .back-link,
+:root[data-art="artDeco"] .header-actions .icon-button,
+:root[data-art="artDeco"] .focus-top .icon-button {
+  padding: 4px 12px;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--gold);
+  border-radius: 0;
+}
+
+/* ---------- The scenery ---------- */
+
+.deco-scene,
+.deco-scene > * {
+  position: absolute;
+}
+
+.deco-scene {
+  inset: 0;
+  background: var(--bg);
+}
+
+.deco-defs {
+  width: 0;
+  height: 0;
+}
+
+.deco-lining,
+.deco-grain {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.deco-fan-line {
+  fill: none;
+  stroke: var(--deco-fan-line);
+  stroke-width: 1;
+}
+
+/* A fine grain over everything, like ink on poster paper. */
+.deco-grain {
+  mix-blend-mode: soft-light;
+  opacity: var(--deco-grain-opacity);
+}
+
+/* A double gold frame just inside the edge of the page. */
+.deco-frame {
+  inset: 12px;
+  border: 1.5px solid var(--deco-gold-flat);
+}
+
+.deco-frame::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 0.6px solid var(--deco-gold-flat);
+}
+
+/* The peacock fan opens from just below the title, so its feathers rise behind the plaque. */
+.deco-fan {
+  top: -70px;
+  left: 50%;
+  width: min(440px, 100vw);
+  transform: translateX(-50%);
+}
+
+.deco-fan-outer {
+  fill: var(--deco-fan-outer);
+}
+
+.deco-fan-inner {
+  fill: var(--deco-fan-inner);
+}
+
+.deco-fan-heart {
+  fill: var(--deco-fan-heart);
+}
+
+.deco-gold-line {
+  fill: none;
+  stroke: url(#deco-gold);
+  stroke-width: 2;
+}
+
+.deco-eye {
+  fill: url(#deco-gold);
+}
+
+.deco-eye-center {
+  fill: var(--deco-fan-heart);
+}
+
+/* The skylines fill each side of the page up to the tasks. */
+.deco-skyline {
+  bottom: 0;
+  width: max(10vw, calc(50vw - 330px));
+  height: 100%;
+}
+
+/* The dusk sky behind each skyline, darkest at the page's edge and clearing toward the tasks. */
+.deco-skyline-left {
+  left: 0;
+  background: linear-gradient(to right, var(--deco-sky), transparent);
+  mask-image: linear-gradient(to left, transparent, black 8%);
+}
+
+.deco-skyline-right {
+  right: 0;
+  background: linear-gradient(to left, var(--deco-sky), transparent);
+  mask-image: linear-gradient(to right, transparent, black 8%);
+}
+
+/* The far row of towers, pale and hazy as distant buildings look. */
+.deco-distant path {
+  fill: var(--deco-tower-far);
+  opacity: 0.55;
+}
+
+.deco-distant rect {
+  opacity: 0.6;
+}
+
+/* A shadow laid over the towers' outer side, so the light seems to come from the middle of the page. */
+.deco-dusk {
+  top: 0;
+  bottom: 0;
+  width: max(10vw, calc(50vw - 330px));
+  pointer-events: none;
+}
+
+.deco-dusk-left {
+  left: 0;
+  background: linear-gradient(to right, var(--deco-edge-shadow), transparent 75%);
+}
+
+.deco-dusk-right {
+  right: 0;
+  background: linear-gradient(to left, var(--deco-edge-shadow), transparent 75%);
+}
+
+.deco-tower {
+  fill: var(--deco-tower);
+  stroke: url(#deco-gold);
+  stroke-width: 2;
+}
+
+.deco-tower-back {
+  fill: var(--deco-tower-back);
+  stroke: var(--deco-gold-flat);
+  stroke-width: 1;
+}
+
+.deco-pier {
+  fill: none;
+  stroke: url(#deco-gold);
+  stroke-width: 1.2;
+  opacity: 0.7;
+}
+
+.deco-window {
+  fill: var(--deco-window);
+}
+
+.deco-window-lit {
+  fill: var(--deco-window-lit);
+}
+
+.deco-crown,
+.deco-crown-arch {
+  fill: url(#deco-gold);
+  stroke: var(--deco-tower);
+  stroke-width: 1.5;
+}
+
+.deco-crown-arch:nth-of-type(even) {
+  fill: var(--deco-tower);
+  stroke: url(#deco-gold);
+}
+
+/* By night solid gold crowns glare against the black sky, so they become dark with a gold outline instead. */
+@media (prefers-color-scheme: dark) {
+  .deco-crown,
+  .deco-crown-arch {
+    fill: var(--deco-tower);
+    stroke: url(#deco-gold);
+  }
+
+  /* Each crown matches its own tower, so those standing behind keep their lighter body color. */
+  .deco-back .deco-crown,
+  .deco-back .deco-crown-arch {
+    fill: var(--deco-tower-back);
+  }
+}
+
+.deco-ground {
+  fill: url(#deco-gold);
+}
+
+.deco-searchlight {
+  fill: url(#deco-beam);
+}
+
+.deco-beam-near {
+  stop-color: var(--deco-beam);
+}
+
+.deco-beam-far {
+  stop-color: transparent;
+}
+
+/*
+ * Where there is room, the title moves down so the fan can open fully above its plaque, its point just behind the
+ * middle of the title.
+ */
+@media (min-width: 900px) and (min-height: 700px) {
+  :root[data-art="artDeco"] .app-header {
+    padding-top: 64px;
+  }
+
+  .deco-fan {
+    top: -70px;
+    width: 520px;
+  }
+}
+
+/* On a phone the skylines become thin strips at the edges and the fan shrinks, so the tasks stay readable. */
+@media (max-width: 700px) {
+  .deco-fan {
+    top: -58px;
+    width: 92vw;
+  }
+
+  .deco-frame {
+    inset: 6px;
+  }
+}
+
+/* ---------- The lamp ---------- */
+
+#art-companion[data-art="artDeco"] {
+  width: 140px;
+}
+
+.deco-lamp-glow {
+  fill: url(#deco-lamp-light);
+  opacity: 0;
+}
+
+.deco-lamp-beams {
+  fill: none;
+  stroke: #f3d98a;
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0;
+}
+
+.deco-lamp-stars {
+  fill: #e9cf86;
+  opacity: 0;
+}
+
+.deco-lamp-shade {
+  fill: url(#deco-lamp-gold);
+  stroke: #7a5c1c;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.deco-lamp-pleats {
+  fill: none;
+  stroke: #7a5c1c;
+  stroke-width: 1.2;
+  opacity: 0.7;
+}
+
+.deco-lamp-rim {
+  fill: none;
+  stroke: #5e4614;
+  stroke-width: 3;
+}
+
+.deco-lamp-metal {
+  fill: url(#deco-lamp-gold);
+  stroke: #5e4614;
+  stroke-width: 1.5;
+}
+
+.deco-lamp-metal-line {
+  fill: none;
+  stroke: url(#deco-lamp-gold);
+  stroke-width: 3;
+}
+
+.deco-lamp-base {
+  fill: #1d4d4f;
+  stroke: url(#deco-lamp-gold);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.deco-lamp-beams,
+.deco-lamp-glow {
+  transform-box: view-box;
+  transform-origin: 80px 70px;
+}
+
+.deco-lamp-stars path {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Glow: the shade brightens and a halo of light swells around it. */
+[data-reaction="glow"] .deco-lamp-glow,
+[data-reaction="time"] .deco-lamp-glow {
+  animation: deco-glow 2s ease-in-out;
+}
+
+[data-reaction="glow"] .deco-lamp-shade {
+  animation: deco-shade 2s ease-in-out;
+}
+
+/* Flicker: the light stutters like an old bulb, then holds. */
+[data-reaction="flicker"] .deco-lamp-glow {
+  animation: deco-flicker 1.4s steps(1, end);
+}
+
+/* Beam: rays of light shoot out from the shade like a sunburst. */
+[data-reaction="beam"] .deco-lamp-beams {
+  animation: deco-beams 1.6s ease-out;
+}
+
+[data-reaction="beam"] .deco-lamp-glow {
+  animation: deco-glow 1.6s ease-out;
+}
+
+/* Sparkle: little gold stars twinkle around the lamp. */
+[data-reaction="sparkle"] .deco-lamp-stars {
+  opacity: 1;
+}
+
+[data-reaction="sparkle"] .deco-lamp-stars path {
+  animation: deco-twinkle 1.8s ease-in-out;
+}
+
+[data-reaction="sparkle"] .deco-lamp-stars path:nth-child(2) {
+  animation-delay: 0.25s;
+}
+
+[data-reaction="sparkle"] .deco-lamp-stars path:nth-child(3) {
+  animation-delay: 0.5s;
+}
+
+@keyframes deco-glow {
+  40%,
+  70% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes deco-shade {
+  40%,
+  70% {
+    filter: brightness(1.25);
+  }
+}
+
+@keyframes deco-flicker {
+  0%,
+  20%,
+  45%,
+  70% {
+    opacity: 0.9;
+  }
+  10%,
+  30%,
+  55% {
+    opacity: 0.1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes deco-beams {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes deco-twinkle {
+  0%,
+  100% {
+    transform: scale(0);
+  }
+  40% {
+    transform: scale(1.2) rotate(45deg);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+}
+
+/* Smaller on a phone, so the lamp covers less of the tasks it floats over. */
+@media (max-width: 600px) {
+  #art-companion[data-art="artDeco"] {
+    width: 100px;
+  }
+}

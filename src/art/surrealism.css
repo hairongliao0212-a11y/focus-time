@@ -109,6 +109,11 @@
 
 /* ---------- The page ---------- */
 
+/* The subtitle's symbol for this style. */
+:root[data-art="surrealism"] .subtitle-mark::before {
+  content: "☾";
+}
+
 :root[data-art="surrealism"] h1 {
   font-size: clamp(2rem, 8vw, 2.8rem);
   font-style: italic;
@@ -125,7 +130,9 @@
 }
 
 :root[data-art="surrealism"] .task.grouped {
-  box-shadow: inset 4px 0 0 var(--group-color), 12px 12px 0 var(--shadow);
+  box-shadow:
+    inset 4px 0 0 var(--group-color),
+    12px 12px 0 var(--shadow);
 }
 
 :root[data-art="surrealism"] .task.running {
@@ -134,7 +141,9 @@
 }
 
 :root[data-art="surrealism"] .task.running.grouped {
-  box-shadow: inset 4px 0 0 var(--group-color), 18px 18px 0 var(--shadow);
+  box-shadow:
+    inset 4px 0 0 var(--group-color),
+    18px 18px 0 var(--shadow);
 }
 
 :root[data-art="surrealism"] .task-time {

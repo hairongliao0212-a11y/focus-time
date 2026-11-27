@@ -98,6 +98,11 @@
 
 /* ---------- The page ---------- */
 
+/* The subtitle's symbol for this style. */
+:root[data-art="cubism"] .subtitle-mark::before {
+  content: "◩";
+}
+
 /* The title in stencil letters, as Braque stenciled words into his paintings, set off by an ochre plane. */
 :root[data-art="cubism"] h1 {
   font-family: "Stardos Stencil", "Jost", sans-serif;

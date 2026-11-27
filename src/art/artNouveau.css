@@ -105,6 +105,11 @@
 
 /* ---------- The page ---------- */
 
+/* The subtitle's symbol for this style. */
+:root[data-art="artNouveau"] .subtitle-mark::before {
+  content: "❦";
+}
+
 /* A small-caps title over a gold flourish instead of a straight line. */
 :root[data-art="artNouveau"] h1 {
   font-family: "Cormorant SC", "Cormorant Garamond", Georgia, serif;
@@ -211,7 +216,9 @@
 .an-frame {
   inset: 10px;
   border: 1px solid color-mix(in srgb, var(--gold) 70%, transparent);
-  box-shadow: inset 0 0 0 4px transparent, inset 0 0 0 5px color-mix(in srgb, var(--gold) 40%, transparent);
+  box-shadow:
+    inset 0 0 0 4px transparent,
+    inset 0 0 0 5px color-mix(in srgb, var(--gold) 40%, transparent);
 }
 
 .an-corner {
@@ -284,7 +291,6 @@
   stroke-width: 0.6;
 }
 
-
 /*
  * An arched stained-glass window behind the tasks, as Art Nouveau posters frame their center: a triple gold outline,
  * mosaic bands down its inner sides, and a leaded-glass lattice of diamond panes tinted sage and rose.
@@ -297,7 +303,9 @@
   transform: translateX(-50%);
   border: 1px solid var(--gold);
   border-radius: 330px 330px 10px 10px / 170px 170px 10px 10px;
-  box-shadow: inset 0 0 0 4px transparent, inset 0 0 0 4.7px color-mix(in srgb, var(--gold) 55%, transparent);
+  box-shadow:
+    inset 0 0 0 4px transparent,
+    inset 0 0 0 4.7px color-mix(in srgb, var(--gold) 55%, transparent);
   padding: 8px;
 }
 
@@ -317,7 +325,8 @@
   top: 168px;
   bottom: 6px;
   width: 7px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='30'%3E%3Crect x='0.5' y='1' width='7' height='8' fill='%23b08d4a'/%3E%3Crect x='0.5' y='11' width='7' height='8' fill='%234f7a7a'/%3E%3Crect x='0.5' y='21' width='7' height='8' fill='%23c99aab'/%3E%3C/svg%3E") repeat-y;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='30'%3E%3Crect x='0.5' y='1' width='7' height='8' fill='%23b08d4a'/%3E%3Crect x='0.5' y='11' width='7' height='8' fill='%234f7a7a'/%3E%3Crect x='0.5' y='21' width='7' height='8' fill='%23c99aab'/%3E%3C/svg%3E")
+    repeat-y;
   opacity: 0.8;
 }
 
@@ -335,7 +344,8 @@
   bottom: 18px;
   width: 8px;
   opacity: 0.75;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='30'%3E%3Crect x='0.5' y='1' width='7' height='8' fill='%23b08d4a'/%3E%3Crect x='0.5' y='11' width='7' height='8' fill='%234f7a7a'/%3E%3Crect x='0.5' y='21' width='7' height='8' fill='%23c99aab'/%3E%3C/svg%3E") repeat-y;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='30'%3E%3Crect x='0.5' y='1' width='7' height='8' fill='%23b08d4a'/%3E%3Crect x='0.5' y='11' width='7' height='8' fill='%234f7a7a'/%3E%3Crect x='0.5' y='21' width='7' height='8' fill='%23c99aab'/%3E%3C/svg%3E")
+    repeat-y;
 }
 
 .an-mosaic-strip-left {
@@ -345,7 +355,6 @@
 .an-mosaic-strip-right {
   right: 22px;
 }
-
 
 /* Vines climb the full height of both edges; the right one is the left one mirrored. */
 .an-vine {

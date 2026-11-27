@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import artDecoCss from "./art/artDeco.css?raw";
 import artNouveauCss from "./art/artNouveau.css?raw";
 import cubismCss from "./art/cubism.css?raw";
 import popArtCss from "./art/popArt.css?raw";
@@ -43,6 +44,7 @@ describe("theme colors", () => {
     ["Art Nouveau", artNouveauCss],
     ["Pop art", popArtCss],
     ["Cubism", cubismCss],
+    ["Art Deco", artDecoCss],
   ])("gives %s readable text, timer and message colors by day and by night", (_, css) => {
     const palettes = themeBlocks(css).filter((block) => block["--card"] !== undefined);
     expect(palettes).toHaveLength(2);
@@ -52,5 +54,17 @@ describe("theme colors", () => {
         expect(contrast(block[name], block["--card"]), name).toBeGreaterThanOrEqual(3);
       }
     }
+  });
+
+  it.each([
+    ["surrealism", surrealismCss],
+    ["artNouveau", artNouveauCss],
+    ["popArt", popArtCss],
+    ["cubism", cubismCss],
+    ["artDeco", artDecoCss],
+  ])("gives %s its own symbol in the subtitle instead of the default heart", (style, css) => {
+    const rule = css.match(new RegExp(`data-art="${style}"\\] \\.subtitle-mark::before \\{\\s*content: "(.+?)"`));
+    expect(rule?.[1]).toBeDefined();
+    expect(rule?.[1]).not.toBe("♡");
   });
 });

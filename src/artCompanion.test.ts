@@ -34,6 +34,8 @@ describe("art style companions", () => {
     expect(button.getAttribute("aria-label")).toContain("bubble");
     renderArtCompanion("cubism", true);
     expect(button.getAttribute("aria-label")).toContain("guitar");
+    renderArtCompanion("artDeco", true);
+    expect(button.getAttribute("aria-label")).toContain("lamp");
     renderArtCompanion("classic", true);
     expect(button.hidden).toBe(true);
   });

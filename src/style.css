@@ -82,6 +82,11 @@ h2 {
   color: var(--muted);
 }
 
+/* The little symbol in the subtitle: a heart by default, and each art style picks one of its own. */
+.subtitle-mark::before {
+  content: "♡";
+}
+
 .keyboard-hint {
   display: none;
   margin: -20px 0 28px;
@@ -144,7 +149,9 @@ button {
   border: 1px solid transparent;
   border-radius: 0;
   cursor: pointer;
-  transition: transform 0.1s, background-color 0.2s;
+  transition:
+    transform 0.1s,
+    background-color 0.2s;
 }
 
 button:focus-visible {
@@ -640,7 +647,9 @@ button.task-name {
   width: min(100%, 520px);
   margin: 0 auto 12px;
   font-size: clamp(1.3rem, 4.5vw, 1.8rem);
-  text-shadow: 0 0 12px var(--bg), 0 0 4px var(--bg);
+  text-shadow:
+    0 0 12px var(--bg),
+    0 0 4px var(--bg);
 }
 
 /* In the task list, it sits in the running task's box, under the timer. */
@@ -651,7 +660,9 @@ button.task-name {
 .task-milestone .milestone {
   margin: 6px 0 2px;
   font-size: 1.25rem;
-  text-shadow: 0 0 10px var(--card), 0 0 3px var(--card);
+  text-shadow:
+    0 0 10px var(--card),
+    0 0 3px var(--card);
 }
 
 .milestone-word {
@@ -1315,12 +1326,7 @@ button.task-name {
 .forest-mist {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    color-mix(in srgb, var(--bg) 75%, transparent) 28% 72%,
-    transparent
-  );
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--bg) 75%, transparent) 28% 72%, transparent);
 }
 
 .bamboo .stalk {
