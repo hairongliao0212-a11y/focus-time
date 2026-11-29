@@ -511,7 +511,16 @@ function celebrate(message: string): void {
     origin: { y: 0.7 },
     colors: confettiColors(),
   });
-  celebrationText.textContent = message;
+  // Numbers (the task's time) get their own span, so a style can set them apart, as Ink wash does.
+  celebrationText.replaceChildren(
+    ...message.split(/(\d[\d:]*)/).map((part, index) => {
+      if (index % 2 === 0) return part;
+      const numeral = document.createElement("span");
+      numeral.className = "numeral";
+      numeral.textContent = part;
+      return numeral;
+    }),
+  );
   celebration.hidden = false;
   window.clearTimeout(hideCelebrationTimer);
   hideCelebrationTimer = window.setTimeout(() => (celebration.hidden = true), 3500);

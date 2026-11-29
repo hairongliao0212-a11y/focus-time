@@ -39,6 +39,8 @@ export function placeMilestone(taskId: string, slot: HTMLElement): void {
 function colorfulWord(word: string, index: number, color: string): HTMLSpanElement {
   const piece = document.createElement("span");
   piece.className = "milestone-word";
+  // Words with numbers in them can be set apart by a style, as Ink wash does, since its brush hand blurs digits.
+  if (/\d/.test(word)) piece.classList.add("numeral");
   piece.style.setProperty("--i", index.toString());
   piece.style.setProperty("--dx", `${Math.round((Math.random() - 0.5) * 220)}px`);
   piece.style.setProperty("--dy", `${Math.round(160 + Math.random() * 260)}px`);
@@ -64,7 +66,9 @@ export function celebrateMilestone(words: string[], colors: string[], place: Mil
   message.className = "milestone";
   // Each word takes the next color, starting from a random one, so neighbours differ and each message looks fresh.
   const start = Math.floor(Math.random() * colors.length);
-  words.forEach((word, index) => message.append(colorfulWord(word, index, colors[(start + index) % colors.length]), " "));
+  words.forEach((word, index) =>
+    message.append(colorfulWord(word, index, colors[(start + index) % colors.length]), " "),
+  );
   place.slot.append(message);
   current = { message, taskId: place.taskId };
 

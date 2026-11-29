@@ -36,6 +36,10 @@
   --ink-painting-filter: saturate(0.9);
   --ink-grain-opacity: 0.35;
   --ink-seal: #a8382b;
+  --ink-silk: #e6dcc4;
+  --ink-silk-line: #8a7a5a;
+  --ink-brocade: #8a6b3a;
+  --ink-brocade-fold: #5e4a2a;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -70,6 +74,10 @@
     --ink-painting-filter: brightness(0.55) saturate(0.85);
     --ink-grain-opacity: 0.2;
     --ink-seal: #e08a6e;
+    --ink-silk: #2b2a26;
+    --ink-silk-line: #6b6250;
+    --ink-brocade: #5a4626;
+    --ink-brocade-fold: #3a2c18;
   }
 }
 
@@ -83,6 +91,78 @@
 /* Its symbol for the all-caught-up message. */
 :root[data-art="inkWash"] .done-mark::before {
   content: "◯";
+}
+
+/*
+ * One hand throughout: every word is written in the brush, drawn finer by a thin outline in the color behind it, which
+ * pares each stroke down. The page title alone keeps the brush at full weight. Numbers stay in a fine serif, since a
+ * brush 4 reads like a 9. The modern spaced capitals of buttons and labels give way to ordinary letters.
+ */
+:root[data-art="inkWash"] {
+  --font-serif: "Ma Shan Zheng", "Cormorant Garamond", cursive;
+  --font-sans: "Ma Shan Zheng", "Cormorant Garamond", cursive;
+}
+
+:root[data-art="inkWash"] body {
+  -webkit-text-stroke: 0.025em var(--card);
+  /* The brush hand's letters are narrow and paring them leaves no more room between them, so they are given some. */
+  letter-spacing: 0.06em;
+  word-spacing: 0.12em;
+}
+
+:root[data-art="inkWash"] :is(button, #trash-section summary, .group-picker, h2, .subtitle) {
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: none;
+}
+
+:root[data-art="inkWash"] :is(button:not(.task-name), #trash-section summary, .group-picker) {
+  font-size: 1.1rem;
+}
+
+/* Form fields don't inherit letter spacing, so they get the same room as everything else. */
+:root[data-art="inkWash"] :is(input, select, textarea) {
+  letter-spacing: 0.06em;
+  word-spacing: 0.12em;
+}
+
+/* On a dark button the outline takes the button's color, so it still pares the letters instead of adding to them. */
+:root[data-art="inkWash"] .primary {
+  -webkit-text-stroke-color: var(--accent);
+}
+
+/* The title keeps the brush at full weight. */
+:root[data-art="inkWash"] h1 {
+  -webkit-text-stroke: 0;
+}
+
+/* Numbers in a fine serif: the timers, and the numbers in the celebration card and 25-minute message. */
+:root[data-art="inkWash"] :is(.task-time, .focus-time, .numeral) {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  -webkit-text-stroke: 0;
+}
+
+:root[data-art="inkWash"] .task-name {
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+
+:root[data-art="inkWash"] .focus-name {
+  font-weight: 400;
+}
+
+:root[data-art="inkWash"] .subtitle {
+  font-size: 1.3rem;
+}
+
+:root[data-art="inkWash"] h2 {
+  font-size: 1.25rem;
+}
+
+:root[data-art="inkWash"] .keyboard-hint {
+  font-size: 1rem;
+  letter-spacing: 0.06em;
 }
 
 /* The title in a brush hand, with a small cinnabar seal pressed beside it. */
@@ -225,17 +305,71 @@
   opacity: 1;
 }
 
-/* A veil of rice paper gathers in the middle, behind the tasks, and fades out toward the sides. */
+/*
+ * A veil of rice paper gathers in the middle, behind the tasks. Its edges are mist rather than a straight line: the
+ * fade eases in and out, and soft cloud-shaped puffs at different heights on each side break the edge up, the way ink
+ * paintings let mist divide one part of a scene from another.
+ */
 .ink-veil {
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(
-    to right,
-    var(--ink-veil-edge) calc(50% - 440px),
-    var(--ink-veil) calc(50% - 300px),
-    var(--ink-veil) calc(50% + 300px),
-    var(--ink-veil-edge) calc(50% + 440px)
-  );
+  background:
+    radial-gradient(
+      ellipse 143px 82px at calc(50% - 380px) 8%,
+      color-mix(in srgb, var(--ink-veil) 60%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 163px 102px at calc(50% - 430px) 31%,
+      color-mix(in srgb, var(--ink-veil) 60%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 136px 85px at calc(50% - 365px) 53%,
+      color-mix(in srgb, var(--ink-veil) 60%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 170px 92px at calc(50% - 420px) 76%,
+      color-mix(in srgb, var(--ink-veil) 60%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 143px 78px at calc(50% - 375px) 96%,
+      color-mix(in srgb, var(--ink-veil) 60%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 156px 92px at calc(50% + 395px) 18%,
+      color-mix(in srgb, var(--ink-veil) 60%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 136px 82px at calc(50% + 360px) 40%,
+      color-mix(in srgb, var(--ink-veil) 60%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 170px 99px at calc(50% + 430px) 63%,
+      color-mix(in srgb, var(--ink-veil) 60%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 146px 85px at calc(50% + 350px) 87%,
+      color-mix(in srgb, var(--ink-veil) 60%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(
+      to right,
+      var(--ink-veil-edge) calc(50% - 470px),
+      color-mix(in srgb, var(--ink-veil) 20%, transparent) calc(50% - 410px),
+      color-mix(in srgb, var(--ink-veil) 70%, transparent) calc(50% - 350px),
+      var(--ink-veil) calc(50% - 300px),
+      var(--ink-veil) calc(50% + 300px),
+      color-mix(in srgb, var(--ink-veil) 70%, transparent) calc(50% + 350px),
+      color-mix(in srgb, var(--ink-veil) 20%, transparent) calc(50% + 410px),
+      var(--ink-veil-edge) calc(50% + 470px)
+    );
 }
 
 /* The fibers of the paper over everything. */
@@ -248,11 +382,119 @@
   opacity: var(--ink-grain-opacity);
 }
 
-/* On a phone the tasks fill the width, so the veil thins out and more of the painting shows around them. */
+/*
+ * The mounting of a hanging scroll around the page: silk borders, wider above and below as on a real scroll, with a
+ * fine dark line where the silk meets the painting.
+ */
+.ink-mount {
+  --top: 56px;
+  --side: 22px;
+  inset: 0;
+  pointer-events: none;
+  border: solid var(--ink-silk);
+  border-width: var(--top) var(--side);
+  box-shadow:
+    inset 0 0 0 1.5px var(--ink-silk-line),
+    inset 0 0 0 5px var(--ink-silk),
+    inset 0 0 0 6px var(--ink-silk-line);
+}
+
+/* The two narrow straps that hang from the top of a scroll, over its upper border. */
+.ink-strap {
+  position: absolute;
+  top: calc(var(--top) * -1);
+  width: 12px;
+  height: calc(var(--top) + 46px);
+  background: var(--ink-silk);
+  border-inline: 1px solid var(--ink-silk-line);
+  box-shadow: 0 2px 4px rgb(31 29 26 / 0.18);
+}
+
+.ink-strap-left {
+  left: 22%;
+}
+
+.ink-strap-right {
+  right: 22%;
+}
+
+/*
+ * Brocade corners in old gold, woven with small auspicious clouds like the golden clouds in the painting, with a silk
+ * sheen (lighter toward the top left, darker toward the bottom right) and a dark fold line along the diagonal edge.
+ */
+.ink-corner {
+  --fold: linear-gradient(
+    var(--fold-side),
+    transparent calc(50% - 1.5px),
+    var(--ink-brocade-fold) calc(50% - 1.5px) 50%,
+    transparent 50%
+  );
+  position: absolute;
+  width: 74px;
+  height: 74px;
+  background:
+    var(--fold),
+    linear-gradient(135deg, rgb(255 255 255 / 0.22), transparent 50%, rgb(0 0 0 / 0.18)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='18'%3E%3Cpath d='M3 12q2-5 6-2q2-5 6 0q4-1 4 3' fill='none' stroke='%23d4b77a' stroke-width='1.2'/%3E%3Ccircle cx='16' cy='4' r='1.2' fill='%23d4b77a'/%3E%3C/svg%3E")
+      0 0 / 22px 18px,
+    var(--ink-brocade);
+}
+
+.ink-corner-tl {
+  --fold-side: to bottom right;
+  top: calc(var(--top) * -1);
+  left: calc(var(--side) * -1);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.ink-corner-tr {
+  --fold-side: to bottom left;
+  top: calc(var(--top) * -1);
+  right: calc(var(--side) * -1);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+.ink-corner-bl {
+  --fold-side: to top right;
+  bottom: calc(var(--top) * -1);
+  left: calc(var(--side) * -1);
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+}
+
+.ink-corner-br {
+  --fold-side: to top left;
+  bottom: calc(var(--top) * -1);
+  right: calc(var(--side) * -1);
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+
+/*
+ * On a phone the tasks fill the width, so the veil thins out evenly over the whole page, with no misty edge (its puffs
+ * would show as paler patches on an even veil), and more of the painting shows around the tasks.
+ */
 @media (max-width: 700px) {
   :root[data-art="inkWash"] {
     --ink-veil: rgb(246 241 229 / 0.5);
     --ink-veil-edge: rgb(246 241 229 / 0.5);
+  }
+
+  .ink-veil {
+    background: var(--ink-veil);
+  }
+
+  /* A slimmer mounting and smaller corners, all behind the tasks; the straps would crowd the title, so they go. */
+  .ink-mount {
+    --top: 16px;
+    --side: 7px;
+  }
+
+  .ink-corner {
+    width: 34px;
+    height: 34px;
+  }
+
+  .ink-strap {
+    display: none;
   }
 }
 

@@ -26,6 +26,12 @@ describe("25-minute celebration", () => {
     expect(layer.querySelector(".milestone.scatter")).not.toBeNull();
   });
 
+  it("marks the words with numbers in them, so a style can set them apart", () => {
+    celebrateMilestone(["45", "minutes", "of", "focus."], ["#000"], { slot: layer });
+    const numerals = [...layer.querySelectorAll(".milestone-word.numeral")].map((word) => word.textContent);
+    expect(numerals).toEqual(["45"]);
+  });
+
   it("disappears completely when cleared, as when Done is tapped", () => {
     celebrateMilestone(["Keep", "going"], ["#000"], { slot: layer });
     clearMilestone();
@@ -33,9 +39,13 @@ describe("25-minute celebration", () => {
   });
 
   it("paints neighbouring words in different colors", () => {
-    celebrateMilestone(["25", "min", "of", "focus", "🌸", "Great", "job!"], ["#111111", "#222222", "#333333", "#444444"], {
-      slot: layer,
-    });
+    celebrateMilestone(
+      ["25", "min", "of", "focus", "🌸", "Great", "job!"],
+      ["#111111", "#222222", "#333333", "#444444"],
+      {
+        slot: layer,
+      },
+    );
     const colors = [...layer.querySelectorAll<HTMLElement>(".milestone-word")].map((word) => word.style.color);
     expect(colors).toHaveLength(7);
     colors.slice(1).forEach((color, index) => expect(color).not.toBe(colors[index]));
