@@ -255,9 +255,20 @@
   width: 84px;
 }
 
-/* A soft shadow under the cut-out, as if she had stepped off the canvas. */
+/*
+ * A thin halo of cream light around her, like the white edge of a paper cut-out, so she stands apart from the
+ * painting behind her, and a soft shadow as if she had stepped off the canvas.
+ */
 #art-companion[data-art="impressionism"] svg {
-  filter: drop-shadow(0 6px 8px rgb(42 47 58 / 0.35));
+  filter: drop-shadow(0 0 1.5px #fbf8f0) drop-shadow(0 0 4px rgb(251 248 240 / 0.75))
+    drop-shadow(0 6px 8px rgb(42 47 58 / 0.3));
+}
+
+/* On a wide screen she stands in the veil of light just left of the tasks, instead of on the crowd at the edge. */
+@media (min-width: 1000px) {
+  #art-companion[data-art="impressionism"] {
+    left: calc(50% - 350px);
+  }
 }
 
 /* Each part turns around its own joint (set on the part itself); the whole girl moves from her feet. */
