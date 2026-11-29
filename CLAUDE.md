@@ -53,6 +53,7 @@ Keep entries short and dated. Do not invent progress or reasons the student did 
 - **Collaboration style:** Explained: Claude writes the code and explains what it is doing and why as it goes.
 - **Standing corrections:**
   - Hairong will say what done looks like before asking for a change.
+  - When Claude knows a fix has a side effect, say so before making it, or go straight to the fix that removes the cause; never leave a known problem for Hairong to discover (2026-11-28, after the ink bird's joints went from white seams to darker bands).
 
 ## Working Together
 
