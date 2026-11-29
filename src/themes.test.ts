@@ -3,6 +3,7 @@ import artDecoCss from "./art/artDeco.css?raw";
 import artNouveauCss from "./art/artNouveau.css?raw";
 import cubismCss from "./art/cubism.css?raw";
 import impressionismCss from "./art/impressionism.css?raw";
+import inkWashCss from "./art/inkWash.css?raw";
 import popArtCss from "./art/popArt.css?raw";
 import surrealismCss from "./art/surrealism.css?raw";
 import themesCss from "./themes.css?raw";
@@ -47,6 +48,7 @@ describe("theme colors", () => {
     ["Cubism", cubismCss],
     ["Art Deco", artDecoCss],
     ["Impressionism", impressionismCss],
+    ["Ink wash", inkWashCss],
   ])("gives %s readable text, timer and message colors by day and by night", (_, css) => {
     const palettes = themeBlocks(css).filter((block) => block["--card"] !== undefined);
     expect(palettes).toHaveLength(2);
@@ -65,9 +67,18 @@ describe("theme colors", () => {
     ["cubism", cubismCss],
     ["artDeco", artDecoCss],
     ["impressionism", impressionismCss],
-  ])("gives %s its own symbol in the subtitle instead of the default heart", (style, css) => {
-    const rule = css.match(new RegExp(`data-art="${style}"\\] \\.subtitle-mark::before \\{\\s*content: "(.+?)"`));
-    expect(rule?.[1]).toBeDefined();
-    expect(rule?.[1]).not.toBe("♡");
-  });
+    ["inkWash", inkWashCss],
+  ])(
+    "gives %s two symbols of its own: one for the subtitle, a different one for the all-caught-up message",
+    (style, css) => {
+      const symbol = (mark: string) =>
+        css.match(new RegExp(`data-art="${style}"\\] \\.${mark}::before \\{\\s*content: "(.+?)"`))?.[1];
+      const [subtitle, done] = [symbol("style-mark"), symbol("done-mark")];
+      expect(subtitle).toBeDefined();
+      expect(done).toBeDefined();
+      expect(subtitle).not.toBe("♡");
+      expect(done).not.toBe("✧");
+      expect(done).not.toBe(subtitle);
+    },
+  );
 });

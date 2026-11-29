@@ -76,9 +76,14 @@
 
 /* ---------- The page ---------- */
 
-/* The subtitle's symbol for this style. */
-:root[data-art="popArt"] .subtitle-mark::before {
+/* This style's little symbol. */
+:root[data-art="popArt"] .style-mark::before {
   content: "★";
+}
+
+/* Its symbol for the all-caught-up message. */
+:root[data-art="popArt"] .done-mark::before {
+  content: "✸";
 }
 
 :root[data-art="popArt"] h1 {

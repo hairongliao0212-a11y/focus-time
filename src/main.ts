@@ -12,9 +12,9 @@ import {
   shouldPauseOnReopen,
 } from "./awayTime";
 import { initCalendar, renderCalendar } from "./calendarView";
-import { isThemeId } from "./appearance";
+import { isArtStyleId, isThemeId } from "./appearance";
 import { closeOnOutsideClick } from "./dialogs";
-import { celebrationEmoji, milestonePhrase, randomEncouragement } from "./encouragement";
+import { type Mood, milestonePhrase, randomEncouragement } from "./encouragement";
 import { initFocusView, isFocusOpen, openFocus, renderFocus } from "./focusView";
 import { initGroupPanel, openGroupPanel, renderGroupPanel } from "./groupPanel";
 import { type TaskGroup, createGroup, deleteGroup, groupColor, loadGroups, saveGroups } from "./groups";
@@ -66,6 +66,7 @@ import "./art/popArt.css";
 import "./art/cubism.css";
 import "./art/artDeco.css";
 import "./art/impressionism.css";
+import "./art/inkWash.css";
 
 let tasks: Task[] = loadTasks();
 let sessions: FocusSession[] = loadSessions();
@@ -86,7 +87,6 @@ const emptyMessage = document.querySelector<HTMLParagraphElement>("#empty-messag
 const focusHint = document.querySelector<HTMLParagraphElement>("#focus-hint")!;
 const celebration = document.querySelector<HTMLDivElement>("#celebration")!;
 const celebrationText = document.querySelector<HTMLParagraphElement>("#celebration-text")!;
-const celebrationEmojiLabel = document.querySelector<HTMLDivElement>("#celebration-emoji")!;
 const trashSection = document.querySelector<HTMLDetailsElement>("#trash-section")!;
 const trashCount = document.querySelector<HTMLSpanElement>("#trash-count")!;
 const trashList = document.querySelector<HTMLUListElement>("#deleted-tasks")!;
@@ -317,8 +317,15 @@ function render(): void {
   completedList.replaceChildren(...completed.map(renderTask));
   emptyMessage.hidden = active.length > 0;
   focusHint.hidden = active.length === 0;
-  emptyMessage.textContent =
-    completed.length > 0 ? "All caught up! 🎉 Add a new task above." : "No tasks yet. Add one above to get started!";
+  if (completed.length > 0) {
+    // The celebration is a little symbol of the style's own, different from the one in the subtitle.
+    const mark = document.createElement("span");
+    mark.className = "done-mark";
+    mark.setAttribute("aria-hidden", "true");
+    emptyMessage.replaceChildren("All caught up! ", mark, " Add a new task above.");
+  } else {
+    emptyMessage.textContent = "No tasks yet. Add one above to get started!";
+  }
   completedSection.hidden = completed.length === 0;
   trashList.replaceChildren(...trash.map(renderDeletedEntry));
   trashCount.textContent = trash.length.toString();
@@ -332,8 +339,10 @@ function render(): void {
 const milestoneMs = milestoneInterval();
 const milestones = new MilestoneTracker(milestoneMs);
 
-function currentTheme() {
-  const theme = document.documentElement.dataset.theme;
+/** The mood celebrations take: the art style's own, or in Classic the color theme's. */
+function currentMood(): Mood {
+  const { art, theme } = document.documentElement.dataset;
+  if (isArtStyleId(art) && art !== "classic") return art;
   return isThemeId(theme) ? theme : "blush";
 }
 
@@ -354,11 +363,11 @@ function tick(): void {
     // Checked even when turned off, so switching it on later doesn't celebrate milestones already passed.
     const reached = milestones.check(task.id, elapsed);
     if (reached !== null && milestonesEnabled()) {
-      const theme = currentTheme();
-      const headline = `${formatFocusLength(reached * milestoneMs)} of focus ${celebrationEmoji(theme)}`;
+      const mood = currentMood();
+      const headline = `${formatFocusLength(reached * milestoneMs)} of focus.`;
       const cardSlot = document.querySelector<HTMLElement>(`[data-milestone-for="${task.id}"]`);
       const place = isFocusOpen() || cardSlot === null ? { slot: focusMilestone } : { slot: cardSlot, taskId: task.id };
-      celebrateMilestone(`${headline} ${milestonePhrase(theme)}`.split(" "), wordColors(), place);
+      celebrateMilestone(`${headline} ${milestonePhrase(mood)}`.split(" "), wordColors(), place);
     }
   }
 }
@@ -368,9 +377,7 @@ function finish(task: Task): void {
   clearMilestone();
   const done = completeTask(task, Date.now());
   update(replaceTask(done));
-  const theme = currentTheme();
-  celebrationEmojiLabel.textContent = celebrationEmoji(theme);
-  celebrate(`${randomEncouragement(theme)}\n${done.name}: ${formatDuration(done.accumulatedMs)}`);
+  celebrate(`${randomEncouragement(currentMood())}\n${done.name}: ${formatDuration(done.accumulatedMs)}`);
 }
 
 let lastDeletedId: string | null = null;

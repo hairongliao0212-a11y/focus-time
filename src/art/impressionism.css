@@ -75,9 +75,14 @@
 
 /* ---------- The page ---------- */
 
-/* The subtitle's symbol for this style. */
-:root[data-art="impressionism"] .subtitle-mark::before {
+/* This style's little symbol. */
+:root[data-art="impressionism"] .style-mark::before {
   content: "✿";
+}
+
+/* Its symbol for the all-caught-up message. */
+:root[data-art="impressionism"] .done-mark::before {
+  content: "✺";
 }
 
 /* The title in a flowing hand, like a painter's signature in the corner of a canvas. */

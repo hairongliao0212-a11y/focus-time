@@ -35,6 +35,12 @@ export const ART_STYLES = [
     swatch: ["#3d5a8a", "#e48fa8", "#f5d68c"],
     font: "Parisienne",
   },
+  {
+    id: "inkWash",
+    name: "Ink wash",
+    swatch: ["#1f1d1a", "#a8382b", "#f4efe3"],
+    font: "Ma+Shan+Zheng",
+  },
 ] as const;
 
 /** Swatch colors are the theme's accent, timer, and soft colors in light mode. */
@@ -90,7 +96,7 @@ export function isThemeId(value: unknown): value is ThemeId {
   return THEMES.some((theme) => theme.id === value);
 }
 
-function isArtStyleId(value: unknown): value is ArtStyleId {
+export function isArtStyleId(value: unknown): value is ArtStyleId {
   return ART_STYLES.some((style) => style.id === value);
 }
 

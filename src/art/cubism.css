@@ -98,9 +98,14 @@
 
 /* ---------- The page ---------- */
 
-/* The subtitle's symbol for this style. */
-:root[data-art="cubism"] .subtitle-mark::before {
+/* This style's little symbol. */
+:root[data-art="cubism"] .style-mark::before {
   content: "◩";
+}
+
+/* Its symbol for the all-caught-up message. */
+:root[data-art="cubism"] .done-mark::before {
+  content: "▲";
 }
 
 /* The title in stencil letters, as Braque stenciled words into his paintings, set off by an ochre plane. */

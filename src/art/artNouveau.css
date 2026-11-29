@@ -105,9 +105,14 @@
 
 /* ---------- The page ---------- */
 
-/* The subtitle's symbol for this style. */
-:root[data-art="artNouveau"] .subtitle-mark::before {
+/* This style's little symbol. */
+:root[data-art="artNouveau"] .style-mark::before {
   content: "❦";
+}
+
+/* Its symbol for the all-caught-up message. */
+:root[data-art="artNouveau"] .done-mark::before {
+  content: "✾";
 }
 
 /* A small-caps title over a gold flourish instead of a straight line. */

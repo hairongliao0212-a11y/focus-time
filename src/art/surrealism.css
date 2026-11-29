@@ -109,9 +109,14 @@
 
 /* ---------- The page ---------- */
 
-/* The subtitle's symbol for this style. */
-:root[data-art="surrealism"] .subtitle-mark::before {
+/* This style's little symbol. */
+:root[data-art="surrealism"] .style-mark::before {
   content: "☾";
+}
+
+/* Its symbol for the all-caught-up message. */
+:root[data-art="surrealism"] .done-mark::before {
+  content: "☀︎";
 }
 
 :root[data-art="surrealism"] h1 {

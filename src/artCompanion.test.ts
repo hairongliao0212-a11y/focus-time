@@ -38,6 +38,8 @@ describe("art style companions", () => {
     expect(button.getAttribute("aria-label")).toContain("lamp");
     renderArtCompanion("impressionism", true);
     expect(button.getAttribute("aria-label")).toContain("girl");
+    renderArtCompanion("inkWash", true);
+    expect(button.getAttribute("aria-label")).toContain("bird");
     renderArtCompanion("classic", true);
     expect(button.hidden).toBe(true);
   });

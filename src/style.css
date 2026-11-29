@@ -82,9 +82,34 @@ h2 {
   color: var(--muted);
 }
 
-/* The little symbol in the subtitle: a heart by default, and each art style picks one of its own. */
-.subtitle-mark::before {
+/* The style's little symbol in the subtitle: a heart by default, and each art style picks its own. */
+.style-mark::before {
   content: "♡";
+}
+
+/* A second symbol, for the all-caught-up message, so it doesn't repeat the subtitle's. */
+.done-mark::before {
+  content: "✧";
+}
+
+/* In Classic each color theme has its own, in its mood. */
+:root:not([data-art])[data-theme="blush"] .done-mark::before {
+  content: "❀";
+}
+:root:not([data-art])[data-theme="sage"] .done-mark::before {
+  content: "❧";
+}
+:root:not([data-art])[data-theme="lavender"] .done-mark::before {
+  content: "❁";
+}
+:root:not([data-art])[data-theme="ocean"] .done-mark::before {
+  content: "≋";
+}
+:root:not([data-art])[data-theme="latte"] .done-mark::before {
+  content: "♨︎";
+}
+:root:not([data-art])[data-theme="ink"] .done-mark::before {
+  content: "✒︎";
 }
 
 .keyboard-hint {

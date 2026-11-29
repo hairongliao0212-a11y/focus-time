@@ -1,9 +1,17 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from "vitest";
-import { DECORATIONS, THEMES, defaultAppearance, loadAppearance, parseAppearance, saveAppearance } from "./appearance";
+import {
+  ART_STYLES,
+  DECORATIONS,
+  THEMES,
+  defaultAppearance,
+  loadAppearance,
+  parseAppearance,
+  saveAppearance,
+} from "./appearance";
 import { DEFAULT_LOOK } from "./companionLook";
 import { decorationMarkup } from "./decorations";
-import { celebrationEmoji, milestonePhrase, randomEncouragement } from "./encouragement";
+import { milestonePhrase, randomEncouragement } from "./encouragement";
 import { MilestoneTracker, formatFocusLength } from "./milestones";
 
 describe("appearance settings", () => {
@@ -28,7 +36,14 @@ describe("appearance settings", () => {
       calm: true,
       milestones: false,
       companion: false,
-      look: { hairColor: "auburn", hairStyle: "ponytail", hairLength: "short", skin: "deep", outfit: "mint", outfitStyle: "skirt" },
+      look: {
+        hairColor: "auburn",
+        hairStyle: "ponytail",
+        hairLength: "short",
+        skin: "deep",
+        outfit: "mint",
+        outfitStyle: "skirt",
+      },
     } as const;
     saveAppearance(chosen, localStorage);
     expect(loadAppearance(defaultAppearance(false), localStorage)).toEqual(chosen);
@@ -38,7 +53,10 @@ describe("appearance settings", () => {
     const fallback = defaultAppearance(false);
     expect(parseAppearance(undefined, fallback)).toEqual(fallback);
     expect(
-      parseAppearance({ artStyle: "graffiti", theme: "neon", decoration: "snow", calm: "yes", milestones: 3 }, fallback),
+      parseAppearance(
+        { artStyle: "graffiti", theme: "neon", decoration: "snow", calm: "yes", milestones: 3 },
+        fallback,
+      ),
     ).toEqual({
       artStyle: "classic",
       theme: "blush",
@@ -64,18 +82,35 @@ describe("edge decorations", () => {
 });
 
 describe("celebrations", () => {
-  it("gives every theme its own emoji and a varied set of messages", () => {
-    const emojis = THEMES.map(({ id }) => celebrationEmoji(id));
-    expect(new Set(emojis).size).toBe(THEMES.length);
+  it("gives every theme a varied set of messages, with no emoji in any of them", () => {
     for (const { id } of THEMES) {
-      const messages = new Set([0, 0.2, 0.4, 0.6, 0.8, 0.99].map((value) => randomEncouragement(id, () => value)));
+      const picks = [0, 0.2, 0.4, 0.6, 0.8, 0.99];
+      const messages = new Set(picks.map((value) => randomEncouragement(id, () => value)));
       expect(messages.size).toBe(6);
+      for (const message of [...messages, ...picks.map((value) => milestonePhrase(id, () => value))]) {
+        expect(message).not.toMatch(/\p{Extended_Pictographic}/u);
+      }
+    }
+  });
+
+  it("gives every art style its own messages, not borrowed from a theme or another style, and no emoji", () => {
+    const picks = [0, 0.2, 0.4, 0.6, 0.8, 0.99];
+    const moods = [...THEMES.map(({ id }) => id), ...ART_STYLES.flatMap(({ id }) => (id === "classic" ? [] : [id]))];
+    const owner = new Map<string, string>();
+    for (const mood of moods) {
+      const messages = new Set(picks.map((value) => randomEncouragement(mood, () => value)));
+      expect(messages.size, mood).toBe(6);
+      for (const message of [...messages, ...picks.map((value) => milestonePhrase(mood, () => value))]) {
+        expect(message).not.toMatch(/\p{Extended_Pictographic}/u);
+        expect(owner.get(message) ?? mood, message).toBe(mood);
+        owner.set(message, mood);
+      }
     }
   });
 
   it("never mixes another theme's messages in", () => {
-    expect(randomEncouragement("ocean", () => 0)).toBe("Another wave conquered! 🐚");
-    expect(randomEncouragement("latte", () => 0.99)).toBe("One more done, perfectly roasted. 🫘");
+    expect(randomEncouragement("ocean", () => 0)).toBe("Another wave conquered!");
+    expect(randomEncouragement("latte", () => 0.99)).toBe("One more done, perfectly roasted.");
   });
 });
 
