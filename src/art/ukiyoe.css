@@ -217,56 +217,107 @@
 
 /* ---------- Celebrations ---------- */
 
-/* The task-done card: a sheet of washi with an ink border and a vermilion shadow, like the title's cartouche. */
+/*
+ * The task-done card and the 25-minute message are printed matter, not plastic: the print's own washi for paper and
+ * the double ink frame of its title cartouche around it, with only the faint shadow of a sheet lifted off a page.
+ */
 :root[data-art="ukiyoe"] #celebration {
-  background: rgb(28 42 58 / 0.28);
+  background: rgb(28 42 58 / 0.22);
 }
 
 :root[data-art="ukiyoe"] .celebration-card {
-  padding: 26px 30px 24px;
-  border: 1.5px solid var(--text);
+  padding: 22px 28px 20px;
+  background: url("/art/ukiyoe/washi.jpg") center / cover;
+  border: 14px solid transparent;
+  border-image: url("/art/ukiyoe/cartouche.png") 20 / 14px stretch;
   border-radius: 0;
-  box-shadow: 7px 7px 0 var(--timer);
+  box-shadow: none;
+  filter: drop-shadow(0 3px 8px rgb(28 42 58 / 0.25));
 }
 
 :root[data-art="ukiyoe"] .celebration-star {
-  font-size: 2.4rem;
+  font-size: 2.2rem;
   color: var(--timer);
-  animation: uk-bob 1.6s ease-in-out infinite alternate;
+  animation: uk-sway 2.4s ease-in-out infinite alternate;
 }
 
 :root[data-art="ukiyoe"] #celebration-text {
   font-weight: 800;
-  font-size: 1.35rem;
+  font-size: 1.3rem;
+  color: #1c2a3a;
 }
 
-/* The 25-minute message on a slip of washi, like the small labels printed on a woodblock print. */
+/* The 25-minute message on a slip of the same washi in the same frame, like a small label printed on the block. */
 :root[data-art="ukiyoe"] .milestone {
   width: fit-content;
   margin-inline: auto;
-  padding: 4px 14px;
+  padding: 3px 14px 4px;
   font-weight: 600;
-  background: var(--card);
-  border: 1px solid var(--text);
-  box-shadow: 3px 3px 0 rgb(28 42 58 / 0.18);
+  background: url("/art/ukiyoe/washi.jpg") center / cover;
+  border: 9px solid transparent;
+  border-image: url("/art/ukiyoe/cartouche.png") 20 / 9px stretch;
+  text-shadow: none;
 }
 
-/* Once the words scatter, the slip itself fades away. */
+/*
+ * The words are printed in Prussian blue graded from deep to pale, as Hokusai graded his skies (bokashi), and the
+ * number in vermilion, the color of a print's seal, in place of the rainbow of word colors other styles use.
+ */
+:root[data-art="ukiyoe"] .milestone-word {
+  background: linear-gradient(#14305a 30%, #5b86b0);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+:root[data-art="ukiyoe"] .milestone-word.numeral {
+  background: none;
+  -webkit-text-fill-color: #b5402a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-art="ukiyoe"] .milestone-word {
+    background: linear-gradient(#9fc4e8 30%, #f0e6d2);
+    background-clip: text;
+  }
+
+  :root[data-art="ukiyoe"] .milestone-word.numeral {
+    -webkit-text-fill-color: #f08a6e;
+  }
+}
+
+/* Once the words scatter, the slip fades with them. */
 :root[data-art="ukiyoe"] .milestone.scatter {
-  animation: uk-slip-out 1.2s ease forwards;
+  /* As long as the words take to fall, so the slip and its words go together. */
+  animation: uk-slip-out 2.5s ease forwards;
 }
 
-@keyframes uk-bob {
+/* By night the bright paper would glare, so the card and slip turn to dark paper with a fine pale frame instead. */
+@media (prefers-color-scheme: dark) {
+  :root[data-art="ukiyoe"] :is(.celebration-card, .milestone) {
+    background: var(--card);
+    border: 1px solid var(--muted);
+    border-image: none;
+    outline: 1px solid var(--muted);
+    outline-offset: -5px;
+  }
+
+  :root[data-art="ukiyoe"] #celebration-text {
+    color: var(--text);
+  }
+}
+
+@keyframes uk-sway {
+  from {
+    transform: rotate(-6deg);
+  }
   to {
-    transform: translateY(-4px) rotate(8deg);
+    transform: rotate(6deg);
   }
 }
 
 @keyframes uk-slip-out {
   to {
-    background: transparent;
-    border-color: transparent;
-    box-shadow: none;
+    opacity: 0;
   }
 }
 
@@ -285,8 +336,6 @@
 .uk-print {
   inset: 0;
   margin: 0;
-  /* The scenery ignores the mouse, but the print takes it so its credit can appear on hover. */
-  pointer-events: auto;
 }
 
 .uk-print img {
@@ -296,23 +345,6 @@
   object-fit: cover;
   object-position: 40% 50%;
   filter: var(--uk-print-filter);
-}
-
-/* The credit shows quietly only while the mouse rests on the print. */
-.uk-print figcaption {
-  position: absolute;
-  right: 16px;
-  bottom: 14px;
-  padding: 2px 10px;
-  font-size: 0.78rem;
-  color: var(--muted);
-  background: var(--card);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.uk-print:hover figcaption {
-  opacity: 1;
 }
 
 /* Kuniyoshi's cats in a staggered pattern over the whole print, like the dots of a pop art print. */

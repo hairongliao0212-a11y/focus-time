@@ -2,9 +2,13 @@ import confetti from "canvas-confetti";
 import { celebrateInStyle } from "./confettiStyles";
 import type { Mood } from "./encouragement";
 
-/** How long the words stay readable before they start to scatter, and how long the whole effect lasts. */
-const HOLD_MS = 10_000;
-const TOTAL_MS = HOLD_MS + 2_400;
+/**
+ * When the words start to scatter: the message's space opens for 0.6 seconds, then the words stay readable for 10,
+ * and the whole effect lasts until they have fallen.
+ */
+const HOLD_MS = 10_600;
+/** The words take 2 seconds to fall, the last a little after the first; the space closes once all are gone. */
+const TOTAL_MS = HOLD_MS + 2_500;
 
 /**
  * Where the message shows: a slot in the running task's box in the task list (with the task's id, so it can follow
@@ -24,6 +28,78 @@ function removeMessage(): void {
   timers = [];
   current?.message.remove();
   current = null;
+}
+
+/**
+ * The message's box as it stands, and as nothing: no height, padding, border or margin, and in a task's box pulled up
+ * over the gap above its row too (that gap comes and goes with the message). Moving between the two opens or closes
+ * the message's space smoothly, so the box around it never jumps.
+ */
+function boxFrames(message: HTMLElement): { full: Keyframe; none: Keyframe } {
+  const style = getComputedStyle(message);
+  const box = message.closest(".task");
+  const gap = box === null ? 0 : parseFloat(getComputedStyle(box).rowGap) || 0;
+  return {
+    full: {
+      // Every element sizes its border box, so this height already holds the padding and border.
+      height: `${message.offsetHeight}px`,
+      marginTop: style.marginTop,
+      marginBottom: style.marginBottom,
+      paddingTop: style.paddingTop,
+      paddingBottom: style.paddingBottom,
+      borderTopWidth: style.borderTopWidth,
+      borderBottomWidth: style.borderBottomWidth,
+      opacity: style.opacity,
+    },
+    none: {
+      height: "0px",
+      marginTop: `${-gap}px`,
+      marginBottom: "0px",
+      paddingTop: "0px",
+      paddingBottom: "0px",
+      borderTopWidth: "0px",
+      borderBottomWidth: "0px",
+      opacity: 0,
+    },
+  };
+}
+
+/** How long the message's space takes to open before its words start to appear. */
+const OPEN_MS = 600;
+
+/** Opens the message's space smoothly, its frame fading in, before the words appear one by one. */
+function growIn(message: HTMLElement): void {
+  message.style.setProperty("--enter", `${OPEN_MS}ms`);
+  if (typeof message.animate !== "function") return;
+  const { full, none } = boxFrames(message);
+  message.style.overflow = "hidden";
+  message.animate([none, { ...full, opacity: 1 }], { duration: OPEN_MS, easing: "ease-in-out" }).finished.then(
+    () => message.style.removeProperty("overflow"),
+    () => undefined,
+  );
+}
+
+/**
+ * Once its words have fallen, the message fades out while the space it took closes up smoothly, so the task's box
+ * shrinks back gently instead of jumping. It closes from however faded it already is (a style may have faded its
+ * frame with the words), never flashing back. Where the browser can't animate (as in tests), it simply goes.
+ */
+function fadeAway(): void {
+  const leaving = current?.message;
+  for (const timer of timers) window.clearTimeout(timer);
+  timers = [];
+  current = null;
+  if (leaving === undefined) return;
+  if (typeof leaving.animate !== "function") {
+    leaving.remove();
+    return;
+  }
+  const { full, none } = boxFrames(leaving);
+  leaving.style.overflow = "hidden";
+  leaving.animate([full, none], { duration: 700, easing: "ease-in-out", fill: "forwards" }).finished.then(
+    () => leaving.remove(),
+    () => leaving.remove(),
+  );
 }
 
 /** Removes the message and its confetti at once, so nothing is left falling over the next celebration. */
@@ -78,12 +154,13 @@ export function celebrateMilestone(
   );
   place.slot.append(message);
   current = { message, taskId: place.taskId };
+  growIn(message);
 
   celebrateInStyle(mood, false, confettiOrigin(place.slot), colors);
 
   timers = [
     window.setTimeout(() => message.classList.add("scatter"), HOLD_MS),
     // Once the words have fallen apart, only the message goes; confetti still in the air finishes falling.
-    window.setTimeout(removeMessage, TOTAL_MS),
+    window.setTimeout(fadeAway, TOTAL_MS),
   ];
 }

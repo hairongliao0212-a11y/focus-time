@@ -10,7 +10,6 @@ export function ukiyoeScene(): string {
   return `<div class="uk-scene">
     <figure class="uk-print">
       <img src="${import.meta.env.BASE_URL}art/hokusai-great-wave.jpg" alt="" />
-      <figcaption>Katsushika Hokusai, The Great Wave off Kanagawa, about 1831; cats by Utagawa Kuniyoshi</figcaption>
     </figure>
     <div class="uk-cats"></div>
   </div>`;

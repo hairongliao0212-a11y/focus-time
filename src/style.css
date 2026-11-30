@@ -693,7 +693,8 @@ button.task-name {
 .milestone-word {
   display: inline-block;
   animation: milestone-in 0.5s ease-out both;
-  animation-delay: calc(var(--i) * 70ms);
+  /* The words wait for the message's space to open (--enter), then appear one after another. */
+  animation-delay: calc(var(--enter, 0ms) + var(--i) * 70ms);
 }
 
 .milestone.scatter .milestone-word {
