@@ -171,6 +171,44 @@
   border-bottom: 3px solid var(--pop-ink);
 }
 
+/* ---------- Celebrations ---------- */
+
+/* The task-done card: a comic panel with a heavy outline and a hard shadow, shouting in comic lettering. */
+:root[data-art="popArt"] .celebration-card {
+  border: 3px solid var(--pop-ink);
+  border-radius: 0;
+  box-shadow: 7px 7px 0 var(--pop-ink);
+}
+
+:root[data-art="popArt"] .celebration-star {
+  color: var(--pop-red);
+  font-size: 2.6rem;
+}
+
+:root[data-art="popArt"] #celebration-text {
+  font-family: "Bangers", "Impact", sans-serif;
+  font-weight: 400;
+  font-size: 1.7rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* The 25-minute message in a speech bubble. */
+:root[data-art="popArt"] .milestone {
+  width: fit-content;
+  margin-inline: auto;
+  padding: 4px 14px;
+  font-family: "Bangers", "Impact", sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-shadow: none;
+  /* The card's color, so its words stay readable by night too. */
+  background: var(--card);
+  border: 2.5px solid var(--pop-ink);
+  border-radius: 18px;
+}
+
 /* ---------- The scenery ---------- */
 
 .pop-scene,

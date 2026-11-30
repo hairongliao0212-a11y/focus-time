@@ -740,6 +740,21 @@ button.task-name {
   animation: pop-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
+/* Classic's card: square, ruled twice in fine gold like the couture task cards, its words in the serif. */
+:root:not([data-art]) .celebration-card {
+  border: 1px solid var(--gold);
+  outline: 1px solid var(--gold);
+  outline-offset: 4px;
+  border-radius: 0;
+}
+
+/* Classic's 25-minute message: a quiet line of italic serif, no box. */
+:root:not([data-art]) .milestone {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+}
+
 .celebration-star {
   font-size: 3rem;
   animation: wiggle 0.8s ease-in-out infinite alternate;

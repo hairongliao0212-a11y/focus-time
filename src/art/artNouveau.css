@@ -201,6 +201,37 @@
   font-weight: 500;
 }
 
+/* ---------- Celebrations ---------- */
+
+/* The task-done card: an arched cream panel in a fine gold frame, like the task panel. */
+:root[data-art="artNouveau"] .celebration-card {
+  border: 1.5px solid var(--gold);
+  outline: 1px solid var(--gold);
+  outline-offset: 4px;
+  border-radius: 999px 999px 6px 6px / 120px 120px 6px 6px;
+  padding: 40px 30px 24px;
+}
+
+:root[data-art="artNouveau"] .celebration-star {
+  color: var(--an-rose, #c99aab);
+  font-size: 2.2rem;
+}
+
+:root[data-art="artNouveau"] :is(#celebration-text, .milestone) {
+  font-family: "Cormorant SC", "Cormorant Garamond", Georgia, serif;
+  letter-spacing: 0.04em;
+}
+
+/* The 25-minute message set between two fine gold rules, like a caption on a Mucha poster. */
+:root[data-art="artNouveau"] .milestone {
+  width: fit-content;
+  margin-inline: auto;
+  padding: 2px 14px;
+  text-align: center;
+  border-block: 1px solid var(--gold);
+  text-shadow: none;
+}
+
 /* ---------- The scenery ---------- */
 
 .an-scene,

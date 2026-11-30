@@ -212,6 +212,44 @@
   border-radius: 0;
 }
 
+/* ---------- Celebrations ---------- */
+
+/* The task-done card: a black plaque in a double gold rule, its words in spaced capitals, by day and by night. */
+:root[data-art="artDeco"] .celebration-card {
+  color: #f3ead6;
+  background: #12151b;
+  border: 1px solid #c9a54c;
+  outline: 1px solid #c9a54c;
+  outline-offset: 5px;
+  border-radius: 0;
+  padding: 30px 32px 26px;
+}
+
+:root[data-art="artDeco"] .celebration-star {
+  color: #e9cf86;
+  font-size: 2rem;
+}
+
+:root[data-art="artDeco"] #celebration-text {
+  font-family: "Poiret One", "Josefin Sans", sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* The 25-minute message in spaced capitals, between two fine gold rules. */
+:root[data-art="artDeco"] .milestone {
+  width: fit-content;
+  margin-inline: auto;
+  padding: 3px 14px;
+  font-family: "Poiret One", "Josefin Sans", sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-shadow: none;
+  border-block: 1px solid var(--gold);
+}
+
 /* ---------- The scenery ---------- */
 
 .deco-scene,

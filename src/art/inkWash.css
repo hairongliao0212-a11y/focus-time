@@ -255,6 +255,41 @@
   border-radius: 2px;
 }
 
+/* ---------- Celebrations ---------- */
+
+/* The task-done card: a sheet of rice paper in a fine border, stamped at its corner with a cinnabar seal. */
+:root[data-art="inkWash"] .celebration-card {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  box-shadow: 0 8px 22px rgb(31 29 26 / 0.16);
+}
+
+:root[data-art="inkWash"] .celebration-card::after {
+  content: "";
+  position: absolute;
+  right: -10px;
+  bottom: -10px;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--ink-seal);
+  border-radius: 3px;
+  background: linear-gradient(var(--ink-seal), var(--ink-seal)) center / 45% 45% no-repeat;
+  rotate: -6deg;
+  opacity: 0.9;
+}
+
+:root[data-art="inkWash"] .celebration-star {
+  color: var(--text);
+  font-size: 2rem;
+}
+
+/* The 25-minute message brushed straight onto the page, with no box, like a line of calligraphy. */
+:root[data-art="inkWash"] .milestone {
+  text-align: center;
+  font-weight: 400;
+}
+
 /* ---------- The scenery ---------- */
 
 .ink-scene,

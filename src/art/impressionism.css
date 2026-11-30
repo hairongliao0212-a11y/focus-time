@@ -162,6 +162,29 @@
   border-radius: 999px;
 }
 
+/* ---------- Celebrations ---------- */
+
+/* The task-done card: soft and rounded, a patch of dappled sunlight in one corner, like the task cards. */
+:root[data-art="impressionism"] .celebration-card {
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: radial-gradient(circle at 85% 15%, var(--imp-dapple), transparent 45%), var(--card);
+  box-shadow: 0 12px 30px rgb(42 47 58 / 0.18);
+}
+
+:root[data-art="impressionism"] .celebration-star {
+  color: var(--gold);
+  font-size: 2.2rem;
+}
+
+/* The 25-minute message in the flowing hand of the title, with no box, like a line written across the canvas. */
+:root[data-art="impressionism"] .milestone {
+  text-align: center;
+  font-family: "Parisienne", "Cormorant Garamond", cursive;
+  font-weight: 400;
+  font-size: 1.6rem;
+}
+
 /* ---------- The scenery ---------- */
 
 .imp-scene,

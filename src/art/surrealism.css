@@ -156,6 +156,32 @@
   letter-spacing: 0.02em;
 }
 
+/* ---------- Celebrations ---------- */
+
+/* The task-done card: arched like a sunlit window, softly shadowed, in the painting's italic serif. */
+:root[data-art="surrealism"] .celebration-card {
+  border: none;
+  border-radius: 46% 46% 10px 10px / 34% 34% 10px 10px;
+  padding: 34px 30px 26px;
+  box-shadow: 0 14px 30px rgb(47 62 85 / 0.22);
+}
+
+:root[data-art="surrealism"] .celebration-star {
+  color: var(--timer);
+  font-size: 2.2rem;
+}
+
+:root[data-art="surrealism"] #celebration-text,
+:root[data-art="surrealism"] .milestone {
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* The 25-minute message floats in italic, with no box, like a thought drifting over the scene. */
+:root[data-art="surrealism"] .milestone {
+  text-align: center;
+}
+
 /* ---------- The scenery ---------- */
 
 .sur-scene,

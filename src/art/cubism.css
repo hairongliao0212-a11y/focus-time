@@ -198,6 +198,39 @@
   box-shadow: 3px 3px 0 var(--cub-umber);
 }
 
+/* ---------- Celebrations ---------- */
+
+/* The task-done card: split into two planes by a slanted edge, outlined in charcoal, like the task cards. */
+:root[data-art="cubism"] .celebration-card {
+  border: 2px solid var(--cub-ink);
+  border-radius: 0;
+  background: linear-gradient(112deg, var(--card) 0 62%, var(--card-facet) 62% 100%);
+  box-shadow: 6px 6px 0 var(--cub-umber);
+}
+
+:root[data-art="cubism"] .celebration-star {
+  color: var(--timer);
+  font-size: 2.2rem;
+}
+
+:root[data-art="cubism"] #celebration-text {
+  font-family: "Stardos Stencil", "Jost", sans-serif;
+  font-weight: 700;
+}
+
+/* The 25-minute message stenciled on a slightly tilted paper label, like the lettering Braque pasted in. */
+:root[data-art="cubism"] .milestone {
+  width: fit-content;
+  margin-inline: auto;
+  padding: 3px 12px;
+  font-family: "Stardos Stencil", "Jost", sans-serif;
+  font-weight: 700;
+  text-shadow: none;
+  background: var(--card-facet);
+  border: 1.5px solid var(--cub-ink);
+  rotate: -1.5deg;
+}
+
 /* ---------- The scenery ---------- */
 
 .cub-scene,
