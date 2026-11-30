@@ -337,13 +337,24 @@ export const DRAGONFLY = {
   markup: `
     <svg viewBox="0 0 170 140" aria-hidden="true">
       <defs>
+        <radialGradient id="df-pad-shade" cx="0.5" cy="0.45" r="0.6">
+          <stop offset="0" class="df-shade-heart"/>
+          <stop offset="1" class="df-shade-rim"/>
+        </radialGradient>
+        <radialGradient id="df-vein-fade-shape">
+          <stop offset="0.65" stop-color="#ffffff"/>
+          <stop offset="1" stop-color="#000000"/>
+        </radialGradient>
+        <mask id="df-vein-fade"><ellipse cx="82" cy="104" rx="64" ry="20" fill="url(#df-vein-fade-shape)"/></mask>
       </defs>
+      <ellipse class="df-pool" cx="82" cy="106" rx="78" ry="21"/>
       <g class="df-water">
         <ellipse cx="82" cy="104" rx="80" ry="22"/>
         <ellipse cx="82" cy="104" rx="68" ry="17"/>
       </g>
-      <path class="df-pad" d="M82 104L148 98C150 112 120 124 82 124C42 124 12 114 14 102C16 90 46 82 82 82C112 82 140 88 146 94Z"/>
-      <path class="df-pad-veins" d="M82 104L30 92M82 104L18 106M82 104L44 121M82 104L84 124M82 104L124 120M82 104L62 83M82 104L104 83"/>
+      <path class="df-pad" d="M82 104Q114 99 148 98C150 112 120 124 82 124C42 124 12 114 14 102C16 90 46 82 82 82C112 82 140 88 146 94Q112 98 82 104Z"/>
+      <path class="df-pad-veins" mask="url(#df-vein-fade)" d="M76 102C64 99 52 95 34 93M75 105C60 106 44 104 24 106M77 108C68 113 58 115 48 119M82 109C83 114 81 117 85 121M87 108C98 112 108 113 120 118M79 100C74 95 70 91 64 86M85 100C90 95 95 91 101 86M88 104C100 106 116 105 136 108"/>
+      <path class="df-pad-edge" d="M20 108C34 118 58 123 82 123C108 123 132 118 144 110"/>
       <g class="df-lily">
         ${withHeart(
           `
