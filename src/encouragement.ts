@@ -235,6 +235,23 @@ const CELEBRATIONS: Record<Mood, Celebration> = {
       "Well done. Breathe, and keep flowing.",
     ],
   },
+  ukiyoe: {
+    messages: [
+      "Another view of Mount Fuji, done.",
+      "You rode that wave to the end.",
+      "Finished, as calm as Fuji.",
+      "One more print pulled from the block.",
+      "Done. Even the cats approve.",
+      "The wave broke, and you held steady.",
+    ],
+    milestones: [
+      "Steady, like Fuji behind the wave.",
+      "Every minute carves the block a little deeper.",
+      "Ride the wave. You're doing great.",
+      "Calm focus, strong current. Keep going.",
+      "The cats are watching you work. Keep it up!",
+    ],
+  },
 };
 
 export function randomEncouragement(mood: Mood, random: () => number = Math.random): string {

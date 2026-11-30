@@ -6,6 +6,7 @@ import { RENOIR_GIRL } from "./art/impressionism";
 import { BADA_BIRD } from "./art/inkWash";
 import { SPEECH_BUBBLE } from "./art/popArt";
 import { MELTING_CLOCK } from "./art/surrealism";
+import { KUNIYOSHI_CAT } from "./art/ukiyoe";
 import { formatShortDuration } from "./calendar";
 
 /** A companion for an art style: its drawing, a label for screen readers, and the ways it can react to a tap. */
@@ -26,6 +27,7 @@ export const ART_COMPANIONS: Record<Exclude<ArtStyleId, "classic">, ArtCompanion
   artDeco: DECO_LAMP,
   impressionism: RENOIR_GIRL,
   inkWash: BADA_BIRD,
+  ukiyoe: KUNIYOSHI_CAT,
 };
 
 /** Long enough for the slowest reaction to finish before the companion settles again. */

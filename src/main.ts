@@ -1,4 +1,4 @@
-import confetti from "canvas-confetti";
+import { celebrateInStyle } from "./confettiStyles";
 import { initAppearance, milestonesEnabled } from "./appearancePanel";
 import { initArtCompanion } from "./artCompanion";
 import { initCompanion } from "./companion";
@@ -67,6 +67,7 @@ import "./art/cubism.css";
 import "./art/artDeco.css";
 import "./art/impressionism.css";
 import "./art/inkWash.css";
+import "./art/ukiyoe.css";
 
 let tasks: Task[] = loadTasks();
 let sessions: FocusSession[] = loadSessions();
@@ -367,7 +368,7 @@ function tick(): void {
       const headline = `${formatFocusLength(reached * milestoneMs)} of focus.`;
       const cardSlot = document.querySelector<HTMLElement>(`[data-milestone-for="${task.id}"]`);
       const place = isFocusOpen() || cardSlot === null ? { slot: focusMilestone } : { slot: cardSlot, taskId: task.id };
-      celebrateMilestone(`${headline} ${milestonePhrase(mood)}`.split(" "), wordColors(), place);
+      celebrateMilestone(`${headline} ${milestonePhrase(mood)}`.split(" "), wordColors(), place, mood);
     }
   }
 }
@@ -505,12 +506,7 @@ function watchTimeAway(): void {
 let hideCelebrationTimer: number | undefined;
 
 function celebrate(message: string): void {
-  void confetti({
-    particleCount: 150,
-    spread: 80,
-    origin: { y: 0.7 },
-    colors: confettiColors(),
-  });
+  celebrateInStyle(currentMood(), true, { x: 0.5, y: 0.7 }, confettiColors());
   // Numbers (the task's time) get their own span, so a style can set them apart, as Ink wash does.
   celebrationText.replaceChildren(
     ...message.split(/(\d[\d:]*)/).map((part, index) => {

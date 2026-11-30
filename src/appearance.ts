@@ -41,6 +41,12 @@ export const ART_STYLES = [
     swatch: ["#1f1d1a", "#a8382b", "#f4efe3"],
     font: "Ma+Shan+Zheng",
   },
+  {
+    id: "ukiyoe",
+    name: "Ukiyo-e",
+    swatch: ["#1f3a5f", "#b5402a", "#efe4cf"],
+    font: "Shippori+Mincho:wght@400;600;800",
+  },
 ] as const;
 
 /** Swatch colors are the theme's accent, timer, and soft colors in light mode. */

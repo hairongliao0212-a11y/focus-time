@@ -6,7 +6,9 @@ import impressionismCss from "./art/impressionism.css?raw";
 import inkWashCss from "./art/inkWash.css?raw";
 import popArtCss from "./art/popArt.css?raw";
 import surrealismCss from "./art/surrealism.css?raw";
+import styleCss from "./style.css?raw";
 import themesCss from "./themes.css?raw";
+import ukiyoeCss from "./art/ukiyoe.css?raw";
 
 /** Each block of color variables in a stylesheet (light and dark), e.g. { "--card": "#ffffff", ... }. */
 function themeBlocks(css: string = themesCss): Record<string, string>[] {
@@ -27,6 +29,25 @@ function contrast(first: string, second: string): number {
   const [lighter, darker] = [luminance(first), luminance(second)].sort((a, b) => b - a);
   return (lighter + 0.05) / (darker + 0.05);
 }
+
+describe("stylesheets", () => {
+  it("never give two animations the same name, since the later one would silently replace the other everywhere", () => {
+    const sheets = [
+      styleCss,
+      themesCss,
+      surrealismCss,
+      artNouveauCss,
+      popArtCss,
+      cubismCss,
+      artDecoCss,
+      impressionismCss,
+      inkWashCss,
+      ukiyoeCss,
+    ];
+    const names = sheets.flatMap((css) => [...css.matchAll(/@keyframes ([\w-]+)/g)].map(([, name]) => name));
+    expect(names.filter((name, index) => names.indexOf(name) !== index)).toEqual([]);
+  });
+});
 
 describe("theme colors", () => {
   it("gives every theme, light and dark, four readable colors for the 25-minute message", () => {
@@ -49,6 +70,7 @@ describe("theme colors", () => {
     ["Art Deco", artDecoCss],
     ["Impressionism", impressionismCss],
     ["Ink wash", inkWashCss],
+    ["Ukiyo-e", ukiyoeCss],
   ])("gives %s readable text, timer and message colors by day and by night", (_, css) => {
     const palettes = themeBlocks(css).filter((block) => block["--card"] !== undefined);
     expect(palettes).toHaveLength(2);
@@ -68,6 +90,7 @@ describe("theme colors", () => {
     ["artDeco", artDecoCss],
     ["impressionism", impressionismCss],
     ["inkWash", inkWashCss],
+    ["ukiyoe", ukiyoeCss],
   ])(
     "gives %s two symbols of its own: one for the subtitle, a different one for the all-caught-up message",
     (style, css) => {

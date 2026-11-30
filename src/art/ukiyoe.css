@@ -1,0 +1,457 @@
+/*
+ * Ukiyo-e: Hokusai's Great Wave under a pattern of Kuniyoshi's cats, filling the page, in the Prussian blue,
+ * vermilion, ink and paper of a woodblock print. By night the print and its cats dim. These colors replace the theme's
+ * while the style is on; --uk-* colors paint the scenery.
+ */
+
+:root[data-art="ukiyoe"] {
+  --font-serif: "Shippori Mincho", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Shippori Mincho", "Cormorant Garamond", Georgia, serif;
+  --bg: #efe4cf;
+  --card: #fbf6ea;
+  --text: #1c2a3a;
+  --muted: #4a5566;
+  --border: #c9b994;
+  --running-bg: #fdf2e6;
+  --running-border: #b5402a;
+  --accent: #1f3a5f;
+  --accent-text: #fbf6ea;
+  --timer: #b5402a;
+  --done: #1c2a3a;
+  --soft: #fbf6ea;
+  --soft-text: #1c2a3a;
+  --deco: #b5402a;
+  --gold: #1f3a5f;
+  --group-0: #b5402a;
+  --group-1: #1f3a5f;
+  --group-2: #3d6b5a;
+  --group-3: #8a6a2a;
+  --group-4: #6a4a7a;
+  --group-5: #1c2a3a;
+  --word-1: #b5402a;
+  --word-2: #1f3a5f;
+  --word-3: #3d6b5a;
+  --word-4: #8a6a2a;
+  --uk-print-filter: none;
+  --uk-cats-opacity: 0.9;
+  --uk-cats-filter: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-art="ukiyoe"] {
+    --bg: #0f1824;
+    --card: #182433;
+    --text: #f0e6d2;
+    --muted: #c2bba8;
+    --border: #34455a;
+    --running-bg: #23222b;
+    --running-border: #f08a6e;
+    --accent: #8fb4d8;
+    --accent-text: #0f1824;
+    --timer: #f08a6e;
+    --done: #8fb4d8;
+    --soft: #182433;
+    --soft-text: #f0e6d2;
+    --deco: #f08a6e;
+    --gold: #8fb4d8;
+    --group-0: #f08a6e;
+    --group-1: #8fb4d8;
+    --group-2: #8fc4ae;
+    --group-3: #d8b06a;
+    --group-4: #c2a8e0;
+    --group-5: #f0e6d2;
+    --word-1: #f08a6e;
+    --word-2: #8fb4d8;
+    --word-3: #8fc4ae;
+    --word-4: #d8b06a;
+    --uk-print-filter: brightness(0.55) saturate(0.9);
+    --uk-cats-opacity: 0.75;
+    --uk-cats-filter: brightness(0.55) saturate(0.9);
+  }
+}
+
+/* ---------- The page ---------- */
+
+/* This style's little symbol: a wave. */
+:root[data-art="ukiyoe"] .style-mark::before {
+  content: "∿";
+}
+
+/* Its symbol for the all-caught-up message. */
+:root[data-art="ukiyoe"] .done-mark::before {
+  content: "✲";
+}
+
+/* The title in a cartouche, like the paper label printed in the corner of a woodblock print. */
+:root[data-art="ukiyoe"] h1 {
+  display: inline-block;
+  padding: 4px 22px 6px;
+  font-family: "Shippori Mincho", "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2.2rem, 9vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: none;
+  color: var(--text);
+  background: var(--card);
+  border: 2px solid var(--text);
+  box-shadow: 4px 4px 0 var(--timer);
+}
+
+:root[data-art="ukiyoe"] .subtitle,
+:root[data-art="ukiyoe"] .keyboard-hint {
+  font-style: normal;
+  color: var(--text);
+}
+
+/*
+ * Words that sit straight on the print are each set on a slip of washi, like the small paper labels printed on
+ * ukiyo-e, so they read clearly over the waves and cats.
+ */
+:root[data-art="ukiyoe"] :is(.subtitle, .keyboard-hint, .task-hint, .empty, .group-picker label, #groups-open) {
+  width: fit-content;
+  margin-inline: auto;
+  padding: 2px 12px;
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+}
+
+/* Section headings get a full-width band of washi, keeping their line beneath. */
+:root[data-art="ukiyoe"] h2 {
+  padding: 4px 10px 6px;
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+}
+
+/* Words that sit on the print rather than on a card get a soft glow of paper behind them. */
+:root[data-art="ukiyoe"] :is(.subtitle, .keyboard-hint, .group-picker, .text-button, .task-hint) {
+  text-shadow:
+    0 0 6px var(--card),
+    0 0 14px var(--card);
+}
+
+/* Buttons and labels in plain letters rather than spaced capitals, to suit the mincho type. */
+:root[data-art="ukiyoe"] :is(button:not(.task-name), h2, #trash-section summary, .group-picker) {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+/* Task boxes like sheets of washi with a fine ink border. */
+:root[data-art="ukiyoe"] .task {
+  border: 1.5px solid var(--text);
+  border-radius: 0;
+  outline: none;
+  box-shadow: 4px 4px 0 rgb(28 42 58 / 0.18);
+}
+
+:root[data-art="ukiyoe"] .task.running {
+  border-color: var(--running-border);
+  box-shadow: 4px 4px 0 var(--running-border);
+}
+
+:root[data-art="ukiyoe"] .task.grouped {
+  box-shadow:
+    inset 5px 0 0 var(--group-color),
+    4px 4px 0 rgb(28 42 58 / 0.18);
+}
+
+:root[data-art="ukiyoe"] .task-name {
+  font-weight: 800;
+}
+
+:root[data-art="ukiyoe"] .task-time {
+  font-weight: 600;
+}
+
+:root[data-art="ukiyoe"] button {
+  border-radius: 0;
+}
+
+:root[data-art="ukiyoe"] .primary {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+:root[data-art="ukiyoe"] #new-task-form input,
+:root[data-art="ukiyoe"] .group-picker select,
+:root[data-art="ukiyoe"] .task-group select {
+  border: 1.5px solid var(--text);
+  border-radius: 0;
+}
+
+/* Back links and the corner icons can sit on the print, so each gets a paper card to stay readable. */
+:root[data-art="ukiyoe"] .back-link,
+:root[data-art="ukiyoe"] .header-actions .icon-button,
+:root[data-art="ukiyoe"] .focus-top .icon-button {
+  padding: 4px 12px;
+  color: var(--text);
+  background: var(--card);
+  border: 1.5px solid var(--text);
+  border-radius: 0;
+}
+
+/*
+ * The focus view stands straight on the print, so its task name, timer and buttons are set on one sheet of washi with
+ * an ink border and a vermilion shadow, like the title's cartouche: the three rows each paint their own part of it.
+ */
+:root[data-art="ukiyoe"] .focus-center > * {
+  justify-self: stretch;
+  box-sizing: border-box;
+  padding-inline: 24px;
+  text-align: center;
+  background: var(--card);
+  border-inline: 1.5px solid var(--text);
+  box-shadow: 6px 0 0 var(--timer);
+}
+
+:root[data-art="ukiyoe"] .focus-above {
+  padding-top: 28px;
+  border-top: 1.5px solid var(--text);
+}
+
+:root[data-art="ukiyoe"] .focus-below {
+  align-self: start;
+  padding-bottom: 28px;
+  border-bottom: 1.5px solid var(--text);
+  box-shadow: 6px 6px 0 var(--timer);
+}
+
+/* ---------- Celebrations ---------- */
+
+/* The task-done card: a sheet of washi with an ink border and a vermilion shadow, like the title's cartouche. */
+:root[data-art="ukiyoe"] #celebration {
+  background: rgb(28 42 58 / 0.28);
+}
+
+:root[data-art="ukiyoe"] .celebration-card {
+  padding: 26px 30px 24px;
+  border: 1.5px solid var(--text);
+  border-radius: 0;
+  box-shadow: 7px 7px 0 var(--timer);
+}
+
+:root[data-art="ukiyoe"] .celebration-star {
+  font-size: 2.4rem;
+  color: var(--timer);
+  animation: uk-bob 1.6s ease-in-out infinite alternate;
+}
+
+:root[data-art="ukiyoe"] #celebration-text {
+  font-weight: 800;
+  font-size: 1.35rem;
+}
+
+/* The 25-minute message on a slip of washi, like the small labels printed on a woodblock print. */
+:root[data-art="ukiyoe"] .milestone {
+  width: fit-content;
+  margin-inline: auto;
+  padding: 4px 14px;
+  font-weight: 600;
+  background: var(--card);
+  border: 1px solid var(--text);
+  box-shadow: 3px 3px 0 rgb(28 42 58 / 0.18);
+}
+
+/* Once the words scatter, the slip itself fades away. */
+:root[data-art="ukiyoe"] .milestone.scatter {
+  animation: uk-slip-out 1.2s ease forwards;
+}
+
+@keyframes uk-bob {
+  to {
+    transform: translateY(-4px) rotate(8deg);
+  }
+}
+
+@keyframes uk-slip-out {
+  to {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+  }
+}
+
+/* ---------- The scenery ---------- */
+
+.uk-scene,
+.uk-scene > * {
+  position: absolute;
+}
+
+.uk-scene {
+  inset: 0;
+  background: var(--bg);
+}
+
+.uk-print {
+  inset: 0;
+  margin: 0;
+  /* The scenery ignores the mouse, but the print takes it so its credit can appear on hover. */
+  pointer-events: auto;
+}
+
+.uk-print img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 40% 50%;
+  filter: var(--uk-print-filter);
+}
+
+/* The credit shows quietly only while the mouse rests on the print. */
+.uk-print figcaption {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  padding: 2px 10px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  background: var(--card);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.uk-print:hover figcaption {
+  opacity: 1;
+}
+
+/* Kuniyoshi's cats in a staggered pattern over the whole print, like the dots of a pop art print. */
+.uk-cats {
+  inset: 0;
+  pointer-events: none;
+  background: url("/art/kuniyoshi-cat-dots.png") 0 0 / 220px 220px repeat;
+  opacity: var(--uk-cats-opacity);
+  /* By night the cats dim with the print, instead of glowing over the dark sea. */
+  filter: var(--uk-cats-filter);
+}
+
+/* On a phone the cats are drawn a little smaller, to suit the smaller screen. */
+@media (max-width: 700px) {
+  .uk-cats {
+    background-size: 160px 160px;
+  }
+
+  /* The mincho type runs wide, so the new-task prompt is set a little smaller to fit the narrow field. */
+  :root[data-art="ukiyoe"] #new-task-form input {
+    font-size: 0.95rem;
+  }
+}
+
+/* ---------- The cat ---------- */
+
+#art-companion[data-art="ukiyoe"] {
+  width: 96px;
+}
+
+/*
+ * The companion is the same kind of cat as those in the pattern, so it is set apart: warmer and brighter, outlined in
+ * indigo like a cut-out laid on the print, with a halo of paper outside that and a soft shadow beneath.
+ */
+#art-companion[data-art="ukiyoe"] svg {
+  filter: saturate(1.4) brightness(1.06) drop-shadow(1.2px 0 0 #1f3a5f) drop-shadow(-1.2px 0 0 #1f3a5f)
+    drop-shadow(0 1.2px 0 #1f3a5f) drop-shadow(0 -1.2px 0 #1f3a5f) drop-shadow(0 0 3px #fbf6ea)
+    drop-shadow(0 5px 6px rgb(28 42 58 / 0.4));
+}
+
+/* On a wide screen it sits up and to the left of the tasks, clear of the bottom edge. */
+@media (min-width: 1000px) {
+  #art-companion[data-art="ukiyoe"] {
+    left: calc(50% - 470px);
+    bottom: 54px;
+  }
+}
+
+.uk-cat,
+.uk-part {
+  transform-box: view-box;
+}
+
+.uk-cat {
+  transform-origin: 170px 550px;
+}
+
+/* Tilt: the cat tilts its head one way, then the other, curious. */
+[data-reaction="tilt"] .uk-head {
+  animation: uk-tilt 1.8s ease-in-out;
+}
+
+/* Wash: it dips its head to lick its chest twice. */
+[data-reaction="wash"] .uk-head {
+  animation: uk-wash 1.6s ease-in-out;
+}
+
+/* Stretch: its body draws up tall and its head lifts with it, then it settles. */
+[data-reaction="stretch"] .uk-body,
+[data-reaction="stretch"] .uk-head {
+  animation: uk-stretch 1.6s ease-in-out;
+}
+
+/* Hop: a spring straight up, the head landing a beat after the body. */
+[data-reaction="hop"] .uk-cat {
+  animation: uk-hop 0.9s cubic-bezier(0.3, 0, 0.3, 1);
+}
+
+[data-reaction="hop"] .uk-head {
+  animation: uk-head-bob 1s ease-out 0.15s;
+}
+
+/* Time: it looks up at you. */
+[data-reaction="time"] .uk-head {
+  animation: uk-look-up 1.8s ease-in-out;
+}
+
+@keyframes uk-tilt {
+  25% {
+    transform: rotate(-12deg);
+  }
+  65% {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes uk-wash {
+  20%,
+  60% {
+    transform: rotate(14deg) translateY(14px);
+  }
+  40%,
+  80% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes uk-stretch {
+  40%,
+  60% {
+    transform: translateY(-14px) scaleY(1.04);
+  }
+}
+
+@keyframes uk-hop {
+  40% {
+    transform: translateY(-90px);
+  }
+  70% {
+    transform: translateY(0) scale(1.03, 0.97);
+  }
+}
+
+@keyframes uk-head-bob {
+  50% {
+    transform: rotate(-4deg) translateY(8px);
+  }
+}
+
+@keyframes uk-look-up {
+  40%,
+  70% {
+    transform: rotate(-8deg) translateY(-6px);
+  }
+}
+
+/* Smaller on a phone, so it covers less of the tasks it sits beside. */
+@media (max-width: 600px) {
+  #art-companion[data-art="ukiyoe"] {
+    width: 60px;
+  }
+}

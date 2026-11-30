@@ -1,4 +1,6 @@
 import confetti from "canvas-confetti";
+import { celebrateInStyle } from "./confettiStyles";
+import type { Mood } from "./encouragement";
 
 /** How long the words stay readable before they start to scatter, and how long the whole effect lasts. */
 const HOLD_MS = 10_000;
@@ -60,7 +62,12 @@ function confettiOrigin(slot: HTMLElement): { x: number; y: number } {
  * Light confetti plus a colorful message whose words appear one by one, hold for a moment, then break apart and
  * fall like confetti. It never takes clicks or focus, so it can't interrupt work.
  */
-export function celebrateMilestone(words: string[], colors: string[], place: MilestonePlace): void {
+export function celebrateMilestone(
+  words: string[],
+  colors: string[],
+  place: MilestonePlace,
+  mood: Mood = "blush",
+): void {
   clearMilestone();
   const message = document.createElement("p");
   message.className = "milestone";
@@ -72,15 +79,7 @@ export function celebrateMilestone(words: string[], colors: string[], place: Mil
   place.slot.append(message);
   current = { message, taskId: place.taskId };
 
-  void confetti({
-    particleCount: 60,
-    spread: 100,
-    startVelocity: 22,
-    gravity: 0.6,
-    scalar: 0.8,
-    origin: confettiOrigin(place.slot),
-    colors,
-  });
+  celebrateInStyle(mood, false, confettiOrigin(place.slot), colors);
 
   timers = [
     window.setTimeout(() => message.classList.add("scatter"), HOLD_MS),

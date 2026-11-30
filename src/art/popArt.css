@@ -524,7 +524,7 @@
 }
 
 [data-reaction="pop"] .pop-bubble {
-  animation: pop-in 0.6s cubic-bezier(0.2, 1.6, 0.4, 1);
+  animation: pop-bubble-in 0.6s cubic-bezier(0.2, 1.6, 0.4, 1);
 }
 
 [data-reaction="shake"] .pop-bubble {
@@ -545,7 +545,7 @@
   animation: pop-lines 0.5s ease-out;
 }
 
-@keyframes pop-in {
+@keyframes pop-bubble-in {
   0% {
     transform: scale(0.3) rotate(-18deg);
   }
