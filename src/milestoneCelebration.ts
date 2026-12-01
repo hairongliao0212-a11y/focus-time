@@ -147,6 +147,8 @@ export function celebrateMilestone(
   clearMilestone();
   const message = document.createElement("p");
   message.className = "milestone";
+  // How many words there are, so a style can grade a color across the whole message, word by word.
+  message.style.setProperty("--n", words.length.toString());
   // Each word takes the next color, starting from a random one, so neighbours differ and each message looks fresh.
   const start = Math.floor(Math.random() * colors.length);
   words.forEach((word, index) =>

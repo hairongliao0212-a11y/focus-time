@@ -179,7 +179,64 @@
 
 /* The 25-minute message floats in italic, with no box, like a thought drifting over the scene. */
 :root[data-art="surrealism"] .milestone {
+  --dusk-from: #2f3e55;
+  --dusk-to: #b8592c;
   text-align: center;
+}
+
+/*
+ * The words are graded across the whole line like the sky at sunset: by day from night blue to rust, by night from
+ * sky blue to gold, which stays bright on the dark card. Each word paints its own slice of the gradient (from its
+ * place `--i` out of `--n` words), so the words can still break apart and fall one by one.
+ */
+:root[data-art="surrealism"] .milestone-word {
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--dusk-to) calc(var(--i) / var(--n) * 100%), var(--dusk-from)),
+    color-mix(in oklab, var(--dusk-to) calc((var(--i) + 1) / var(--n) * 100%), var(--dusk-from))
+  );
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/*
+ * A text shadow would paint over the clipped gradient and wash it out, so the soft halo that keeps the words
+ * readable over the painting is drawn behind the whole message instead.
+ */
+:root[data-art="surrealism"] :is(.focus-milestone, .task-milestone) .milestone {
+  text-shadow: none;
+}
+
+:root[data-art="surrealism"] .focus-milestone .milestone {
+  filter: drop-shadow(0 0 6px var(--bg)) drop-shadow(0 0 2px var(--bg));
+}
+
+:root[data-art="surrealism"] .task-milestone .milestone {
+  filter: drop-shadow(0 0 5px var(--card)) drop-shadow(0 0 2px var(--card));
+}
+
+/*
+ * Instead of breaking apart and falling, the words drift up into the sky one after another, like a dream lifting
+ * away, swaying only slightly. The stagger is spread over the message's length so even a long one is gone within
+ * the 2.5 seconds the message has to leave.
+ */
+:root[data-art="surrealism"] .milestone.scatter .milestone-word {
+  animation: sur-word-float 1.3s ease-in forwards;
+  animation-delay: calc(var(--i) * 1s / var(--n));
+}
+
+@keyframes sur-word-float {
+  to {
+    opacity: 0;
+    transform: translate(calc(var(--dx) / 6), -60px) rotate(calc(var(--rot) / 14));
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-art="surrealism"] .milestone {
+    --dusk-from: #8fb8e0;
+    --dusk-to: #f2c46a;
+  }
 }
 
 /* ---------- The scenery ---------- */
