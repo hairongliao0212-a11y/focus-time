@@ -44,4 +44,10 @@ The finished site is written to `dist/`. (Hosting on GitHub Pages is planned.)
 - `public/art/huizong-auspicious-cranes.jpg`: Emperor Huizong of Song, *Auspicious Cranes* (1112), public domain. From [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:%E7%91%9E%E9%B9%A4%E5%9B%BE%EF%BC%88%E4%BA%AE%E7%89%88%EF%BC%89.jpg), resized to 2000 px wide, for the Ink wash style.
 - `public/art/bada-shanren-bird-paper.png`: a bird from an album leaf by Bada Shanren (Zhu Da, 1626–1705), public domain. From [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Anban_Album_Bird_Bada_shanren.jpg), cropped and evened to clean white paper (the app makes the paper transparent), for the Ink wash companion.
 - `public/art/hokusai-great-wave.jpg`: Katsushika Hokusai, *The Great Wave off Kanagawa* (about 1831), public domain. From [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_Great_Wave_off_Kanagawa.jpg), resized to 2200 px wide, for the Ukiyo-e style.
+- `public/art/ukiyoe/washi.jpg` and `public/art/ukiyoe/cartouche.png`: cut from the same full-resolution *Great Wave*, public domain: a patch of the print's blank paper, and the double ink frame of its title cartouche.
 - `public/art/kuniyoshi-cat.png` and `public/art/kuniyoshi-cat-dots.png`: cats from Utagawa Kuniyoshi, *Cats Suggested as the Fifty-Three Stations of the Tokaido* (about 1850), public domain, Rijksmuseum. From [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Katten_voor_de_53_stations_van_de_Tokaido-Rijksmuseum_AK-MAK-909.jpeg), cut out along their outlines, one as the Ukiyo-e companion and four arranged in a repeating pattern.
+
+## License
+
+Focus Time is © 2026 Hairong, released under the GNU General Public License v3 (see `LICENSE`). The images, fonts and
+libraries above that came from elsewhere keep their own terms.
