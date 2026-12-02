@@ -17,3 +17,5 @@ __pycache__/
 
 # The silent demo recording for the final video (too large for git)
 demo-video.mp4
+voiceover.*
+final-video.mp4

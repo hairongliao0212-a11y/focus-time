@@ -26,7 +26,7 @@ The words appear on screen; read them, or let the silence carry them.
 
 **1:01 · adding a task, the focus view, pause and resume**
 
-> I add a task, like my chem lab report, and press Start. The app opens a full-screen focus view with just the
+> I add a task, like my CHEM 203 lab report, and press Start. The app opens a full-screen focus view with just the
 > task and a timer that counts up. There are no forced breaks. If I need to stop, I pause, and when I come back
 > the time picks up where it left off, even days later.
 
