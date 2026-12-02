@@ -53,6 +53,7 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
 - 2026-12-01 — Surrealism's 25-minute message: words graded like a sunset across the line (night blue to rust by day, sky blue to gold by night), and they float up into the sky one by one instead of breaking apart and falling.
 - 2026-12-01 — Art Nouveau's 25-minute message on a deep olive band framed in gold, with gold-foil words; by night, Mucha's painting has gilded outlines (not on the face's features), and the drawn vines, flowers, lilies and lily pad have gold outlines, finer in the pad's notch.
 - 2026-12-01 — Art Nouveau's message leaves by closing its gilded band to the center instead of breaking apart. Fixed: a 25-minute message shown in the task list now moves into the focus view and back with you, and no longer replays its entrance when it reappears.
+- 2026-12-01 — Final project video submitted (4:26, unlisted on YouTube): a suspense-trailer opening, then seven chapters (the count, the 25-minute message, Done, the calendar, Google Calendar scheduling, the eight art styles, every style by night), with Hairong's voiceover and English captions. Script in `VIDEO_SCRIPT.md`; the video files stay out of git.
 
 ## Next
 
@@ -119,6 +120,7 @@ A focus app for Hairong's homework (writing lab reports, reviewing). Their main 
 - **2026-12-01 — Surrealism's message: two gradients and a float-up exit.** Hairong liked both the sky-to-gold and the night-blue-to-rust gradients and asked for them to change with light and dark mode; Claude put night blue to rust on the light cream card and sky blue to gold on the dark one, so each stays readable. Hairong felt breaking apart and falling didn't fit Surrealism; of melting (A), floating up (B) and dissolving into mist (C), they chose floating up.
 - **2026-12-01 — Art Nouveau's message and night gilding.** Multicolored words didn't suit the style. Hairong tried olive ink (C), then gold leaf (A); gold on the cream card was either too faint or, darkened, too dull, so Hairong asked for a backdrop behind the message and chose the deep olive band, where gold foil can shine by day and by night. For night mode Hairong wanted gold foil on Mucha's painting, but only on its line work, not turning the whole painting gold and not on the face's features; and a little on Claude's drawn plants too.
 - **2026-12-01 — Art Nouveau's message closes instead of breaking apart.** Hairong felt falling apart didn't suit Art Nouveau; of petals drifting down (A), the band closing to its center (B) and a fade sweeping along like a vine (C), they chose B.
+- **2026-12-01 — The final video as a trailer.** Hairong wanted it to feel like a suspense movie trailer. Claude suggested keeping the course's requirements (show the app working, explain it, process, what's not done), so it opens with a short trailer and splits the demo into chaptered sections with title cards. Claude recorded the app automatically in a drawn laptop frame; Hairong recorded the Google Calendar part on their own signed-in browser, voiced it, and chose English captions.
 
 ## Problems
 
