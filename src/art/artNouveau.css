@@ -87,7 +87,8 @@
     --an-heart: #c9a961;
     --an-tile-teal: #6fa0a0;
     --an-button: #4f6644;
-    --an-ink: #b8a888;
+    /* By night every outline is gilded, the same gold as the lines on Mucha's painting. */
+    --an-ink: #e8c46c;
     --an-flat-leaf: #5e6a4e;
     --an-rose: #9a6a70;
     --an-coral: #a05a3c;
@@ -222,14 +223,37 @@
   letter-spacing: 0.04em;
 }
 
-/* The 25-minute message set between two fine gold rules, like a caption on a Mucha poster. */
+/*
+ * The 25-minute message on a deep olive band framed in fine gold, like the gilded name plates on Mucha's posters. Gold
+ * only reads as gold on a dark ground, so the band is dark by day and by night alike.
+ */
 :root[data-art="artNouveau"] .milestone {
   width: fit-content;
   margin-inline: auto;
-  padding: 2px 14px;
+  padding: 3px 16px;
   text-align: center;
-  border-block: 1px solid var(--gold);
+  background: #4f5a36;
+  border-block: 1px solid #c9a961;
+  outline: 1px solid var(--gold);
+  outline-offset: 2px;
   text-shadow: none;
+}
+
+/*
+ * The words are stamped in gold foil: bright highlights and deep gold shadows slanting across the letters, with a
+ * faint glow. The foil replaces the different color each word is given.
+ */
+:root[data-art="artNouveau"] .milestone-word {
+  background: linear-gradient(170deg, #fff4c4, #f3cf6e 22%, #b8862c 48%, #ffe59a 62%, #d9a840 80%, #fff0b0);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 3px rgb(240 200 100 / 0.45));
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-art="artNouveau"] .milestone {
+    background: #2e3a2a;
+  }
 }
 
 /* ---------- The scenery ---------- */
@@ -644,6 +668,26 @@
   :root[data-art="artNouveau"] main::before {
     filter: sepia(0.25) saturate(0.75) brightness(0.7);
   }
+
+  /*
+   * By night the painting's line work is gilded, like gold foil pressed into its outlines. The gold lines were traced
+   * from the painting's own dark outlines and are laid exactly over it, cropped and faded the same way. As a
+   * background, the layer only downloads at night on a wide screen, where the painting shows.
+   */
+  .an-painting::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("/art/mucha-reverie-gilt.webp") no-repeat right top / cover;
+    mask-image: linear-gradient(to left, black 45%, transparent 95%);
+    opacity: 0.92;
+    pointer-events: none;
+  }
+
+  /* The painting's credit stays on top of the gold lines, so they never run through it. */
+  .an-painting figcaption {
+    z-index: 1;
+  }
 }
 
 /* On a phone the edges are narrow, so the scenery steps back behind the tasks. */
@@ -689,9 +733,24 @@
  */
 .df-pad {
   fill: url(#df-pad-shade);
+}
+
+/*
+ * The pad's outline is drawn in two parts, the round rim and the notch cut into it, so the notch can take a finer
+ * line by night, when the outlines are gilded and a thick gold line in the narrow fold looks heavy.
+ */
+.df-pad-rim {
+  fill: none;
   stroke: var(--an-ink);
   stroke-width: 1.4;
   stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+@media (prefers-color-scheme: dark) {
+  .df-pad-notch {
+    stroke-width: 0.6;
+  }
 }
 
 .df-shade-heart {
