@@ -14,3 +14,6 @@ xcuserdata/
 DerivedData/
 __pycache__/
 .venv/
+
+# The silent demo recording for the final video (too large for git)
+demo-video.mp4
