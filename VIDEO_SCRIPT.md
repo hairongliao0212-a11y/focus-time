@@ -1,4 +1,4 @@
-# Focus Time — demo video script (4:03, trailer cut)
+# Focus Time — demo video script (4:27, trailer cut)
 
 The video (`demo-video.mp4`) is silent and follows these timestamps. Read each part while it plays.
 In the trailer, speak low and slow, with pauses; in the chapters, speak normally. If a part runs short, pause
@@ -43,18 +43,19 @@ The words appear on screen; read them, or let the silence carry them.
 
 ## IV. THE RECORD (card 2:01 · scene 2:04–2:24)
 
-> The calendar icon opens my focus history: how long I focused each day, totals for the month, and stats for the
-> week, so I can see my progress over time.
+> The calendar icon opens my focus history: how long I focused each day and the total for the month. When I tap a
+> day and scroll down, I see what I worked on that day and how long, and stats for the whole week, so I can see my
+> progress over time.
 
-## V. THE PLAN (card 2:24 · scene 2:27–2:42)
+## V. THE PLAN (card 2:24 · scene 2:27–2:43, recorded on my own laptop)
 
 > I can also plan when I'll work on a task. I pick a day, a start time and a length, and the app opens Google
 > Calendar with the event already filled in, so Google reminds me.
 
-## VI. EIGHT WORLDS (card 2:42 · scene 2:44–3:33)
+## VI. EIGHT WORLDS (card 2:43 · scene 2:45–3:34)
 
-On screen, every 7 seconds: Surrealism 2:46 · Pop art 2:53 · Cubism 3:00 · Art Deco 3:07 · Impressionism 3:14 ·
-Ink wash 3:21 · Ukiyo-e 3:28.
+On screen, every 7 seconds: Surrealism 2:47 · Pop art 2:54 · Cubism 3:01 · Art Deco 3:08 · Impressionism 3:15 ·
+Ink wash 3:22 · Ukiyo-e 3:29.
 
 > The part I'm proudest of is the art styles. Each one is based on real paintings. You've seen Art Nouveau with
 > Mucha; there's also Surrealism, Pop art, Cubism with Juan Gris, Art Deco, Impressionism with Renoir, Chinese ink
@@ -63,12 +64,19 @@ Ink wash 3:21 · Ukiyo-e 3:28.
 > plastic", and comparing mockups. The hardest part was making things look hand-made instead of computer-drawn,
 > for example cutting the companions out of real paintings so they move naturally.
 
-## VII. AFTER DARK (card 3:33 · scene 3:36–3:58)
+## VII. AFTER DARK (card 3:34 · scene 3:37–4:21)
 
-> In night mode, Art Nouveau gilds the line work of Mucha's painting, like gold foil. What's not done yet: I'm
-> still checking the finishing celebration for the other six styles, and I plan three more styles. I learned a
-> lot about giving precise feedback and checking every change myself.
+On screen: Art Nouveau by day 3:37, turning to night at 3:41; then each style by night, every 4.5 seconds:
+Surrealism 3:44 · Pop art 3:48 · Cubism 3:53 · Art Deco 3:57 · Impressionism 4:02 · Ink wash 4:06 · Ukiyo-e 4:11 ·
+Art Nouveau again 4:15.
 
-## End card (3:58–4:03)
+> When my computer switches to night mode, every style gets its own night, not just darker colors. Art Nouveau
+> gilds the line work of Mucha's painting, like gold foil. Surrealism's sun becomes a moon in a starry sky, and
+> every other style has its own night version too.
+>
+> What's not done yet: I'm still checking the finishing celebration for the other six styles, and I plan three
+> more styles. I learned a lot about giving precise feedback and checking every change myself.
+
+## End card (4:22–4:26)
 
 > *"Focus Time. Stay with it."* Thanks for watching!
