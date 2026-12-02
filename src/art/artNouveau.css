@@ -256,6 +256,34 @@
   }
 }
 
+/*
+ * Instead of breaking apart, the gilded plate leaves whole: it closes from both ends to its center, like a caption
+ * folded away, and fades as it finishes. The clip reaches past the box so the outer gold line closes with it. It
+ * takes most of the 2.5 seconds the message has to leave, so the space closes up just after.
+ */
+:root[data-art="artNouveau"] .milestone.scatter {
+  animation: an-plate-close 1.8s cubic-bezier(0.6, 0, 0.4, 1) forwards;
+}
+
+:root[data-art="artNouveau"] .milestone.scatter .milestone-word {
+  animation: none;
+}
+
+@keyframes an-plate-close {
+  from {
+    clip-path: inset(-6px -6px);
+  }
+
+  80% {
+    opacity: 1;
+  }
+
+  to {
+    clip-path: inset(-6px 50%);
+    opacity: 0;
+  }
+}
+
 /* ---------- The scenery ---------- */
 
 .an-scene,

@@ -6,7 +6,7 @@ import { milestonePhrase } from "./encouragement";
 // jsdom has no canvas, so the confetti library is replaced with a stand-in.
 vi.mock("canvas-confetti", () => ({ default: Object.assign(vi.fn(), { reset: vi.fn() }) }));
 
-const { celebrateMilestone, clearMilestone, placeMilestone } = await import("./milestoneCelebration");
+const { celebrateMilestone, clearMilestone, moveMilestone, placeMilestone } = await import("./milestoneCelebration");
 const layer = document.createElement("div");
 
 describe("25-minute celebration", () => {
@@ -30,6 +30,25 @@ describe("25-minute celebration", () => {
     celebrateMilestone(["45", "minutes", "of", "focus."], ["#000"], { slot: layer });
     const numerals = [...layer.querySelectorAll(".milestone-word.numeral")].map((word) => word.textContent);
     expect(numerals).toEqual(["45"]);
+  });
+
+  it("follows the task into the focus view and back, without its words entering again", () => {
+    vi.useFakeTimers();
+    const card = document.createElement("div");
+    const focusSlot = document.createElement("div");
+    celebrateMilestone(["Keep", "going"], ["#111"], { taskId: "chem", slot: card });
+    vi.advanceTimersByTime(3_000);
+    const message = card.querySelector(".milestone");
+    expect(message?.classList.contains("settled")).toBe(true);
+
+    moveMilestone({ slot: focusSlot });
+    expect(focusSlot.querySelector(".milestone")).toBe(message);
+    // While it shows in the focus view, a redrawn task list doesn't take it back.
+    placeMilestone("chem", card);
+    expect(focusSlot.querySelector(".milestone")).toBe(message);
+
+    moveMilestone({ slot: card, taskId: "chem" });
+    expect(card.querySelector(".milestone")).toBe(message);
   });
 
   it("disappears completely when cleared, as when Done is tapped", () => {

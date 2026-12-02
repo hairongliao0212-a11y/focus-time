@@ -697,6 +697,11 @@ button.task-name {
   animation-delay: calc(var(--enter, 0ms) + var(--i) * 70ms);
 }
 
+/* Once the words are in, they stay put; showing the message again (as it moves between views) doesn't replay this. */
+.milestone.settled .milestone-word {
+  animation: none;
+}
+
 .milestone.scatter .milestone-word {
   animation: milestone-fall 2s cubic-bezier(0.4, 0, 0.9, 0.6) forwards;
   animation-delay: calc(var(--i) * 40ms);

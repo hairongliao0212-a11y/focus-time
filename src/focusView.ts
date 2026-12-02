@@ -16,6 +16,8 @@ export interface FocusActions {
   /** Pauses the task if it's running, otherwise starts it. */
   toggle: (task: Task) => void;
   finish: (task: Task) => void;
+  /** Called after the focus view opens for a task (its id) or closes (with the id of the task it showed). */
+  shown: (open: boolean, id: string) => void;
 }
 
 let actions: FocusActions;
@@ -30,13 +32,16 @@ export function openFocus(id: string): void {
   appView.hidden = true;
   focusView.hidden = false;
   renderFocus();
+  actions.shown(true, id);
 }
 
 export function closeFocus(): void {
+  const closedId = focusedId;
   focusedId = null;
   focusView.hidden = true;
   appView.hidden = false;
   if (document.fullscreenElement) void document.exitFullscreen();
+  if (closedId !== null) actions.shown(false, closedId);
 }
 
 /** Redraws the focus view; closes it if its task was finished or no longer exists. */
@@ -83,7 +88,12 @@ export function initFocusView(focusActions: FocusActions): void {
   document.addEventListener("fullscreenchange", updateFullscreenButton);
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && isFocusOpen() && !document.fullscreenElement && !document.querySelector("dialog[open]")) {
+    if (
+      event.key === "Escape" &&
+      isFocusOpen() &&
+      !document.fullscreenElement &&
+      !document.querySelector("dialog[open]")
+    ) {
       closeFocus();
     }
   });

@@ -18,7 +18,7 @@ import { type Mood, milestonePhrase, randomEncouragement } from "./encouragement
 import { initFocusView, isFocusOpen, openFocus, renderFocus } from "./focusView";
 import { initGroupPanel, openGroupPanel, renderGroupPanel } from "./groupPanel";
 import { type TaskGroup, createGroup, deleteGroup, groupColor, loadGroups, saveGroups } from "./groups";
-import { celebrateMilestone, clearMilestone, placeMilestone } from "./milestoneCelebration";
+import { celebrateMilestone, clearMilestone, moveMilestone, placeMilestone } from "./milestoneCelebration";
 import { scheduleLabel } from "./schedule";
 import { initSchedulePanel, openSchedulePanel } from "./schedulePanel";
 import { MilestoneTracker, formatFocusLength, milestoneInterval } from "./milestones";
@@ -574,6 +574,12 @@ initFocusView({
   getTask: (id) => tasks.find((task) => task.id === id),
   toggle: toggleTask,
   finish,
+  // A 25-minute message on screen follows the view: into the focus view, and back to its task's box in the list.
+  shown: (open, id) => {
+    const cardSlot = document.querySelector<HTMLElement>(`[data-milestone-for="${id}"]`);
+    if (open) moveMilestone({ slot: focusMilestone });
+    else if (cardSlot !== null) moveMilestone({ slot: cardSlot, taskId: id });
+  },
 });
 initGroupPanel({
   groups: () => groups,

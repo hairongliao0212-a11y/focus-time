@@ -113,6 +113,17 @@ export function placeMilestone(taskId: string, slot: HTMLElement): void {
   if (current?.taskId !== undefined && current.taskId === taskId) slot.append(current.message);
 }
 
+/**
+ * Moves the message on screen, if there is one, to the view now showing: the focus view's slot (no `taskId`) or a
+ * task's box in the list. Without this, a message shown in the list would vanish behind the focus view, and its words
+ * would play their entrance again when the list came back.
+ */
+export function moveMilestone(place: MilestonePlace): void {
+  if (current === null) return;
+  current.taskId = place.taskId;
+  place.slot.append(current.message);
+}
+
 /** One word of the message, in its own color, set up to fall in its own direction when the message scatters. */
 function colorfulWord(word: string, index: number, color: string): HTMLSpanElement {
   const piece = document.createElement("span");
@@ -157,10 +168,13 @@ export function celebrateMilestone(
   place.slot.append(message);
   current = { message, taskId: place.taskId };
   growIn(message);
+  // Once every word is in, its entrance is over for good: moving or re-showing the message must not play it again.
+  const entered = OPEN_MS + (words.length - 1) * 70 + 500;
 
   celebrateInStyle(mood, false, confettiOrigin(place.slot), colors);
 
   timers = [
+    window.setTimeout(() => message.classList.add("settled"), entered),
     window.setTimeout(() => message.classList.add("scatter"), HOLD_MS),
     // Once the words have fallen apart, only the message goes; confetti still in the air finishes falling.
     window.setTimeout(fadeAway, TOTAL_MS),
