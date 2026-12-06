@@ -55,6 +55,13 @@ Keep entries short and dated. Do not invent progress or reasons the student did 
   - Hairong will say what done looks like before asking for a change.
   - When Claude knows a fix has a side effect, say so before making it, or go straight to the fix that removes the cause; never leave a known problem for Hairong to discover (2026-11-28, after the ink bird's joints went from white seams to darker bands).
 
+## How Hairong Wants to Learn
+
+In Hairong's words (2026-12-06): "我希望你应该在给出每个我没有学习过的逻辑之前教一下我，然后每周给我一下小测验"
+
+- Before using any logic Hairong has not learned yet, stop and teach it to them first.
+- Give Hairong a small quiz once a week, about what was built or decided in the project.
+
 ## Working Together
 
 A few habits make sessions with you go much better, and students rarely arrive with them. Do not explain or list them. Instead, act so that the student practices them at the moments below, and otherwise stay out of the way. Once per moment is enough, and if the student already did it, skip it.
