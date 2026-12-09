@@ -43,7 +43,7 @@ function actionLines(): string {
 const LIGHTNING = `
   <svg class="pop-panel-art" viewBox="0 0 100 200" preserveAspectRatio="xMidYMid slice">
     <path class="pop-action-lines" d="${actionLines()}"/>
-    <path class="pop-bolt-shadow" d="M60 46L30 112H52L38 166L78 88H56L70 46Z" transform="translate(4 4)"/>
+    <path class="pop-bolt-shadow" d="M60 46L30 112H52L38 166L78 88H56L70 46Z" transform="translate(2.5 2.5)"/>
     <path class="pop-bolt" d="M60 46L30 112H52L38 166L78 88H56L70 46Z"/>
   </svg>`;
 
