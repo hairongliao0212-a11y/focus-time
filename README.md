@@ -2,6 +2,10 @@
 
 **Try it live: https://hairongliao0212-a11y.github.io/focus-time/**
 
+**Watch the 4.5-minute demo video:**
+
+[![Focus Time demo video](https://i.ytimg.com/vi/jOmWuykggc4/hqdefault.jpg)](https://youtu.be/jOmWuykggc4)
+
 A focus app for homework: add a task, start its timer, and get confetti and an encouraging message when you finish. Time adds up across sessions, so you can pause a task and come back to it later. Tasks are saved in your browser.
 
 ## Setup
