@@ -19,3 +19,4 @@ __pycache__/
 demo-video.mp4
 voiceover.*
 final-video.mp4
+.claude-sessions/

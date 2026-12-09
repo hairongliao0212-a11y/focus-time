@@ -31,7 +31,8 @@
   --word-2: #a8456b;
   --word-3: #4f7a4a;
   --word-4: #a0622d;
-  --imp-veil: rgb(251 248 240 / 0.86);
+  /* Light enough by day for the dance to show through the middle (Hairong found a thicker veil too stark). */
+  --imp-veil: rgb(251 248 240 / 0.45);
   --imp-veil-edge: rgb(251 248 240 / 0);
   --imp-painting-filter: saturate(1.05);
   --imp-grain-opacity: 0.3;
