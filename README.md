@@ -1,5 +1,7 @@
 # Focus Timer
 
+**Try it live: https://hairongliao0212-a11y.github.io/focus-time/**
+
 A focus app for homework: add a task, start its timer, and get confetti and an encouraging message when you finish. Time adds up across sessions, so you can pause a task and come back to it later. Tasks are saved in your browser.
 
 ## Setup
@@ -30,7 +32,7 @@ npm test
 npm run build
 ```
 
-The finished site is written to `dist/`. (Hosting on GitHub Pages is planned.)
+The finished site is written to `dist/`. Live version: https://hairongliao0212-a11y.github.io/focus-time/
 
 ## Image credits
 
