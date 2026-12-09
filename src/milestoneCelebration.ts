@@ -121,7 +121,39 @@ export function placeMilestone(taskId: string, slot: HTMLElement): void {
 export function moveMilestone(place: MilestonePlace): void {
   if (current === null) return;
   current.taskId = place.taskId;
-  place.slot.append(current.message);
+  const { message } = current;
+  keepAnimationProgress(message, () => place.slot.append(message));
+}
+
+/**
+ * Moving an element restarts its CSS animations from the beginning, so a message moved while its words were leaving
+ * would leave all over again. This notes how far each animation had played, moves the element, then sets the
+ * restarted animations back to where they were.
+ */
+function keepAnimationProgress(element: HTMLElement, move: () => void): void {
+  if (typeof element.getAnimations !== "function") {
+    move();
+    return;
+  }
+  const played = new Map<string, CSSNumberish | null>();
+  const key = (animation: Animation) =>
+    animation instanceof CSSAnimation ? `${animation.animationName}|${elementIndex(element, animation)}` : null;
+  for (const animation of element.getAnimations({ subtree: true })) {
+    const name = key(animation);
+    if (name !== null) played.set(name, animation.currentTime);
+  }
+  move();
+  for (const animation of element.getAnimations({ subtree: true })) {
+    const name = key(animation);
+    const time = name === null ? undefined : played.get(name);
+    if (time !== undefined && time !== null) animation.currentTime = time;
+  }
+}
+
+/** Which element under the message an animation plays on (-1 for the message itself), to match it after a move. */
+function elementIndex(message: HTMLElement, animation: Animation): number {
+  const target = (animation.effect as KeyframeEffect | null)?.target ?? null;
+  return target === message ? -1 : Array.from(message.querySelectorAll("*")).indexOf(target as Element);
 }
 
 /** One word of the message, in its own color, set up to fall in its own direction when the message scatters. */

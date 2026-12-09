@@ -29,19 +29,21 @@ export function isFocusOpen(): boolean {
 
 export function openFocus(id: string): void {
   focusedId = id;
-  appView.hidden = true;
+  // The view that goes away is hidden last: a hidden element loses its animations, so a message moving across must
+  // leave while both views are still showing (nothing is drawn in between, so this never flickers).
   focusView.hidden = false;
   renderFocus();
   actions.shown(true, id);
+  appView.hidden = true;
 }
 
 export function closeFocus(): void {
   const closedId = focusedId;
   focusedId = null;
-  focusView.hidden = true;
   appView.hidden = false;
-  if (document.fullscreenElement) void document.exitFullscreen();
   if (closedId !== null) actions.shown(false, closedId);
+  focusView.hidden = true;
+  if (document.fullscreenElement) void document.exitFullscreen();
 }
 
 /** Redraws the focus view; closes it if its task was finished or no longer exists. */
