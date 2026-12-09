@@ -7,7 +7,7 @@
 :root[data-art="popArt"] {
   --font-serif: "Archivo Black", "Arial Black", sans-serif;
   --font-sans: "Bangers", "Impact", sans-serif;
-  --bg: #ffd23f;
+  --bg: #f6efdc;
   --card: #ffffff;
   --text: #111111;
   --muted: #3a3a3a;
@@ -38,7 +38,9 @@
   --pop-red: #e8343a;
   --pop-yellow: #ffd23f;
   --pop-ink: #111111;
-  --pop-dot: rgb(17 17 17 / 0.2);
+  /* By day the paper has no small dots: big halftone dots fade in from two corners instead. */
+  --pop-dot: transparent;
+  --pop-corners: 1;
   --shadow: #111111;
 }
 
@@ -70,6 +72,7 @@
     --word-3: #ffd23f;
     --word-4: #8fe36b;
     --pop-dot: rgb(95 216 245 / 0.18);
+    --pop-corners: 0;
     --shadow: #000000;
   }
 }
@@ -222,6 +225,29 @@
   background-color: var(--bg);
   background-image: radial-gradient(circle, var(--pop-dot) 2px, transparent 2.4px);
   background-size: 12px 12px;
+  /* Keeps the halftone corners below the scenery but above the paper. */
+  isolation: isolate;
+}
+
+/* Halftone corners by day: big yellow dots fading in from the top left, pink ones from the bottom right. */
+.pop-scene::before,
+.pop-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: var(--pop-corners);
+  background-size: 12px 12px;
+}
+
+.pop-scene::before {
+  background-image: radial-gradient(circle, var(--pop-yellow) 3.2px, transparent 3.6px);
+  mask-image: linear-gradient(135deg, black 0%, transparent 45%);
+}
+
+.pop-scene::after {
+  background-image: radial-gradient(circle, var(--pop-pink) 3.2px, transparent 3.6px);
+  mask-image: linear-gradient(315deg, black 0%, transparent 40%);
 }
 
 /* A tall tilted comic panel on the left, in cyan with diagonal stripes. */
