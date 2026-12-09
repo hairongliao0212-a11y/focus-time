@@ -60,7 +60,6 @@ const ALARM_CLOCK = `
     <circle class="pop-face" cx="50" cy="66" r="28"/>
     <path class="pop-hand" d="M50 66V46M50 66L64 74"/>
     <circle class="pop-ink-fill" cx="50" cy="66" r="3"/>
-    <text class="pop-label" x="50" y="14">RING!</text>
   </svg>`;
 
 /**
@@ -88,12 +87,13 @@ const COFFEE_MUG = `
 /** A target roundel, a classic pop motif: rings of pink, yellow, cyan and red with the alarm clock at its center. */
 const TARGET = `
   <svg class="pop-target" viewBox="-6 -6 212 212">
-    <circle class="pop-target-shadow" cx="106" cy="106" r="96"/>
+    <circle class="pop-target-shadow" cx="103" cy="103" r="96"/>
     <circle class="pop-ring pop-ring-pink" cx="100" cy="100" r="96"/>
     <circle class="pop-ring pop-ring-yellow" cx="100" cy="100" r="78"/>
     <circle class="pop-ring pop-ring-cyan" cx="100" cy="100" r="60"/>
     <circle class="pop-ring pop-ring-white" cx="100" cy="100" r="44"/>
     ${ALARM_CLOCK}
+    <text class="pop-label" x="100" y="38" transform="rotate(-6 100 30)">RING!</text>
   </svg>`;
 
 /** A slanted lime panel whose dots grow from tiny to large toward its lower corner, with the mug inside. */
@@ -108,7 +108,7 @@ function slantedPanel(): string {
   return `
   <svg class="pop-slant" viewBox="-6 -6 212 152" preserveAspectRatio="none">
     <defs><clipPath id="pop-slant-shape"><path d="M0 16L200 0V140H12Z"/></clipPath></defs>
-    <path class="pop-target-shadow" d="M0 16L200 0V140H12Z" transform="translate(6 6)"/>
+    <path class="pop-target-shadow" d="M0 16L200 0V140H12Z" transform="translate(3 3)"/>
     <path class="pop-slant-fill" d="M0 16L200 0V140H12Z"/>
     <g class="pop-slant-dots" clip-path="url(#pop-slant-shape)">${dots.join("")}</g>
     <path class="pop-slant-edge" d="M0 16L200 0V140H12Z"/>
@@ -139,7 +139,7 @@ function cloudExplosion(className: string, word: string): string {
 }
 
 /**
- * The scenery: dotted yellow ground, a striped comic panel with a lightning bolt, a target with an alarm clock, a
+ * The scenery: cream paper with halftone corners, a striped comic panel with a lightning bolt, a target with an alarm clock, a
  * slanted panel of growing dots with a coffee mug, one starburst and one cloud explosion.
  */
 export function popArtScene(): string {

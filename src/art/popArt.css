@@ -267,6 +267,30 @@
   transform: rotate(-1.2deg);
 }
 
+/*
+ * The right side's scenery is inked lightly, like the left panel, and by day its colors sit halfway between the full
+ * comic inks and soft pastels, so they sit calmly on the cream paper. By night they keep the full inks.
+ */
+.pop-target,
+.pop-slant,
+.pop-burst-big {
+  --pop-pink: #ff7eb3;
+  --pop-yellow: #ffda5d;
+  --pop-cyan: #56cfeb;
+  --pop-lime: #99e179;
+}
+
+@media (prefers-color-scheme: dark) {
+  .pop-target,
+  .pop-slant,
+  .pop-burst-big {
+    --pop-pink: #ff5fa2;
+    --pop-yellow: #ffd23f;
+    --pop-cyan: #2dc5e8;
+    --pop-lime: #7ed957;
+  }
+}
+
 /* A target roundel at the top right, with the alarm clock at its center. */
 .pop-target {
   top: 3vh;
@@ -280,7 +304,7 @@
 
 .pop-ring {
   stroke: var(--pop-ink);
-  stroke-width: 3.5;
+  stroke-width: 2;
 }
 
 .pop-ring-pink {
@@ -319,7 +343,7 @@
 .pop-slant-edge {
   fill: none;
   stroke: var(--pop-ink);
-  stroke-width: 4;
+  stroke-width: 2;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
 }
@@ -363,7 +387,7 @@
 .pop-object {
   fill: #ffffff;
   stroke: var(--pop-ink);
-  stroke-width: 3.5;
+  stroke-width: 2;
   stroke-linejoin: round;
 }
 
@@ -375,13 +399,13 @@
 .pop-face {
   fill: var(--pop-yellow);
   stroke: var(--pop-ink);
-  stroke-width: 2.5;
+  stroke-width: 1.5;
 }
 
 .pop-hand {
   fill: none;
   stroke: var(--pop-ink);
-  stroke-width: 4;
+  stroke-width: 2.5;
   stroke-linecap: round;
 }
 
@@ -389,7 +413,7 @@
 .pop-steam {
   fill: none;
   stroke: var(--pop-ink);
-  stroke-width: 3;
+  stroke-width: 2;
   stroke-linecap: round;
 }
 
@@ -401,7 +425,7 @@
 .pop-cup {
   fill: var(--pop-red);
   stroke: var(--pop-ink);
-  stroke-width: 3.5;
+  stroke-width: 2;
   stroke-linejoin: round;
 }
 
@@ -409,12 +433,12 @@
 .pop-steam-outline {
   fill: none;
   stroke: var(--pop-ink);
-  stroke-width: 13;
+  stroke-width: 10;
   stroke-linecap: round;
 }
 
 .pop-steam-outline {
-  stroke-width: 9;
+  stroke-width: 7;
 }
 
 .pop-handle {
@@ -438,37 +462,38 @@
 .pop-saucer-ring {
   fill: none;
   stroke: var(--pop-ink);
-  stroke-width: 2;
+  stroke-width: 1.2;
 }
 
 .pop-coffee {
   fill: #6b3e26;
   stroke: var(--pop-ink);
-  stroke-width: 2.5;
+  stroke-width: 1.5;
 }
 
 .pop-label {
+  /* Big and red on the yellow ring above the clock, where it can shout. */
   font-family: "Bangers", "Impact", sans-serif;
-  font-size: 14px;
-  letter-spacing: 1px;
+  font-size: 22px;
+  letter-spacing: 1.5px;
   text-anchor: middle;
-  fill: #ffffff;
+  fill: var(--pop-red);
   stroke: var(--pop-ink);
-  stroke-width: 0.8;
+  stroke-width: 1;
 }
 
 /* One starburst and one cloud explosion, each shouting a comic word. */
 .pop-burst-outer {
   fill: var(--pop-red);
   stroke: var(--pop-ink);
-  stroke-width: 2.4;
+  stroke-width: 1.2;
   stroke-linejoin: round;
 }
 
 .pop-burst-inner {
   fill: var(--pop-yellow);
   stroke: var(--pop-ink);
-  stroke-width: 1.6;
+  stroke-width: 0.8;
   stroke-linejoin: round;
 }
 
