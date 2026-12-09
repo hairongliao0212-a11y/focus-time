@@ -218,6 +218,11 @@
   font-weight: 700;
 }
 
+/* The encouragement in the same rust as the mark above it, so the task and its time read as a second plane. */
+:root[data-art="cubism"] #celebration-text .cheer {
+  color: var(--timer);
+}
+
 /* The 25-minute message stenciled on a slightly tilted paper label, like the lettering Braque pasted in. */
 :root[data-art="cubism"] .milestone {
   width: fit-content;
@@ -229,6 +234,18 @@
   background: var(--card-facet);
   border: 1.5px solid var(--cub-ink);
   rotate: -1.5deg;
+}
+
+/* As the words break apart, the empty label fades away under them instead of waiting, blank, until they have fallen. */
+:root[data-art="cubism"] .milestone.scatter {
+  animation: cub-label-out 1.2s ease forwards;
+}
+
+@keyframes cub-label-out {
+  to {
+    background-color: transparent;
+    border-color: transparent;
+  }
 }
 
 /* ---------- The scenery ---------- */

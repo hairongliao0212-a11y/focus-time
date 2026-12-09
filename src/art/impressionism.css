@@ -177,6 +177,19 @@
   font-size: 2.2rem;
 }
 
+/* The encouragement in the title's flowing hand and the painting's blue; the task and its time stay in the serif. */
+:root[data-art="impressionism"] #celebration-text .cheer {
+  font-family: "Parisienne", "Cormorant Garamond", cursive;
+  font-weight: 400;
+  font-size: 1.9rem;
+  line-height: 1.25;
+  color: var(--timer);
+}
+
+:root[data-art="impressionism"] #celebration-text {
+  font-size: 1.25rem;
+}
+
 /* The 25-minute message in the flowing hand of the title, with no box, like a line written across the canvas. */
 :root[data-art="impressionism"] .milestone {
   text-align: center;

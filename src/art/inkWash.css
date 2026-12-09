@@ -284,10 +284,40 @@
   font-size: 2rem;
 }
 
-/* The 25-minute message brushed straight onto the page, with no box, like a line of calligraphy. */
+/* The encouragement brushed large, like the main line of an inscription; the task and its time smaller beneath it. */
+:root[data-art="inkWash"] #celebration-text {
+  font-size: 1.25rem;
+}
+
+:root[data-art="inkWash"] #celebration-text .cheer {
+  font-size: 1.8rem;
+}
+
+/*
+ * The 25-minute message brushed straight onto the page, with no box, like a line of calligraphy. In place of the
+ * rainbow of word colors, the words go from thick ink to pale as the brush runs dry along the line, and the number
+ * is in the seal's cinnabar, as Ukiyo-e sets its number in vermilion.
+ */
 :root[data-art="inkWash"] .milestone {
+  --ink-wet: #1f1d1a;
+  --ink-dry: #8a8174;
   text-align: center;
   font-weight: 400;
+}
+
+:root[data-art="inkWash"] .milestone-word {
+  -webkit-text-fill-color: color-mix(in oklab, var(--ink-dry) calc(var(--i) / var(--n) * 80%), var(--ink-wet));
+}
+
+:root[data-art="inkWash"] .milestone-word.numeral {
+  -webkit-text-fill-color: var(--ink-seal);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-art="inkWash"] .milestone {
+    --ink-wet: #f2ede3;
+    --ink-dry: #a59d90;
+  }
 }
 
 /* ---------- The scenery ---------- */

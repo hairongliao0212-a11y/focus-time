@@ -507,19 +507,26 @@ let hideCelebrationTimer: number | undefined;
 
 function celebrate(message: string): void {
   celebrateInStyle(currentMood(), true, { x: 0.5, y: 0.7 }, confettiColors());
-  // Numbers (the task's time) get their own span, so a style can set them apart, as Ink wash does.
-  celebrationText.replaceChildren(
-    ...message.split(/(\d[\d:]*)/).map((part, index) => {
-      if (index % 2 === 0) return part;
-      const numeral = document.createElement("span");
-      numeral.className = "numeral";
-      numeral.textContent = part;
-      return numeral;
-    }),
-  );
+  // The first line (the encouragement) gets its own span, so a style can color it apart from the task and its time.
+  const [cheer, ...rest] = message.split("\n");
+  const cheerLine = document.createElement("span");
+  cheerLine.className = "cheer";
+  cheerLine.append(...withNumerals(cheer));
+  celebrationText.replaceChildren(cheerLine, "\n", ...withNumerals(rest.join("\n")));
   celebration.hidden = false;
   window.clearTimeout(hideCelebrationTimer);
   hideCelebrationTimer = window.setTimeout(() => (celebration.hidden = true), 3500);
+}
+
+/** Text with each number (such as the task's time) in its own span, so a style can set them apart, as Ink wash does. */
+function withNumerals(text: string): (string | HTMLSpanElement)[] {
+  return text.split(/(\d[\d:]*)/).map((part, index) => {
+    if (index % 2 === 0) return part;
+    const numeral = document.createElement("span");
+    numeral.className = "numeral";
+    numeral.textContent = part;
+    return numeral;
+  });
 }
 
 celebration.addEventListener("click", () => (celebration.hidden = true));

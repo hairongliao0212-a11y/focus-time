@@ -181,11 +181,37 @@
 
 /* ---------- Celebrations ---------- */
 
-/* The task-done card: a comic panel with a heavy outline and a hard shadow, shouting in comic lettering. */
+/*
+ * The task-done card: a comic panel inked as lightly as the page's scenery, printed with the page's halftone corners
+ * (yellow dots from the top left, pink from the bottom right), its first line shouted in red comic lettering.
+ */
 :root[data-art="popArt"] .celebration-card {
-  border: 3px solid var(--pop-ink);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 2px solid var(--pop-ink);
   border-radius: 0;
-  box-shadow: 7px 7px 0 var(--pop-ink);
+  box-shadow: 4px 4px 0 var(--pop-ink);
+}
+
+:root[data-art="popArt"] .celebration-card::before,
+:root[data-art="popArt"] .celebration-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: calc(var(--pop-corners) * 0.7);
+  background-size: 10px 10px;
+}
+
+:root[data-art="popArt"] .celebration-card::before {
+  background-image: radial-gradient(circle, var(--pop-yellow) 2.6px, transparent 3px);
+  mask-image: linear-gradient(135deg, black 0%, transparent 38%);
+}
+
+:root[data-art="popArt"] .celebration-card::after {
+  background-image: radial-gradient(circle, var(--pop-pink) 2.6px, transparent 3px);
+  mask-image: linear-gradient(315deg, black 0%, transparent 34%);
 }
 
 :root[data-art="popArt"] .celebration-star {
@@ -201,8 +227,24 @@
   text-transform: uppercase;
 }
 
-/* The 25-minute message in a speech bubble. */
+/* The encouragement shouts in red; the task and its time stay in ink below it. */
+:root[data-art="popArt"] #celebration-text .cheer {
+  color: var(--pop-red);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-art="popArt"] #celebration-text .cheer {
+    color: var(--pop-yellow);
+  }
+}
+
+/*
+ * The 25-minute message in a speech bubble with a tail. The bubble is drawn behind the words (::before, and the tail
+ * as ::after), so when the words burst apart the bubble alone can pop like a balloon.
+ */
 :root[data-art="popArt"] .milestone {
+  position: relative;
+  isolation: isolate;
   width: fit-content;
   margin-inline: auto;
   padding: 4px 14px;
@@ -211,10 +253,58 @@
   letter-spacing: 0.05em;
   text-transform: uppercase;
   text-shadow: none;
+}
+
+:root[data-art="popArt"] .focus-milestone .milestone {
+  margin-bottom: 18px;
+}
+
+:root[data-art="popArt"] .task-milestone .milestone {
+  margin-bottom: 12px;
+}
+
+:root[data-art="popArt"] .milestone::before,
+:root[data-art="popArt"] .milestone::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
   /* The card's color, so its words stay readable by night too. */
   background: var(--card);
-  border: 2.5px solid var(--pop-ink);
+  border: 2px solid var(--pop-ink);
+}
+
+:root[data-art="popArt"] .milestone::before {
+  inset: 0;
   border-radius: 18px;
+  box-shadow: 3px 3px 0 var(--pop-ink);
+}
+
+/* The tail: a small square turned on its corner, half tucked under the bubble so it hides the outline there. */
+:root[data-art="popArt"] .milestone::after {
+  left: 26px;
+  bottom: -7px;
+  width: 12px;
+  height: 12px;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* As the words burst apart, the bubble pops: it swells a little, then is gone. */
+:root[data-art="popArt"] .milestone.scatter::before,
+:root[data-art="popArt"] .milestone.scatter::after {
+  animation: pop-bubble-burst 0.35s ease-in forwards;
+}
+
+@keyframes pop-bubble-burst {
+  40% {
+    opacity: 1;
+    scale: 1.12;
+  }
+
+  to {
+    opacity: 0;
+    scale: 1.3;
+  }
 }
 
 /* ---------- The scenery ---------- */
@@ -472,14 +562,15 @@
 }
 
 .pop-label {
-  /* Big and red on the yellow ring above the clock, where it can shout. */
+  /* Big and white on the yellow ring above the clock, where it can shout; the ink outline keeps it readable. */
   font-family: "Bangers", "Impact", sans-serif;
   font-size: 22px;
   letter-spacing: 1.5px;
   text-anchor: middle;
-  fill: var(--pop-red);
+  fill: #ffffff;
   stroke: var(--pop-ink);
-  stroke-width: 1;
+  stroke-width: 2.4;
+  paint-order: stroke;
 }
 
 /* One starburst and one cloud explosion, each shouting a comic word. */
@@ -553,6 +644,11 @@
   .pop-target {
     right: -16vw;
     width: 36vw;
+  }
+
+  /* Half of RING! would hang off the screen there, so it stays off on phones. */
+  .pop-label {
+    display: none;
   }
 
   .pop-slant {

@@ -230,11 +230,24 @@
   font-size: 2rem;
 }
 
+:root[data-art="artDeco"] .celebration-card {
+  /* Spaced capitals need the room: narrower, the time broke off onto a line of its own. */
+  max-width: 380px;
+}
+
 :root[data-art="artDeco"] #celebration-text {
   font-family: "Poiret One", "Josefin Sans", sans-serif;
   font-weight: 400;
+  font-size: 1.05rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+  /* The task and its time as a small gold caption under the encouragement, like the lettering under a poster's title. */
+  color: #e9cf86;
+}
+
+:root[data-art="artDeco"] #celebration-text .cheer {
+  font-size: 1.45rem;
+  color: #f3ead6;
 }
 
 /* The 25-minute message in spaced capitals, between two fine gold rules. */
@@ -248,6 +261,17 @@
   text-transform: uppercase;
   text-shadow: none;
   border-block: 1px solid var(--gold);
+}
+
+/* As the words break apart, the gold rules fade with them instead of framing an empty space until they have fallen. */
+:root[data-art="artDeco"] .milestone.scatter {
+  animation: deco-rules-out 1.2s ease forwards;
+}
+
+@keyframes deco-rules-out {
+  to {
+    border-color: transparent;
+  }
 }
 
 /* ---------- The scenery ---------- */
