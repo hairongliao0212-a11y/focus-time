@@ -1,4 +1,4 @@
-# Focus Timer
+# Focus Time
 
 **Try it live: https://hairongliao0212-a11y.github.io/focus-time/**
 
