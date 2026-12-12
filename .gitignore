@@ -20,3 +20,9 @@ demo-video.mp4
 voiceover.*
 final-video.mp4
 .claude-sessions/
+
+# Course tooling, kept out of the public repo
+.claude/
+.githooks/
+.claude-sessions/
+ai-logs/
